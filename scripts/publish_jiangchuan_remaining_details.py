@@ -16,7 +16,7 @@ TARGETS = {
     'JC-26D-B17-01': 4, 'JC-26D-B18-03': 4,
 }
 MEDIA = 'images/jiangchuan-remaining-details'
-FIELDS = ('title', 'description', 'images', 'image', 'width_mm')
+FIELDS = ('title', 'description', 'images', 'image', 'width_mm', 'category', 'equipment_type', 'size_cm')
 
 
 def update(rows, records):
@@ -41,12 +41,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--drum-320', action='store_true')
     parser.add_argument('--fusing-600', action='store_true')
+    parser.add_argument('--fusing-and-dtf', action='store_true')
     args = parser.parse_args()
     targets = TARGETS
     if args.drum_320:
         targets = {f'JC-26B-B05-{i:02}': 1 for i in range(1, 4)}
     if args.fusing_600:
         targets = {'JC-22A-B65-02': 4, 'JC-22AB-B66-01': 4, 'JC-22B-B67-01': 1}
+    if args.fusing_and_dtf:
+        targets = {
+            'JC-22C-B68-01': 1, 'JC-22C-B68-02': 1, 'JC-22C-B68-03': 1,
+            'JC-56C-B70-01': 4, 'JC-56E-B72-01': 4, 'JC-57A-B73-01': 4,
+        }
     paths = {part: f'data/part{part}.json' for part in sorted(set(targets.values()))}
     records = {row['sku']: row for part, path in paths.items()
                for row in json.loads(Path(path).read_text()) if targets.get(row['sku']) == part}
