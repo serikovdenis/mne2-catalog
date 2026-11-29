@@ -3744,5 +3744,29 @@
     "thermoplate_count": 1,
     "pressing_motion": "vertical",
     "stock_moscow": false
+  },
+  {
+    "sku": "JC-22A-500",
+    "model": "JC-22A 500",
+    "title": "Проходная машина термосклеивания JiangChuan JC-22A, 50 см",
+    "brand": "JiangChuan",
+    "category": "fusing",
+    "equipment_type": "continuous_belt_fusing",
+    "width_mm": 500,
+    "size_cm": null,
+    "stock_moscow": false,
+    "drive": "",
+    "stations": "",
+    "automatic": false,
+    "image": "https://mne2.ru/catalog/images/jiangchuan-factory-catalog/jc-22a-500-1.webp",
+    "images": [
+      "https://mne2.ru/catalog/images/jiangchuan-factory-catalog/jc-22a-500-1.webp",
+      "https://mne2.ru/catalog/images/jiangchuan-factory-catalog/jc-22a-500-2.webp",
+      "https://mne2.ru/catalog/images/jiangchuan-factory-catalog/jc-22a-500-3.webp",
+      "https://mne2.ru/catalog/images/jiangchuan-factory-catalog/jc-22a-500-4.webp",
+      "https://mne2.ru/catalog/images/jiangchuan-factory-catalog/jc-22a-500-5.webp"
+    ],
+    "price_rub": 169292,
+    "description": "Проходная конвейерная машина JiangChuan JC‑22A с рабочей шириной 500 мм. Предназначена для термосклеивания текстиля и прокладочных материалов, а также для горячего декоративного переноса совместимой фольги и вспенивающихся материалов.\n\nМатериал укладывают на входной стол. Лента проводит его через нагревательную зону и валковый прижим. Температура, давление и скорость регулируются. Перед серией режим проверяют на образце ткани и клеевого материала.\n\nРабочая ширина ленты: 500 мм\nПитание: 220 В\nПотребляемая мощность: 7,5 кВт\nТемпература по технической таблице фабрики: 0–200 °C\nМаксимальная скорость ленты: 6 м/мин\nВес по технической таблице: 139 кг\nУпаковка: 116×114×62 см\n\nПеред установкой требуется электролиния, рассчитанная на паспортную мощность, и свободное место для подачи и приёма текстиля. Поставка под заказ."
   }
 ]

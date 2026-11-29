@@ -5204,5 +5204,20 @@
     "pressing_motion": "vertical",
     "price_rub": 92441,
     "sliding_table": false
+  },
+  {
+    "sku": "JC-22A-500",
+    "model": "JC-22A 500",
+    "title": "Проходная машина термосклеивания JiangChuan JC-22A, 50 см",
+    "brand": "JiangChuan",
+    "category": "fusing",
+    "equipment_type": "continuous_belt_fusing",
+    "width_mm": 500,
+    "size_cm": null,
+    "stock_moscow": false,
+    "drive": "",
+    "stations": "",
+    "automatic": false,
+    "price_rub": 169292
   }
 ]

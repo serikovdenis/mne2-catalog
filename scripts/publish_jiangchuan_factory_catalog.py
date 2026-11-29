@@ -1,4 +1,5 @@
 """Publish verified additions from the JiangChuan factory price list."""
+import argparse
 import ftplib
 import json
 import os
@@ -14,10 +15,13 @@ PHOTO_FOLDER = 'images/jiangchuan-factory-catalog'
 
 
 def main():
-    files = {part: f'data/part{part}.json' for part in set(TARGETS.values())}
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--jc22a', action='store_true')
+    targets = {'JC-22A-500': 4} if parser.parse_args().jc22a else TARGETS
+    files = {part: f'data/part{part}.json' for part in set(targets.values())}
     rows = {r['sku']: r for part, path in files.items()
-            for r in json.loads(Path(path).read_text()) if TARGETS.get(r['sku']) == part}
-    assert rows.keys() == TARGETS.keys()
+            for r in json.loads(Path(path).read_text()) if targets.get(r['sku']) == part}
+    assert rows.keys() == targets.keys()
     photos = {url.removeprefix(BASE) for r in rows.values() for url in r['images']}
     assert all(p.startswith(PHOTO_FOLDER + '/') and Path(p).is_file() for p in photos)
     with ftplib.FTP_TLS('p1057897.ftp.ihc.ru', timeout=70) as ftp:
@@ -34,7 +38,7 @@ def main():
             items = json.loads(read(ftp, path))
             current = {r['sku'] for r in items}
             revised = [rows.get(r['sku'], r) for r in items]
-            revised.extend(r for sku, r in rows.items() if TARGETS[sku] == part and sku not in current)
+            revised.extend(r for sku, r in rows.items() if targets[sku] == part and sku not in current)
             parts[path] = (json.dumps(revised, ensure_ascii=False, indent=2) + '\n').encode()
 
         mkdir(ftp, PHOTO_FOLDER)
