@@ -1,4 +1,5 @@
-"""Publish the four JiangChuan variants using the current production catalog."""
+"""Publish selected JiangChuan variants using the current production catalog."""
+import argparse
 import ftplib
 import html
 import io
@@ -10,6 +11,12 @@ from urllib.request import urlopen
 
 SUFFIXES = ('jc-8a2q-b47-04', 'jc-8a2y-b55-04',
             'jc-8b2q-b48-04', 'jc-8b2y-b56-04')
+ADDITIONAL_SUFFIXES = (
+    'jc-8a2q-b47-05', 'jc-8a2q-b47-06',
+    'jc-8a2y-b55-05', 'jc-8a2y-b55-06',
+    'jc-8b2q-b48-05', 'jc-8b2q-b48-06', 'jc-8b2q-b48-07',
+    'jc-8b2y-b56-05', 'jc-8b2y-b56-06',
+)
 BOOTSTRAP = re.compile(r'(<script id="catalogBootstrap" type="application/json">)(.*?)(</script>)', re.S)
 PART = 'data/part4.json'
 BASE = 'https://mne2.ru/catalog/'
@@ -78,8 +85,12 @@ def update_index(page, rows):
 
 
 def main():
-    rows = [r for r in json.loads(Path(PART).read_text()) if r['sku'].lower() in SUFFIXES]
-    assert len(rows) == len(SUFFIXES)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--additional-sizes', action='store_true')
+    args = parser.parse_args()
+    suffixes = ADDITIONAL_SUFFIXES if args.additional_sizes else SUFFIXES
+    rows = [r for r in json.loads(Path(PART).read_text()) if r['sku'].lower() in suffixes]
+    assert len(rows) == len(suffixes)
     with ftplib.FTP_TLS('p1057897.ftp.ihc.ru', timeout=70) as ftp:
         ftp.login('p1057897_chatgpt', os.environ['FTP_PASSWORD'])
         ftp.prot_p()
@@ -90,12 +101,12 @@ def main():
         part = (json.dumps(combined[len(other_parts):], ensure_ascii=False, indent=2) + '\n').encode()
         index = update_index(read(ftp, 'index.html').decode(), rows).encode()
         mkdir(ftp, 'images/jiangchuan-160x110')
+        for photo in sorted({row['image'].removeprefix(BASE) for row in rows}):
+            publish(ftp, photo, Path(photo).read_bytes())
         for row in rows:
-            photo = row['image'].removeprefix(BASE)
             folder = 'product/' + row['sku'].lower()
             page = folder + '/index.html'
             mkdir(ftp, folder)
-            publish(ftp, photo, Path(photo).read_bytes())
             publish(ftp, page, Path(page).read_bytes())
         publish(ftp, PART, part)
         publish(ftp, 'index.html', index)
@@ -104,7 +115,7 @@ def main():
     for row in rows:
         assert row in published
         with urlopen(BASE + 'product/' + row['sku'].lower() + '/', timeout=30) as response:
-            assert '160×110 см' in response.read().decode()
+            assert row['size_cm'] + ' см' in response.read().decode()
         with urlopen(row['image'], timeout=30) as response:
             assert response.headers.get_content_type() == 'image/jpeg'
         print('LIVE_OK', row['sku'])
