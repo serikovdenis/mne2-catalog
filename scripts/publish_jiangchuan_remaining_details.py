@@ -40,7 +40,13 @@ def update_index(html, records):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--drum-320', action='store_true')
-    targets = {f'JC-26B-B05-{i:02}': 1 for i in range(1, 4)} if parser.parse_args().drum_320 else TARGETS
+    parser.add_argument('--fusing-600', action='store_true')
+    args = parser.parse_args()
+    targets = TARGETS
+    if args.drum_320:
+        targets = {f'JC-26B-B05-{i:02}': 1 for i in range(1, 4)}
+    if args.fusing_600:
+        targets = {sku: 4 for sku in ('JC-22A-B65-02', 'JC-22AB-B66-01', 'JC-22B-B67-01')}
     paths = {part: f'data/part{part}.json' for part in sorted(set(targets.values()))}
     records = {row['sku']: row for part, path in paths.items()
                for row in json.loads(Path(path).read_text()) if targets.get(row['sku']) == part}
