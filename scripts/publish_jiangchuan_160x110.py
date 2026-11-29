@@ -87,14 +87,27 @@ def update_index(page, rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--additional-sizes', action='store_true')
+    parser.add_argument('--footer-only', action='store_true')
     args = parser.parse_args()
     suffixes = ADDITIONAL_SUFFIXES if args.additional_sizes else SUFFIXES
+    if args.footer_only:
+        suffixes = SUFFIXES + ADDITIONAL_SUFFIXES
     rows = [r for r in json.loads(Path(PART).read_text()) if r['sku'].lower() in suffixes]
     assert len(rows) == len(suffixes)
     with ftplib.FTP_TLS('p1057897.ftp.ihc.ru', timeout=70) as ftp:
         ftp.login('p1057897_chatgpt', os.environ['FTP_PASSWORD'])
         ftp.prot_p()
         ftp.cwd('www/mne2.ru/catalog')
+        if args.footer_only:
+            for slug in suffixes:
+                page = f'product/{slug}/index.html'
+                live_page = read(ftp, page).decode()
+                guard = re.search(r'<script id="product-footer-scroll-limit">.*?</script>\n', Path(page).read_text(), re.S)[0]
+                if guard not in live_page:
+                    assert 'product-footer-scroll-limit' not in live_page and live_page.count('</body>') == 1
+                    live_page = live_page.replace('</body>', guard + '</body>')
+                    publish(ftp, page, live_page.encode())
+            return
         other_parts = sum((json.loads(read(ftp, f'data/part{i}.json')) for i in range(1, 4)), [])
         live_part = json.loads(read(ftp, PART))
         combined = merge(other_parts + live_part, rows)

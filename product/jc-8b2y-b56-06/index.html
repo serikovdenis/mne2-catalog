@@ -268,4 +268,34 @@ viewer.addEventListener('click', (event) => {
   window.addEventListener('pageshow',function(){requestAnimationFrame(update);},{passive:true});
   if(mq.addEventListener)mq.addEventListener('change',update);
 })();
-(function(){var h=document.querySelector(".catalogHeader");function sync(){h.classList.toggle("catalog-scrolled",window.scrollY>60)}window.addEventListener("scroll",sync,{passive:true});sync()})();</script></body></html>
+(function(){var h=document.querySelector(".catalogHeader");function sync(){h.classList.toggle("catalog-scrolled",window.scrollY>60)}window.addEventListener("scroll",sync,{passive:true});sync()})();</script><script id="product-footer-scroll-limit">
+(() => {
+    let previousTouch = null;
+
+    window.addEventListener('touchstart', (event) => {
+        previousTouch = event.touches.length === 1 ? event.touches[0] : null;
+    }, {passive: true});
+
+    window.addEventListener('touchmove', (event) => {
+        const touch = event.touches.length === 1 ? event.touches[0] : null;
+        const previous = previousTouch;
+        previousTouch = touch;
+        if (!touch || !previous || !event.cancelable) return;
+        const deltaY = previous.clientY - touch.clientY;
+        const deltaX = previous.clientX - touch.clientX;
+        if (deltaY <= Math.abs(deltaX)) return;
+
+        const root = document.scrollingElement;
+        if (!root || root.scrollHeight - root.clientHeight - root.scrollTop > 1) return;
+
+        for (let element of event.composedPath()) {
+            if (element === root) break;
+            if (!(element instanceof Element)) continue;
+            const canScrollDown = element.scrollHeight - element.clientHeight - element.scrollTop > 1;
+            if (canScrollDown && /^(auto|scroll)$/.test(getComputedStyle(element).overflowY)) return;
+        }
+        event.preventDefault();
+    }, {passive: false});
+})();
+</script>
+</body></html>
