@@ -1,4 +1,5 @@
 """Publish verified manufacturer details for JiangChuan cards already on MNE2."""
+import argparse
 import ftplib
 import json
 import os
@@ -37,10 +38,13 @@ def update_index(html, records):
 
 
 def main():
-    paths = {part: f'data/part{part}.json' for part in sorted(set(TARGETS.values()))}
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--drum-320', action='store_true')
+    targets = {f'JC-26B-B05-{i:02}': 1 for i in range(1, 4)} if parser.parse_args().drum_320 else TARGETS
+    paths = {part: f'data/part{part}.json' for part in sorted(set(targets.values()))}
     records = {row['sku']: row for part, path in paths.items()
-               for row in json.loads(Path(path).read_text()) if TARGETS.get(row['sku']) == part}
-    assert records.keys() == TARGETS.keys()
+               for row in json.loads(Path(path).read_text()) if targets.get(row['sku']) == part}
+    assert records.keys() == targets.keys()
     photos = sorted({urlsplit(url).path.removeprefix('/catalog/')
                      for row in records.values() for url in row['images']
                      if '/' + MEDIA + '/' in url})
