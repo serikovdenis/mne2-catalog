@@ -1914,17 +1914,15 @@
     "brand": "JiangChuan",
     "sku": "JC-7ADF-B60-07",
     "model": "JC-7ADF-B60-07",
-    "title": "Термопресс 80×60 см пневматический 2 стола",
+    "title": "Пневматический термопресс 80×60 см JiangChuan JC-7ADF, 2 стола",
     "avito_id": "8493273567",
-    "image": "https://ueeshop.ly200-cdn.com/u_file/UPAY/UPAY489/2306/products/29/1d83b3ba48.jpg",
+    "image": "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-7adf-double.webp",
     "images": [
-      "https://ueeshop.ly200-cdn.com/u_file/UPAY/UPAY489/2306/products/29/1d83b3ba48.jpg",
-      "https://ueeshop.ly200-cdn.com/u_file/UPAY/UPAY489/2306/products/29/d5613a7337.jpg",
-      "https://ueeshop.ly200-cdn.com/u_file/UPAY/UPAY489/2306/products/29/64dd29cfba.jpg",
-      "https://ueeshop.ly200-cdn.com/u_file/UPAY/UPAY489/2306/products/29/ce7f4dff74.jpg",
-      "https://ueeshop.ly200-cdn.com/u_file/UPAY/UPAY489/2306/products/29/5c157471e7.jpg"
+      "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-7adf-double.webp",
+      "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-7adf-controls.webp",
+      "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-7adf-springs.webp"
     ],
-    "description": "Двухпозиционный пневматический термопресс с двумя подвижными столами. Столы перемещаются влево-вправо по направляющим. Прижим вертикальный; термоплита не перемещается в горизонтальной плоскости.\n\nТехническое описание\n\nПроизводитель: Guangzhou Jiangchuan Printing Equipment Co., Ltd\n Модель: JC-7ADF\n Исполнение: Double station / вариант 7\n Основные характеристики:\n • Размер рабочей зоны: 80×60 см\n• Мощность: 12 кВт\n• Температура: 0-260°C\n• Время: 0-999 s\n• Вес: 250 кг\n• Размер упаковки: 104x90x170 см",
+    "description": "Пневматический пресс JiangChuan JC‑7ADF из заводской серии для термоснятия. Два рабочих стола расположены по бокам. Пока на одном идёт цикл, на втором можно менять заготовку. Прижим создаёт пневматическая система, температуру и выдержку задают на панели управления. Для работы нужен сжатый воздух.\n\nПлита: 80×60 см\nКоличество рабочих столов: 2\nПитание по каталогу: 220/380 В, исполнение уточняется при заказе\nМощность: 12 кВт\nТемпература: 0–260 °C\nТаймер: 0–999 с\nВес: 250 кг\nУпаковка: 104×90×170 см\n\nНа фото показана заводская конструкция этой версии. Требования к компрессору уточняются для выбранного исполнения.",
     "price_rub": 224495,
     "drive": "Пневматический",
     "automatic": false,
@@ -1962,7 +1960,6 @@
       }
     },
     "sliding_table": true,
-    "table_layout": "lateral_shuttle",
     "head_movement": "fixed",
     "pressing_motion": "vertical",
     "image_source": {
@@ -1972,7 +1969,9 @@
       "confirmed_at": "2026-10-16",
       "note": "Owner requests same dual-station photo family for 167,168 and171."
     },
-    "no_prepayment": true
+    "no_prepayment": true,
+    "thermoplate_count": 1,
+    "table_layout": "lateral_shuttle"
   },
   {
     "category": "flat",
@@ -4005,7 +4004,7 @@
     "sku": "JC-1AD-B58-01",
     "model": "JC-1AD",
     "title": "Термопресс 38×38 см ручной JiangChuan JC-1AD",
-    "description": "Ручной плоский пресс JiangChuan JC‑1AD с рычажным прижимом, цифровым контроллером и неподвижным рабочим столом. Предназначен для нанесения термотрансферов на текстиль и другие совместимые плоские заготовки.\n\nПроизводитель: Guangzhou Jiangchuan Printing Equipment Co., Ltd\n Модель: JC-1AD\n Исполнение: 38×38 см\n Основные характеристики:\n • Размер рабочей зоны: 38×38 см\n• Мощность: 3.0 кВт\n• Температура: 0-260°C\n• Время: 0-999 s\n• Вес: 30.5 кг\n• Размер упаковки: 70x46.5x40.5 см\nПоставка под заказ.",
+    "description": "Ручной термопресс JiangChuan JC‑1AD с нижним нагревом. Фабрика относит модель к серии для термоснятия. Рычаг опускает верхнюю часть, прижим настраивается вручную. В корпусе находится цифровой регулятор температуры и времени.\n\nПлита: 38×38 см\nПитание: 220 или 110 В в зависимости от исполнения\nМощность: 3,0 кВт\nТемпература: 0–260 °C\nВыдержка: 0–999 с\nВес: 30,5 кг\nУпаковка: 70×46,5×40,5 см\n\nПеред заказом подбирают температуру и выдержку под материал и технологию. В галерее показаны пресс, регулятор и механизм прижима.",
     "drive": "Ручной",
     "stations": "1",
     "automatic": false,
@@ -4016,9 +4015,11 @@
     "head_movement": "fixed",
     "thermoplate_count": 1,
     "pressing_motion": "vertical",
-    "image": "https://mne2.ru/catalog/images/jiangchuan-factory-catalog/jc-1ad.webp",
+    "image": "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-1ad-main.webp",
     "images": [
-      "https://mne2.ru/catalog/images/jiangchuan-factory-catalog/jc-1ad.webp"
+      "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-1ad-main.webp",
+      "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-1ad-controller.webp",
+      "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-1ad-pressure.webp"
     ],
     "price_rub": 25656,
     "sliding_table": false,
@@ -4030,7 +4031,7 @@
     "sku": "JC-1AD-B58-02",
     "model": "JC-1AD",
     "title": "Термопресс 60×40 см ручной JiangChuan JC-1AD",
-    "description": "Ручной плоский пресс JiangChuan JC‑1AD с рычажным прижимом, цифровым контроллером и неподвижным рабочим столом. Предназначен для нанесения термотрансферов на текстиль и другие совместимые плоские заготовки.\n\nПроизводитель: Guangzhou Jiangchuan Printing Equipment Co., Ltd\n Модель: JC-1AD\n Исполнение: 60×40 см\n Основные характеристики:\n • Размер рабочей зоны: 60×40 см\n• Мощность: 3.5 кВт\n• Температура: 0-260°C\n• Время: 0-999 s\n• Вес: 42 кг\n• Размер упаковки: 70x67x40 см\nПоставка под заказ.",
+    "description": "Ручной термопресс JiangChuan JC‑1AD с нижним нагревом. Фабрика относит модель к серии для термоснятия. Рычаг опускает верхнюю часть, прижим настраивается вручную. В корпусе находится цифровой регулятор температуры и времени.\n\nПлита: 60×40 см\nПитание: 220 или 110 В в зависимости от исполнения\nМощность: 3,5 кВт\nТемпература: 0–260 °C\nВыдержка: 0–999 с\nВес: 42 кг\nУпаковка: 70×67×40 см\n\nПеред заказом подбирают температуру и выдержку под материал и технологию. В галерее показаны пресс, регулятор и механизм прижима.",
     "drive": "Ручной",
     "stations": "1",
     "automatic": false,
@@ -4041,9 +4042,11 @@
     "head_movement": "fixed",
     "thermoplate_count": 1,
     "pressing_motion": "vertical",
-    "image": "https://mne2.ru/catalog/images/jiangchuan-factory-catalog/jc-1ad.webp",
+    "image": "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-1ad-main.webp",
     "images": [
-      "https://mne2.ru/catalog/images/jiangchuan-factory-catalog/jc-1ad.webp"
+      "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-1ad-main.webp",
+      "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-1ad-controller.webp",
+      "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-1ad-pressure.webp"
     ],
     "price_rub": 35954,
     "sliding_table": false,

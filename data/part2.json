@@ -1159,19 +1159,19 @@
     "brand": "JiangChuan",
     "sku": "JC-27B-B37-01",
     "model": "JC-27B-B37-01",
-    "title": "Термопресс 5 в 1 JiangChuan",
+    "title": "Термопресс 5 в 1 JiangChuan JC-27B",
     "avito_id": "8337381224",
     "price_rub": 48645,
-    "image": "http://mne2.ru/jiangchuan/JC-27B-5IN1/01_main.jpg",
+    "image": "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-27b-kit.webp",
     "images": [
-      "http://mne2.ru/jiangchuan/JC-27B-5IN1/01_main.jpg",
-      "http://mne2.ru/jiangchuan/JC-27B-5IN1/02_view.jpg",
-      "http://mne2.ru/jiangchuan/JC-27B-5IN1/03_view.jpg",
-      "http://mne2.ru/jiangchuan/JC-27B-5IN1/04_view.jpg",
-      "http://mne2.ru/jiangchuan/JC-27B-5IN1/05_view.jpg",
-      "http://mne2.ru/jiangchuan/JC-27B-5IN1/06_view.jpg"
+      "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-27b-kit.webp",
+      "https://mne2.ru/jiangchuan/JC-27B-5IN1/01_main.jpg",
+      "https://mne2.ru/jiangchuan/JC-27B-5IN1/02_view.jpg",
+      "https://mne2.ru/jiangchuan/JC-27B-5IN1/03_view.jpg",
+      "https://mne2.ru/jiangchuan/JC-27B-5IN1/04_view.jpg",
+      "https://mne2.ru/jiangchuan/JC-27B-5IN1/05_view.jpg"
     ],
-    "description": "Многофункциональный термопресс для запуска или расширения мастерской с несколькими типами заготовок.\n\nТехническое описание\n\nПроизводитель: Guangzhou Jiangchuan Printing Equipment Co., Ltd\n Модель: JC-27B\n Исполнение: вариант 1\n Основные характеристики:\n • Мощность: 0.45-1.25 кВт\n• Вес: 20 кг\n• Размер упаковки: 47.5x45x52 см. Standard configuration: main machine + baking cup assembly + 8-tray mat + 10-tray mat + baking cap assembly",
+    "description": "Многофункциональный ручной термопресс со сменной оснасткой для сублимации на совместимых заготовках. Для разных изделий меняют нагреватель, выставляют прижим, температуру и выдержку.\n\nКомплект по каталогу фабрики: Основной пресс с плоской плитой, насадка для кружек, два нагревателя для тарелок на 8 и 10 дюймов и насадка для кепок.\n\nПитание: 220 или 110 В в зависимости от исполнения\nМощность: 0,45–1,25 кВт в зависимости от насадки\nВес по каталогу 2026: 20 кг\nУпаковка: 47,5×45×52 см\n\nНа фото показаны пресс и сменные элементы. Для сублимации нужны заготовки с подходящим покрытием.",
     "drive": "",
     "automatic": false,
     "stations": "",
@@ -1187,13 +1187,15 @@
     "brand": "JiangChuan",
     "sku": "JC-27C-B38-01",
     "model": "JC-27C-B38-01",
-    "title": "Термопресс 5 в 1 JiangChuan",
+    "title": "Термопресс 15 в 1 JiangChuan JC-27C",
     "avito_id": "8377758698",
-    "image": "http://mne2.ru/jiangchuan/JC-27C-15IN1/02_specs.png",
+    "image": "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-27c-main.webp",
     "images": [
-      "http://mne2.ru/jiangchuan/JC-27C-15IN1/02_specs.png"
+      "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-27c-main.webp",
+      "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-27c-mug-sleeves.webp",
+      "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-27c-attachments.webp"
     ],
-    "description": "Многофункциональный термопресс для запуска или расширения мастерской с несколькими типами заготовок.\n\nТехническое описание\n\nПроизводитель: Guangzhou Jiangchuan Printing Equipment Co., Ltd\n Модель: JC-27C\n Исполнение: вариант 1\n Основные характеристики:\n • Мощность: 0.45-1.25 кВт\n• Вес: 26 кг\n• Размер упаковки: 40x46x50 см. Standard configuration shown includes flat plate 29x38 см, 6 oz/17 oz/9 oz/extended/15 oz/12 oz/30 oz cup sleeves, hat assembly, shoe assembly, pen assembly, ball assembly and related accessories",
+    "description": "Многофункциональный ручной термопресс со сменной оснасткой для сублимации на совместимых заготовках. Для разных изделий меняют нагреватель, выставляют прижим, температуру и выдержку.\n\nКомплект по каталогу фабрики: Плоская плита 29×38 см, насадки для кружек разных диаметров, головка для кепок, оснастка для тарелок, обуви, ручек и мячей. Точный перечень насадок конкретной поставки сверяется при заказе.\n\nПитание: 220 или 110 В в зависимости от исполнения\nМощность: 0,45–1,25 кВт в зависимости от насадки\nВес по каталогу 2026: 26 кг\nУпаковка: 40×46×50 см\n\nНа фото показаны пресс и сменные элементы. Для сублимации нужны заготовки с подходящим покрытием.",
     "price_rub": 29545,
     "drive": "",
     "automatic": false,
@@ -1370,8 +1372,8 @@
     "brand": "JiangChuan",
     "sku": "JC-16G-B39-01",
     "model": "JC-16GB",
-    "title": "Термопресс 10×10 см пневматический JiangChuan JC-16GB",
-    "description": "Однопозиционный пресс JiangChuan JC‑16GB для термопереноса небольших логотипов и этикеток на одежду. Верхняя плита опускается пневмоцилиндром. Панель с сенсорным экраном и педаль управления показаны в каталоге завода. Для работы нужен сжатый воздух.\n\nПлита: 10×10 см\nРабочих позиций: 1\nМощность: 0,7 кВт\nТемпература: 0–260 °C\nТаймер: 0–999 с\nВес: 83,5 кг\nУпаковка: 80×70×173 см\nПоставка под заказ.",
+    "title": "Пневматический термопресс для этикеток 10×10 см, 1 станция JC-16GB",
+    "description": "Одна головка и одна рабочая позиция. На заводском фото видны сенсорная панель, вертикальный пневмоцилиндр, педаль и подвижная рама на колёсах. Формат 10×10 см подходит для маркировки и небольших термотрансферов на одежду. Для пневматического прижима нужен источник сжатого воздуха.\n\nМодель: JC-16GB\nРабочее поле: 10×10 см\nПитание: 220 или 110 В по заказу\nТемпература: 0–260 °C\nТаймер: 0–999 с\nМощность по каталогу 2026: 0,7 кВт\nВес по каталогу 2026: 83,5 кг\nГабариты упаковки по каталогу: 80×70×173 см\n\nТребования к компрессору и состав поставки уточняются при заказе.",
     "drive": "Пневматический",
     "stations": "1",
     "automatic": false,
@@ -1382,9 +1384,11 @@
     "head_movement": "fixed",
     "thermoplate_count": 1,
     "pressing_motion": "vertical",
-    "image": "https://mne2.ru/catalog/images/jiangchuan-factory-catalog/jc-16gb.webp",
+    "image": "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-16gb-main.webp",
     "images": [
-      "https://mne2.ru/catalog/images/jiangchuan-factory-catalog/jc-16gb.webp"
+      "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-16gb-main.webp",
+      "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-16gb-panel.webp",
+      "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-16gb-pedal.webp"
     ],
     "price_rub": 414570,
     "avito_id": "8493410173"
@@ -1394,11 +1398,16 @@
     "brand": "JiangChuan",
     "sku": "JC-16G-B39-02",
     "model": "JC-16G-B39-02",
-    "title": "Термопресс 10×10 2 стола пневматический",
+    "title": "Пневматический термопресс для этикеток 10×10 см, 2 станции JC-16G",
     "avito_id": "8451228569",
-    "image": "",
-    "images": [],
-    "description": "Пневматический термопресс для стабильного переноса изображений на текстиль и другие плоские заготовки. Подходит для мастерских и производств, где важны повторяемое давление, скорость работы и снижение ручной нагрузки.\n\nТехническое описание\n\nПроизводитель: Guangzhou Jiangchuan Printing Equipment Co., Ltd\n Модель: JC-16G\n Исполнение: 10×10 double station\n Основные характеристики:\n • Размер рабочей зоны: 10×10 double station\n• Мощность: 1.3 кВт\n• Температура: 0-260°C\n• Время: 0-999 s\n• Вес: 147.5 кг\n• Размер упаковки: 185x90x190 см",
+    "image": "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-16g-two-main.webp",
+    "images": [
+      "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-16g-two-main.webp",
+      "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-16g-two-panel.webp",
+      "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-16g-feed.webp",
+      "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-16g-collection.webp"
+    ],
+    "description": "Две головки и две рабочие позиции для серийного нанесения логотипов. В буклете завода показаны вакуумный захват этикетки, зажим ткани и механизм её съёма после переноса. Формат 10×10 см подходит для маркировки и небольших термотрансферов на одежду. Для пневматического прижима нужен источник сжатого воздуха.\n\nМодель: JC-16G\nРабочее поле: 10×10 см\nПитание: 220 или 110 В по заказу\nТемпература: 0–260 °C\nТаймер: 0–999 с\nМощность по каталогу 2026: 1,3 кВт\nВес по каталогу 2026: 147,5 кг\nГабариты упаковки по каталогу: 185×90×190 см\n\nВ отдельном буклете показана конфигурация с другими массой и мощностью. Характеристики конкретной поставки уточняются по комплектации.",
     "price_rub": 239545,
     "drive": "Пневматический",
     "automatic": false,
@@ -1424,7 +1433,8 @@
         "review_group": "30"
       }
     },
-    "no_prepayment": true
+    "no_prepayment": true,
+    "thermoplate_count": 2
   },
   {
     "category": "flat",
@@ -1790,21 +1800,19 @@
     "brand": "JiangChuan",
     "sku": "JC-7ADF-B60-01",
     "model": "JC-7ADF-B60-01",
-    "title": "Термопресс 60×40 см пневматический 2 стола",
+    "title": "Пневматический термопресс 60×40 см JiangChuan JC-7ADF, 1 стол",
     "avito_id": "8284564658",
-    "image": "https://ueeshop.ly200-cdn.com/u_file/UPAY/UPAY489/2306/products/29/1d83b3ba48.jpg",
+    "image": "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-7adf-single.webp",
     "images": [
-      "https://ueeshop.ly200-cdn.com/u_file/UPAY/UPAY489/2306/products/29/1d83b3ba48.jpg",
-      "https://ueeshop.ly200-cdn.com/u_file/UPAY/UPAY489/2306/products/29/d5613a7337.jpg",
-      "https://ueeshop.ly200-cdn.com/u_file/UPAY/UPAY489/2306/products/29/64dd29cfba.jpg",
-      "https://ueeshop.ly200-cdn.com/u_file/UPAY/UPAY489/2306/products/29/ce7f4dff74.jpg",
-      "https://ueeshop.ly200-cdn.com/u_file/UPAY/UPAY489/2306/products/29/5c157471e7.jpg"
+      "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-7adf-single.webp",
+      "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-7adf-controls.webp",
+      "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-7adf-springs.webp"
     ],
-    "description": "Двухпозиционный пневматический термопресс с двумя подвижными столами. Столы перемещаются влево-вправо по направляющим. Прижим вертикальный; термоплита не перемещается в горизонтальной плоскости.\n\nТехническое описание\n\nПроизводитель: Guangzhou Jiangchuan Printing Equipment Co., Ltd\n Модель: JC-7ADF\n Исполнение: Double station / вариант 1\n Основные характеристики:\n • Размер рабочей зоны: 60×40 см\n• Мощность: 3.5 кВт\n• Температура: 0-260°C\n• Время: 0-999 s\n• Вес: 120 кг\n• Размер упаковки: 100x70x90 см",
+    "description": "Пневматический пресс JiangChuan JC‑7ADF из заводской серии для термоснятия. Один рабочий стол выдвигается к оператору для укладки и снятия заготовки. Прижим создаёт пневматическая система, температуру и выдержку задают на панели управления. Для работы нужен сжатый воздух.\n\nПлита: 60×40 см\nКоличество рабочих столов: 1\nПитание по каталогу: 220/110 В, исполнение уточняется при заказе\nМощность: 3,5 кВт\nТемпература: 0–260 °C\nТаймер: 0–999 с\nВес: 120 кг\nУпаковка: 100×70×90 см\n\nНа фото показана заводская конструкция этой версии. Требования к компрессору уточняются для выбранного исполнения.",
     "price_rub": 126995,
     "drive": "Пневматический",
     "automatic": false,
-    "stations": "2",
+    "stations": "1",
     "size_cm": "60×40",
     "width_mm": 600,
     "needs_review": false,
@@ -1845,7 +1853,6 @@
       }
     },
     "sliding_table": true,
-    "table_layout": "lateral_shuttle",
     "head_movement": "fixed",
     "pressing_motion": "vertical",
     "image_source": {
@@ -1855,28 +1862,27 @@
       "confirmed_at": "2026-10-16",
       "note": "Owner requests same dual-station photo family for 167,168 and171."
     },
-    "no_prepayment": true
+    "no_prepayment": true,
+    "thermoplate_count": 1
   },
   {
     "category": "flat",
     "brand": "JiangChuan",
     "sku": "JC-7ADF-B60-02",
     "model": "JC-7ADF-B60-02",
-    "title": "Термопресс 70×50 см пневматический 2 стола",
+    "title": "Пневматический термопресс 70×50 см JiangChuan JC-7ADF, 1 стол",
     "avito_id": "8305945906",
-    "image": "https://ueeshop.ly200-cdn.com/u_file/UPAY/UPAY489/2306/products/29/1d83b3ba48.jpg",
+    "image": "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-7adf-single.webp",
     "images": [
-      "https://ueeshop.ly200-cdn.com/u_file/UPAY/UPAY489/2306/products/29/1d83b3ba48.jpg",
-      "https://ueeshop.ly200-cdn.com/u_file/UPAY/UPAY489/2306/products/29/d5613a7337.jpg",
-      "https://ueeshop.ly200-cdn.com/u_file/UPAY/UPAY489/2306/products/29/64dd29cfba.jpg",
-      "https://ueeshop.ly200-cdn.com/u_file/UPAY/UPAY489/2306/products/29/ce7f4dff74.jpg",
-      "https://ueeshop.ly200-cdn.com/u_file/UPAY/UPAY489/2306/products/29/5c157471e7.jpg"
+      "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-7adf-single.webp",
+      "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-7adf-controls.webp",
+      "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-7adf-springs.webp"
     ],
-    "description": "Двухпозиционный пневматический термопресс с двумя подвижными столами. Столы перемещаются влево-вправо по направляющим. Прижим вертикальный; термоплита не перемещается в горизонтальной плоскости.\n\nТехническое описание\n\nПроизводитель: Guangzhou Jiangchuan Printing Equipment Co., Ltd\n Модель: JC-7ADF\n Исполнение: Double station / вариант 2\n Основные характеристики:\n • Размер рабочей зоны: 70×50 см\n• Мощность: 5.4 кВт\n• Температура: 0-260°C\n• Время: 0-999 s\n• Вес: 188 кг\n• Размер упаковки: 120x90x165 см",
+    "description": "Пневматический пресс JiangChuan JC‑7ADF из заводской серии для термоснятия. Один рабочий стол выдвигается к оператору для укладки и снятия заготовки. Прижим создаёт пневматическая система, температуру и выдержку задают на панели управления. Для работы нужен сжатый воздух.\n\nПлита: 70×50 см\nКоличество рабочих столов: 1\nПитание по каталогу: 220/380 В, исполнение уточняется при заказе\nМощность: 5,4 кВт\nТемпература: 0–260 °C\nТаймер: 0–999 с\nВес: 188 кг\nУпаковка: 120×90×165 см\n\nНа фото показана заводская конструкция этой версии. Требования к компрессору уточняются для выбранного исполнения.",
     "price_rub": 186945,
     "drive": "Пневматический",
     "automatic": false,
-    "stations": "2",
+    "stations": "1",
     "size_cm": "70×50",
     "width_mm": 700,
     "wide": true,
@@ -1918,7 +1924,6 @@
       }
     },
     "sliding_table": true,
-    "table_layout": "lateral_shuttle",
     "head_movement": "fixed",
     "pressing_motion": "vertical",
     "image_source": {
@@ -1928,24 +1933,23 @@
       "confirmed_at": "2026-10-16",
       "note": "Owner requests same dual-station photo family for 167,168 and171."
     },
-    "no_prepayment": true
+    "no_prepayment": true,
+    "thermoplate_count": 1
   },
   {
     "category": "flat",
     "brand": "JiangChuan",
     "sku": "JC-7ADF-B60-04",
     "model": "JC-7ADF-B60-04",
-    "title": "Термопресс 40×40 см пневматический 2 стола",
+    "title": "Пневматический термопресс 40×40 см JiangChuan JC-7ADF, 2 стола",
     "avito_id": "8435214557",
-    "image": "https://ueeshop.ly200-cdn.com/u_file/UPAY/UPAY489/2306/products/29/1d83b3ba48.jpg",
+    "image": "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-7adf-double.webp",
     "images": [
-      "https://ueeshop.ly200-cdn.com/u_file/UPAY/UPAY489/2306/products/29/1d83b3ba48.jpg",
-      "https://ueeshop.ly200-cdn.com/u_file/UPAY/UPAY489/2306/products/29/d5613a7337.jpg",
-      "https://ueeshop.ly200-cdn.com/u_file/UPAY/UPAY489/2306/products/29/64dd29cfba.jpg",
-      "https://ueeshop.ly200-cdn.com/u_file/UPAY/UPAY489/2306/products/29/ce7f4dff74.jpg",
-      "https://ueeshop.ly200-cdn.com/u_file/UPAY/UPAY489/2306/products/29/5c157471e7.jpg"
+      "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-7adf-double.webp",
+      "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-7adf-controls.webp",
+      "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-7adf-springs.webp"
     ],
-    "description": "Двухпозиционный пневматический термопресс с двумя подвижными рабочими столами. Столы перемещаются влево-вправо по направляющим под термоплитой. Прижим вертикальный; термоплита не перемещается в горизонтальной плоскости.\n\nТехническое описание\n\nПроизводитель: Guangzhou Jiangchuan Printing Equipment Co., Ltd\n Модель: JC-7ADF\n Исполнение: Double station / вариант 4\n Основные характеристики:\n • Размер рабочей зоны: 40×40 см\n• Мощность: 6.4 кВт\n• Температура: 0-260°C\n• Время: 0-999 s\n• Вес: 120 кг\n• Размер упаковки: 193x80x137.5 см",
+    "description": "Пневматический пресс JiangChuan JC‑7ADF из заводской серии для термоснятия. Два рабочих стола расположены по бокам. Пока на одном идёт цикл, на втором можно менять заготовку. Прижим создаёт пневматическая система, температуру и выдержку задают на панели управления. Для работы нужен сжатый воздух.\n\nПлита: 40×40 см\nКоличество рабочих столов: 2\nПитание по каталогу: 220/110 В, исполнение уточняется при заказе\nМощность: 6,4 кВт\nТемпература: 0–260 °C\nТаймер: 0–999 с\nВес: 120 кг\nУпаковка: 193×80×137,5 см\n\nНа фото показана заводская конструкция этой версии. Требования к компрессору уточняются для выбранного исполнения.",
     "price_rub": 112895,
     "drive": "Пневматический",
     "automatic": false,
@@ -1956,7 +1960,6 @@
     "price_status": "Цена из каталога Avito 10.10.2026",
     "price_source": "Avito_BF80BEBC8B88BBB5BDBDBEB5_8182B0B2BAB8_B1B5B7_BBB8BCB882BEB2_9CBE81BAB2B.xlsx",
     "sliding_table": true,
-    "table_layout": "lateral_shuttle",
     "head_movement": "fixed",
     "pressing_motion": "vertical",
     "filter_confirmations": {
@@ -1997,24 +2000,24 @@
       "confirmed_at": "2026-10-16",
       "note": "Владелец подтвердил соответствие фотографии двухпозиционному исполнению каталога №169–170. Оригинальные изображения производителя, без обработки."
     },
-    "no_prepayment": true
+    "no_prepayment": true,
+    "thermoplate_count": 1,
+    "table_layout": "lateral_shuttle"
   },
   {
     "category": "flat",
     "brand": "JiangChuan",
     "sku": "JC-7ADF-B60-05",
     "model": "JC-7ADF-B60-05",
-    "title": "Термопресс 60×40 см пневматический 2 стола",
+    "title": "Пневматический термопресс 60×40 см JiangChuan JC-7ADF, 2 стола",
     "avito_id": "8356121127",
-    "image": "https://ueeshop.ly200-cdn.com/u_file/UPAY/UPAY489/2306/products/29/1d83b3ba48.jpg",
+    "image": "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-7adf-double.webp",
     "images": [
-      "https://ueeshop.ly200-cdn.com/u_file/UPAY/UPAY489/2306/products/29/1d83b3ba48.jpg",
-      "https://ueeshop.ly200-cdn.com/u_file/UPAY/UPAY489/2306/products/29/d5613a7337.jpg",
-      "https://ueeshop.ly200-cdn.com/u_file/UPAY/UPAY489/2306/products/29/64dd29cfba.jpg",
-      "https://ueeshop.ly200-cdn.com/u_file/UPAY/UPAY489/2306/products/29/ce7f4dff74.jpg",
-      "https://ueeshop.ly200-cdn.com/u_file/UPAY/UPAY489/2306/products/29/5c157471e7.jpg"
+      "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-7adf-double.webp",
+      "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-7adf-controls.webp",
+      "https://mne2.ru/catalog/images/jiangchuan-factory-details/jc-7adf-springs.webp"
     ],
-    "description": "Двухпозиционный пневматический термопресс с двумя подвижными рабочими столами. Столы перемещаются влево-вправо по направляющим под термоплитой. Прижим вертикальный; термоплита не перемещается в горизонтальной плоскости.\n\nТехническое описание\n\nПроизводитель: Guangzhou Jiangchuan Printing Equipment Co., Ltd\n Модель: JC-7ADF\n Исполнение: Double station / вариант 5\n Основные характеристики:\n • Размер рабочей зоны: 60×40 см\n• Мощность: 7.0 кВт\n• Температура: 0-260°C\n• Время: 0-999 s\n• Вес: 140 кг\n• Размер упаковки: 193x80x137.5 см",
+    "description": "Пневматический пресс JiangChuan JC‑7ADF из заводской серии для термоснятия. Два рабочих стола расположены по бокам. Пока на одном идёт цикл, на втором можно менять заготовку. Прижим создаёт пневматическая система, температуру и выдержку задают на панели управления. Для работы нужен сжатый воздух.\n\nПлита: 60×40 см\nКоличество рабочих столов: 2\nПитание по каталогу: 220/110 В, исполнение уточняется при заказе\nМощность: 7 кВт\nТемпература: 0–260 °C\nТаймер: 0–999 с\nВес: 140 кг\nУпаковка: 193×80×137,5 см\n\nНа фото показана заводская конструкция этой версии. Требования к компрессору уточняются для выбранного исполнения.",
     "price_rub": 128595,
     "drive": "Пневматический",
     "automatic": false,
@@ -2025,7 +2028,6 @@
     "price_status": "Цена из каталога Avito 10.10.2026",
     "price_source": "Avito_BF80BEBC8B88BBB5BDBDBEB5_8182B0B2BAB8_B1B5B7_BBB8BCB882BEB2_9CBE81BAB2B.xlsx",
     "sliding_table": true,
-    "table_layout": "lateral_shuttle",
     "head_movement": "fixed",
     "pressing_motion": "vertical",
     "filter_confirmations": {
@@ -2066,7 +2068,9 @@
       "confirmed_at": "2026-10-16",
       "note": "Владелец подтвердил соответствие фотографии двухпозиционному исполнению каталога №169–170. Оригинальные изображения производителя, без обработки."
     },
-    "no_prepayment": true
+    "no_prepayment": true,
+    "thermoplate_count": 1,
+    "table_layout": "lateral_shuttle"
   },
   {
     "category": "flat",
