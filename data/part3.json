@@ -4003,85 +4003,51 @@
     "category": "flat",
     "brand": "JiangChuan",
     "sku": "JC-1AD-B58-01",
-    "model": "JC-1AD-B58-01",
-    "title": "Термопресс 38×38 см JiangChuan",
-    "avito_id": "8264139730",
-    "image": "",
-    "images": [],
-    "description": "Термопресс для сублимации и термотрансфера на плоские заготовки. Подходит для мастерских, рекламных производств и печати на заказ.\n\nТехническое описание\n\nПроизводитель: Guangzhou Jiangchuan Printing Equipment Co., Ltd\n Модель: JC-1AD\n Исполнение: 38×38 см\n Основные характеристики:\n • Размер рабочей зоны: 38×38 см\n• Мощность: 3.0 кВт\n• Температура: 0-260°C\n• Время: 0-999 s\n• Вес: 30.5 кг\n• Размер упаковки: 70x46.5x40.5 см",
-    "price_rub": 24245,
+    "model": "JC-1AD",
+    "title": "Термопресс 38×38 см ручной JiangChuan JC-1AD",
+    "description": "Ручной плоский пресс JiangChuan JC‑1AD с рычажным прижимом, цифровым контроллером и неподвижным рабочим столом. Предназначен для нанесения термотрансферов на текстиль и другие совместимые плоские заготовки.\n\nПроизводитель: Guangzhou Jiangchuan Printing Equipment Co., Ltd\n Модель: JC-1AD\n Исполнение: 38×38 см\n Основные характеристики:\n • Размер рабочей зоны: 38×38 см\n• Мощность: 3.0 кВт\n• Температура: 0-260°C\n• Время: 0-999 s\n• Вес: 30.5 кг\n• Размер упаковки: 70x46.5x40.5 см\nПоставка под заказ.",
     "drive": "Ручной",
-    "automatic": false,
     "stations": "1",
+    "automatic": false,
     "size_cm": "38×38",
     "width_mm": 380,
-    "needs_review": false,
-    "price_status": "Цена из каталога Avito 10.10.2026",
-    "price_source": "Avito_BF80BEBC8B88BBB5BDBDBEB5_8182B0B2BAB8_B1B5B7_BBB8BCB882BEB2_9CBE81BAB2B.xlsx",
-    "sliding_table": false,
+    "wide": false,
+    "stock_moscow": false,
     "head_movement": "fixed",
-    "filter_confirmations": {
-      "stations": {
-        "value": "1",
-        "source": "owner_photo_review",
-        "confirmed_at": "2026-10-16",
-        "review_group": "21"
-      },
-      "sliding_table": {
-        "value": false,
-        "source": "owner_photo_review",
-        "confirmed_at": "2026-10-16",
-        "review_group": "21"
-      },
-      "head_movement": {
-        "value": "fixed",
-        "source": "owner_photo_review",
-        "confirmed_at": "2026-10-16",
-        "review_group": "21"
-      }
-    }
+    "thermoplate_count": 1,
+    "pressing_motion": "vertical",
+    "image": "https://mne2.ru/catalog/images/jiangchuan-factory-catalog/jc-1ad.webp",
+    "images": [
+      "https://mne2.ru/catalog/images/jiangchuan-factory-catalog/jc-1ad.webp"
+    ],
+    "price_rub": 25656,
+    "sliding_table": false,
+    "avito_id": "8264139730"
   },
   {
     "category": "flat",
     "brand": "JiangChuan",
     "sku": "JC-1AD-B58-02",
-    "model": "JC-1AD-B58-02",
-    "title": "Термопресс 60×40 см JiangChuan",
-    "avito_id": "8306769017",
-    "image": "",
-    "images": [],
-    "description": "Термопресс для сублимации и термотрансфера на плоские заготовки. Подходит для мастерских, рекламных производств и печати на заказ.\n\nТехническое описание\n\nПроизводитель: Guangzhou Jiangchuan Printing Equipment Co., Ltd\n Модель: JC-1AD\n Исполнение: 60×40 см\n Основные характеристики:\n • Размер рабочей зоны: 60×40 см\n• Мощность: 3.5 кВт\n• Температура: 0-260°C\n• Время: 0-999 s\n• Вес: 42 кг\n• Размер упаковки: 70x67x40 см",
-    "price_rub": 34595,
+    "model": "JC-1AD",
+    "title": "Термопресс 60×40 см ручной JiangChuan JC-1AD",
+    "description": "Ручной плоский пресс JiangChuan JC‑1AD с рычажным прижимом, цифровым контроллером и неподвижным рабочим столом. Предназначен для нанесения термотрансферов на текстиль и другие совместимые плоские заготовки.\n\nПроизводитель: Guangzhou Jiangchuan Printing Equipment Co., Ltd\n Модель: JC-1AD\n Исполнение: 60×40 см\n Основные характеристики:\n • Размер рабочей зоны: 60×40 см\n• Мощность: 3.5 кВт\n• Температура: 0-260°C\n• Время: 0-999 s\n• Вес: 42 кг\n• Размер упаковки: 70x67x40 см\nПоставка под заказ.",
     "drive": "Ручной",
-    "automatic": false,
     "stations": "1",
+    "automatic": false,
     "size_cm": "60×40",
     "width_mm": 600,
-    "needs_review": false,
-    "price_status": "Цена из каталога Avito 10.10.2026",
-    "price_source": "Avito_BF80BEBC8B88BBB5BDBDBEB5_8182B0B2BAB8_B1B5B7_BBB8BCB882BEB2_9CBE81BAB2B.xlsx",
-    "sliding_table": false,
+    "wide": false,
+    "stock_moscow": false,
     "head_movement": "fixed",
-    "filter_confirmations": {
-      "stations": {
-        "value": "1",
-        "source": "owner_photo_review",
-        "confirmed_at": "2026-10-16",
-        "review_group": "21"
-      },
-      "sliding_table": {
-        "value": false,
-        "source": "owner_photo_review",
-        "confirmed_at": "2026-10-16",
-        "review_group": "21"
-      },
-      "head_movement": {
-        "value": "fixed",
-        "source": "owner_photo_review",
-        "confirmed_at": "2026-10-16",
-        "review_group": "21"
-      }
-    }
+    "thermoplate_count": 1,
+    "pressing_motion": "vertical",
+    "image": "https://mne2.ru/catalog/images/jiangchuan-factory-catalog/jc-1ad.webp",
+    "images": [
+      "https://mne2.ru/catalog/images/jiangchuan-factory-catalog/jc-1ad.webp"
+    ],
+    "price_rub": 35954,
+    "sliding_table": false,
+    "avito_id": "8306769017"
   },
   {
     "category": "flat",
