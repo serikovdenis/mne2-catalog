@@ -1965,7 +1965,7 @@
     "head_movement": "fixed",
     "thermoplate_count": 1,
     "pressing_motion": "vertical",
-    "price_rub": 414570,
+    "price_rub": 414595,
     "avito_id": "8493410173"
   },
   {
@@ -3843,7 +3843,7 @@
     "head_movement": "fixed",
     "thermoplate_count": 1,
     "pressing_motion": "vertical",
-    "price_rub": 25656,
+    "price_rub": 25645,
     "sliding_table": false,
     "avito_id": "8264139730"
   },
@@ -3863,7 +3863,7 @@
     "head_movement": "fixed",
     "thermoplate_count": 1,
     "pressing_motion": "vertical",
-    "price_rub": 35954,
+    "price_rub": 35945,
     "sliding_table": false,
     "avito_id": "8306769017"
   },
@@ -4069,7 +4069,7 @@
     "model": "JC-56D",
     "title": "DTF-шейкер с сушкой 60 см JiangChuan JC-56D",
     "avito_id": "8406530211",
-    "price_rub": 314529,
+    "price_rub": 314545,
     "equipment_type": "powder_shaker_dryer",
     "width_mm": 600,
     "size_cm": null,
@@ -4875,7 +4875,7 @@
     "sku": "JC-8A2Q-B47-04",
     "model": "JC-8A2Q",
     "title": "Термопресс 160×110 см пневматический полуавтомат, 2 стола",
-    "price_rub": 748400,
+    "price_rub": 748395,
     "drive": "Пневматический",
     "automatic": false,
     "stations": "2",
@@ -4895,7 +4895,7 @@
     "sku": "JC-8A2Y-B55-04",
     "model": "JC-8A2Y",
     "title": "Термопресс 160×110 см гидравлический полуавтомат, 2 стола",
-    "price_rub": 803450,
+    "price_rub": 803445,
     "drive": "Гидравлический",
     "automatic": false,
     "stations": "2",
@@ -4915,7 +4915,7 @@
     "sku": "JC-8B2Q-B48-04",
     "model": "JC-8B2Q",
     "title": "Термопресс 160×110 см пневматический автомат, 2 стола",
-    "price_rub": 889383,
+    "price_rub": 889395,
     "drive": "Пневматический",
     "automatic": true,
     "stations": "2",
@@ -4935,7 +4935,7 @@
     "sku": "JC-8B2Y-B56-04",
     "model": "JC-8B2Y",
     "title": "Термопресс 160×110 см гидравлический автомат, 2 стола",
-    "price_rub": 958561,
+    "price_rub": 958545,
     "drive": "Гидравлический",
     "automatic": true,
     "stations": "2",
@@ -4955,7 +4955,7 @@
     "sku": "JC-8A2Q-B47-05",
     "model": "JC-8A2Q",
     "title": "Термопресс 150×100 см пневматический полуавтомат, 2 стола",
-    "price_rub": 745421,
+    "price_rub": 745445,
     "drive": "Пневматический",
     "automatic": false,
     "stations": "2",
@@ -4975,7 +4975,7 @@
     "sku": "JC-8A2Q-B47-06",
     "model": "JC-8A2Q",
     "title": "Термопресс 160×100 см пневматический полуавтомат, 2 стола",
-    "price_rub": 721641,
+    "price_rub": 721645,
     "drive": "Пневматический",
     "automatic": false,
     "stations": "2",
@@ -4995,7 +4995,7 @@
     "sku": "JC-8A2Y-B55-05",
     "model": "JC-8A2Y",
     "title": "Термопресс 150×100 см гидравлический полуавтомат, 2 стола",
-    "price_rub": 762556,
+    "price_rub": 762545,
     "drive": "Гидравлический",
     "automatic": false,
     "stations": "2",
@@ -5015,7 +5015,7 @@
     "sku": "JC-8A2Y-B55-06",
     "model": "JC-8A2Y",
     "title": "Термопресс 160×100 см гидравлический полуавтомат, 2 стола",
-    "price_rub": 791555,
+    "price_rub": 791545,
     "drive": "Гидравлический",
     "automatic": false,
     "stations": "2",
@@ -5055,7 +5055,7 @@
     "sku": "JC-8B2Q-B48-06",
     "model": "JC-8B2Q",
     "title": "Термопресс 160×100 см пневматический автомат, 2 стола",
-    "price_rub": 854415,
+    "price_rub": 854395,
     "drive": "Пневматический",
     "automatic": true,
     "stations": "2",
@@ -5115,7 +5115,7 @@
     "sku": "JC-8B2Y-B56-06",
     "model": "JC-8B2Y",
     "title": "Термопресс 160×100 см гидравлический автомат, 2 стола",
-    "price_rub": 923615,
+    "price_rub": 923595,
     "drive": "Гидравлический",
     "automatic": true,
     "stations": "2",
@@ -5145,7 +5145,7 @@
     "head_movement": "fixed",
     "thermoplate_count": 1,
     "pressing_motion": "vertical",
-    "price_rub": 28240,
+    "price_rub": 28245,
     "sliding_table": false
   },
   {
@@ -5164,7 +5164,7 @@
     "head_movement": "fixed",
     "thermoplate_count": 1,
     "pressing_motion": "vertical",
-    "price_rub": 37577,
+    "price_rub": 37595,
     "sliding_table": false
   },
   {
@@ -5183,7 +5183,7 @@
     "head_movement": "fixed",
     "thermoplate_count": 1,
     "pressing_motion": "vertical",
-    "price_rub": 75561,
+    "price_rub": 75545,
     "sliding_table": false
   },
   {
@@ -5202,7 +5202,7 @@
     "head_movement": "fixed",
     "thermoplate_count": 1,
     "pressing_motion": "vertical",
-    "price_rub": 92441,
+    "price_rub": 92445,
     "sliding_table": false
   },
   {
@@ -5218,6 +5218,6 @@
     "drive": "",
     "stations": "",
     "automatic": false,
-    "price_rub": 169292
+    "price_rub": 169295
   }
 ]
