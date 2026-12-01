@@ -3208,7 +3208,7 @@
     ],
     "video": "/catalog/images/HJD-K601/video.mp4",
     "brochure": "/catalog/images/HJD-K601/brochure.pdf",
-    "stock_moscow": false,
+    "stock_moscow": true,
     "no_prepayment": true
   },
   {
