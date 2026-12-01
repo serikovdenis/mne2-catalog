@@ -1,0 +1,497 @@
+{
+  "JC-26B-B02-01": {
+    "label": "JC-26B 1221H",
+    "drum_width_mm": 1200,
+    "diameter_mm": 210,
+    "transfer_mm": 1100,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 1, col. 1"
+  },
+  "JC-26B-B02-02": {
+    "label": "JC-26B 1721H",
+    "drum_width_mm": 1700,
+    "diameter_mm": 210,
+    "transfer_mm": 1600,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 1, col. 2"
+  },
+  "JC-26B-B02-03": {
+    "label": "JC-26B 1821H",
+    "drum_width_mm": 1800,
+    "diameter_mm": 210,
+    "transfer_mm": 1700,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 1, col. 3"
+  },
+  "JC-26B-B03-01": {
+    "label": "JC-26B 1221S",
+    "drum_width_mm": 1200,
+    "diameter_mm": 210,
+    "transfer_mm": 1100,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 2, col. 1"
+  },
+  "JC-26B-B03-02": {
+    "label": "JC-26B 1321S",
+    "drum_width_mm": 1300,
+    "diameter_mm": 210,
+    "transfer_mm": 1200,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 2, col. 2"
+  },
+  "JC-26B-B03-03": {
+    "label": "JC-26B 1821S",
+    "drum_width_mm": 1800,
+    "diameter_mm": 210,
+    "transfer_mm": 1700,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 2, col. 3"
+  },
+  "JC-26B-B04-01": {
+    "label": "JC-26B 1221Pro",
+    "drum_width_mm": 1200,
+    "diameter_mm": 210,
+    "transfer_mm": 1100,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 3, col. 1"
+  },
+  "JC-26B-B04-02": {
+    "label": "JC-26B 1721Pro",
+    "drum_width_mm": 1700,
+    "diameter_mm": 210,
+    "transfer_mm": 1600,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 3, col. 2"
+  },
+  "JC-26B-B04-03": {
+    "label": "JC-26B 1821Pro",
+    "drum_width_mm": 1800,
+    "diameter_mm": 210,
+    "transfer_mm": 1700,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 3, col. 3"
+  },
+  "JC-26B-B05-01": {
+    "label": "JC-26B 1832H",
+    "drum_width_mm": 1800,
+    "diameter_mm": 320,
+    "transfer_mm": 1700,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 4, col. 1"
+  },
+  "JC-26B-B05-02": {
+    "label": "JC-26B 1932H",
+    "drum_width_mm": 1900,
+    "diameter_mm": 320,
+    "transfer_mm": 1800,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 4, col. 2"
+  },
+  "JC-26B-B05-03": {
+    "label": "JC-26B 2032H",
+    "drum_width_mm": 2000,
+    "diameter_mm": 320,
+    "transfer_mm": 1900,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 4, col. 3"
+  },
+  "JC-26B-B06-01": {
+    "label": "JC-26B 1842H",
+    "drum_width_mm": 1800,
+    "diameter_mm": 420,
+    "transfer_mm": 1700,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 5, col. 1"
+  },
+  "JC-26B-B06-02": {
+    "label": "JC-26B 2042H",
+    "drum_width_mm": 2000,
+    "diameter_mm": 420,
+    "transfer_mm": 1900,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 5, col. 2"
+  },
+  "JC-26B-B06-03": {
+    "label": "JC-26B 3242H",
+    "drum_width_mm": 3200,
+    "diameter_mm": 420,
+    "transfer_mm": 3100,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 5, col. 3"
+  },
+  "JC-26B-B06-04": {
+    "label": "JC-26B 1860H",
+    "drum_width_mm": 1800,
+    "diameter_mm": 600,
+    "transfer_mm": 1700,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 5, col. 4"
+  },
+  "JC-26B-B06-05": {
+    "label": "JC-26B 2060H",
+    "drum_width_mm": 2000,
+    "diameter_mm": 600,
+    "transfer_mm": 1900,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 5, col. 5"
+  },
+  "JC-26B-B06-06": {
+    "label": "JC-26B 3260H",
+    "drum_width_mm": 3200,
+    "diameter_mm": 600,
+    "transfer_mm": 3100,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 5, col. 6"
+  },
+  "JC-26B-B07-01": {
+    "label": "JC-26B 1842H",
+    "drum_width_mm": 1800,
+    "diameter_mm": 420,
+    "transfer_mm": 1700,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 6, col. 1"
+  },
+  "JC-26B-B07-02": {
+    "label": "JC-26B 2042H",
+    "drum_width_mm": 2000,
+    "diameter_mm": 420,
+    "transfer_mm": 1900,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 6, col. 2"
+  },
+  "JC-26B-B07-03": {
+    "label": "JC-26B 2642H",
+    "drum_width_mm": 2600,
+    "diameter_mm": 420,
+    "transfer_mm": 2500,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 6, col. 3"
+  },
+  "JC-26B-B07-04": {
+    "label": "JC-26B 1860H",
+    "drum_width_mm": 1800,
+    "diameter_mm": 600,
+    "transfer_mm": 1700,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 6, col. 4"
+  },
+  "JC-26B-B07-05": {
+    "label": "JC-26B 2060H",
+    "drum_width_mm": 2000,
+    "diameter_mm": 600,
+    "transfer_mm": 1900,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 6, col. 5"
+  },
+  "JC-26B-B07-06": {
+    "label": "JC-26B 2660H",
+    "drum_width_mm": 2600,
+    "diameter_mm": 600,
+    "transfer_mm": 2500,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 6, col. 6"
+  },
+  "JC-26B-B08-01": {
+    "label": "JC-26B 1742Piece",
+    "drum_width_mm": 1700,
+    "diameter_mm": 420,
+    "transfer_mm": 1600,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 7, col. 1"
+  },
+  "JC-26B-B08-02": {
+    "label": "JC-26B 1842Piece",
+    "drum_width_mm": 1800,
+    "diameter_mm": 420,
+    "transfer_mm": 1700,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 7, col. 2"
+  },
+  "JC-26B-B08-03": {
+    "label": "JC-26B 2042Piece",
+    "drum_width_mm": 2000,
+    "diameter_mm": 420,
+    "transfer_mm": 1900,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 7, col. 3"
+  },
+  "JC-26B-B08-04": {
+    "label": "JC-26B 1760Piece",
+    "drum_width_mm": 1700,
+    "diameter_mm": 600,
+    "transfer_mm": 1600,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 7, col. 4"
+  },
+  "JC-26B-B08-05": {
+    "label": "JC-26B 1860Piece",
+    "drum_width_mm": 1800,
+    "diameter_mm": 600,
+    "transfer_mm": 1700,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 7, col. 5"
+  },
+  "JC-26B-B08-06": {
+    "label": "JC-26B 2060Piece",
+    "drum_width_mm": 2000,
+    "diameter_mm": 600,
+    "transfer_mm": 1900,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 7, col. 6"
+  },
+  "JC-26B-B09-01": {
+    "label": "JC-26B 1742CP",
+    "drum_width_mm": 1700,
+    "diameter_mm": 420,
+    "transfer_mm": 1600,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 8, col. 1"
+  },
+  "JC-26B-B09-02": {
+    "label": "JC-26B 1842CP",
+    "drum_width_mm": 1800,
+    "diameter_mm": 420,
+    "transfer_mm": 1700,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 8, col. 2"
+  },
+  "JC-26B-B09-03": {
+    "label": "JC-26B 2042CP",
+    "drum_width_mm": 2000,
+    "diameter_mm": 420,
+    "transfer_mm": 1900,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 8, col. 3"
+  },
+  "JC-26B-B09-04": {
+    "label": "JC-26B 1760CP",
+    "drum_width_mm": 1700,
+    "diameter_mm": 600,
+    "transfer_mm": 1600,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 8, col. 4"
+  },
+  "JC-26B-B09-05": {
+    "label": "JC-26B 1860CP",
+    "drum_width_mm": 1800,
+    "diameter_mm": 600,
+    "transfer_mm": 1700,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 8, col. 5"
+  },
+  "JC-26B-B09-06": {
+    "label": "JC-26B 2060CP",
+    "drum_width_mm": 2000,
+    "diameter_mm": 600,
+    "transfer_mm": 1900,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 8, col. 6"
+  },
+  "JC-26BBP-B10-01": {
+    "label": "JC-26BBP 1880H",
+    "drum_width_mm": 1800,
+    "diameter_mm": 800,
+    "transfer_mm": 1700,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 9, col. 1"
+  },
+  "JC-26BBP-B10-02": {
+    "label": "JC-26BBP 2080H",
+    "drum_width_mm": 2000,
+    "diameter_mm": 800,
+    "transfer_mm": 1900,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 9, col. 2"
+  },
+  "JC-26BBP-B10-03": {
+    "label": "JC-26BBP 19100H",
+    "drum_width_mm": 1900,
+    "diameter_mm": 1000,
+    "transfer_mm": 1800,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 9, col. 3"
+  },
+  "JC-26BBP-B10-04": {
+    "label": "JC-26BBP 20100H",
+    "drum_width_mm": 2000,
+    "diameter_mm": 1000,
+    "transfer_mm": 1900,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 9, col. 4"
+  },
+  "JC-26BBP-B10-05": {
+    "label": "JC-26BBP 20120H",
+    "drum_width_mm": 2000,
+    "diameter_mm": 1200,
+    "transfer_mm": 1900,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 9, col. 5"
+  },
+  "JC-26CB-B12-01": {
+    "label": "JC-26CB",
+    "drum_width_mm": 400,
+    "diameter_mm": 210,
+    "transfer_mm": 300,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 11, col. 1"
+  },
+  "JC-26CB-B12-02": {
+    "label": "JC-26CB",
+    "drum_width_mm": 700,
+    "diameter_mm": 210,
+    "transfer_mm": 600,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 11, col. 2"
+  },
+  "JC-26CB-B13-01": {
+    "label": "JC-26CB",
+    "drum_width_mm": 600,
+    "diameter_mm": 210,
+    "transfer_mm": 500,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 12, col. 1"
+  },
+  "JC-26CA-B15-01": {
+    "label": "JC-26CA",
+    "drum_width_mm": 900,
+    "diameter_mm": 600,
+    "transfer_mm": 800,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 14, col. 1"
+  },
+  "JC-26D-B16-01": {
+    "label": "JC-26D",
+    "drum_width_mm": 1200,
+    "diameter_mm": 210,
+    "transfer_mm": 1100,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 15, col. 1"
+  },
+  "JC-26D-B16-02": {
+    "label": "JC-26D",
+    "drum_width_mm": 1700,
+    "diameter_mm": 210,
+    "transfer_mm": 1600,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 15, col. 2"
+  },
+  "JC-26D-B16-03": {
+    "label": "JC-26D",
+    "drum_width_mm": 1800,
+    "diameter_mm": 210,
+    "transfer_mm": 1700,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 15, col. 3"
+  },
+  "JC-26D-B17-01": {
+    "label": "JC-26D",
+    "drum_width_mm": 1700,
+    "diameter_mm": 420,
+    "transfer_mm": 1600,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 16, col. 1"
+  },
+  "JC-26D-B17-02": {
+    "label": "JC-26D",
+    "drum_width_mm": 3200,
+    "diameter_mm": 420,
+    "transfer_mm": 3100,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 16, col. 2"
+  },
+  "JC-26D-B17-03": {
+    "label": "JC-26D",
+    "drum_width_mm": 1700,
+    "diameter_mm": 600,
+    "transfer_mm": 1600,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 16, col. 3"
+  },
+  "JC-26D-B17-04": {
+    "label": "JC-26D",
+    "drum_width_mm": 3200,
+    "diameter_mm": 600,
+    "transfer_mm": 3100,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 16, col. 4"
+  },
+  "JC-26D-B18-01": {
+    "label": "JC-26D",
+    "drum_width_mm": 1700,
+    "diameter_mm": 600,
+    "transfer_mm": 1600,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 17, col. 1"
+  },
+  "JC-26D-B18-02": {
+    "label": "JC-26D",
+    "drum_width_mm": 2000,
+    "diameter_mm": 600,
+    "transfer_mm": 1900,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 17, col. 2"
+  },
+  "JC-26D-B18-03": {
+    "label": "JC-26D",
+    "drum_width_mm": 3200,
+    "diameter_mm": 600,
+    "transfer_mm": 3100,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 17, col. 3"
+  },
+  "JC-26D-B19-01": {
+    "label": "JC-26D",
+    "drum_width_mm": 1700,
+    "diameter_mm": 800,
+    "transfer_mm": 1600,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 18, col. 1"
+  },
+  "JC-26D-B19-02": {
+    "label": "JC-26D",
+    "drum_width_mm": 2000,
+    "diameter_mm": 800,
+    "transfer_mm": 1900,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 18, col. 2"
+  },
+  "JC-26D-B19-03": {
+    "label": "JC-26D",
+    "drum_width_mm": 3200,
+    "diameter_mm": 800,
+    "transfer_mm": 3100,
+    "reference": "JiangChuan, 2026 New Catalogue, p. 18, col. 3"
+  },
+  "HT-1220P-T2B": {
+    "label": "HT-1220P T2B",
+    "drum_width_mm": 1200,
+    "diameter_mm": 200,
+    "transfer_mm": null,
+    "reference": "Fulei Catalogue, p. 14; https://www.eqdigital.com.ar/calandras/"
+  },
+  "HT-1232-T2B": {
+    "label": "HT-1232 T2B",
+    "drum_width_mm": 1200,
+    "diameter_mm": 320,
+    "transfer_mm": null,
+    "reference": "Fulei Catalogue, p. 15; https://www.eqdigital.com.ar/calandras/"
+  },
+  "HT-1720P-T2B": {
+    "label": "HT-1720P T2B",
+    "drum_width_mm": 1700,
+    "diameter_mm": 200,
+    "transfer_mm": 1700,
+    "reference": "Fulei Catalogue, p. 14; https://www.eqdigital.com.ar/calandras/"
+  },
+  "HT-1732-T2B": {
+    "label": "HT-1732 T2B",
+    "drum_width_mm": 1700,
+    "diameter_mm": 320,
+    "transfer_mm": null,
+    "reference": "Fulei Catalogue, p. 15; https://www.eqdigital.com.ar/calandras/"
+  },
+  "HT-1742-T2B": {
+    "label": "HT-1742 T2B",
+    "drum_width_mm": 1700,
+    "diameter_mm": 420,
+    "transfer_mm": null,
+    "reference": "Fulei Catalogue, p. 15; https://www.eqdigital.com.ar/calandras/"
+  },
+  "HT-2042-T2B": {
+    "label": "HT-2042 T2B",
+    "drum_width_mm": 2000,
+    "diameter_mm": 420,
+    "transfer_mm": null,
+    "reference": "Fulei Catalogue, p. 15; https://www.eqdigital.com.ar/calandras/"
+  },
+  "HT-1732B2T": {
+    "label": "HT-1732 B2T",
+    "drum_width_mm": null,
+    "diameter_mm": 320,
+    "transfer_mm": null,
+    "reference": "Fulei Catalogue, p. 16; https://allart-service.ru/news/postuplenie-kalandrov-colors-1720p-shirinoy-170-sm-i-maslonapolnennym-barabanom/",
+    "nominal_mm": 1700
+  },
+  "HT-1742B2T": {
+    "label": "HT-1742 B2T",
+    "drum_width_mm": null,
+    "diameter_mm": 420,
+    "transfer_mm": null,
+    "reference": "Fulei Catalogue, p. 16; https://allart-service.ru/news/postuplenie-kalandrov-colors-1720p-shirinoy-170-sm-i-maslonapolnennym-barabanom/",
+    "nominal_mm": 1700
+  },
+  "HT-1860B2T": {
+    "label": "HT-1860 B2T",
+    "drum_width_mm": null,
+    "diameter_mm": 600,
+    "transfer_mm": null,
+    "reference": "Fulei Catalogue, p. 16; https://allart-service.ru/news/postuplenie-kalandrov-colors-1720p-shirinoy-170-sm-i-maslonapolnennym-barabanom/",
+    "nominal_mm": 1800
+  },
+  "HT-2042B2T": {
+    "label": "HT-2042 B2T",
+    "drum_width_mm": null,
+    "diameter_mm": 420,
+    "transfer_mm": null,
+    "reference": "Fulei Catalogue, p. 16; https://allart-service.ru/news/postuplenie-kalandrov-colors-1720p-shirinoy-170-sm-i-maslonapolnennym-barabanom/",
+    "nominal_mm": 2000
+  },
+  "HT-3342B2T": {
+    "label": "HT-3342 B2T",
+    "drum_width_mm": null,
+    "diameter_mm": 420,
+    "transfer_mm": null,
+    "reference": "Fulei Catalogue, p. 16; https://allart-service.ru/news/postuplenie-kalandrov-colors-1720p-shirinoy-170-sm-i-maslonapolnennym-barabanom/",
+    "nominal_mm": 3300
+  },
+  "HJD-270X1900": {
+    "label": "270×1900",
+    "drum_width_mm": null,
+    "diameter_mm": 270,
+    "transfer_mm": 1900,
+    "reference": "HJD-DP07-02, Model 270, product parameters; https://www.hjdprinter.com/roller-heat-transfer-machine/"
+  }
+}
