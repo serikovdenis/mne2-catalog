@@ -1,5 +1,7 @@
 name: Show printhead quantity in HJD printer titles
 on:
+  workflow_dispatch:
+  create:
   push:
     branches: [main]
     paths: ['scripts/head_titles.py']
@@ -10,6 +12,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
+    if: github.event_name != 'create' || (github.event.ref_type == 'branch' && github.event.ref == 'publish-hjd-titles-20261202')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
