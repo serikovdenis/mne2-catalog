@@ -93,6 +93,8 @@ def apply(changes, read, write):
     done = []
     try:
         for path, (before, after) in changes.items():
+            if read(path) != before:
+                raise RuntimeError(f'Concurrent site update before upload: {path}')
             write(path, after)
             done.append((path, before, after))
             if read(path) != after:
