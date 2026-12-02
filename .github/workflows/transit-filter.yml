@@ -1,0 +1,19 @@
+name: Publish Moscow transit filter
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/transit_filter.py']
+permissions:
+  contents: read
+concurrency:
+  group: mne2-hjd-card-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/transit_filter.py
+        env:
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
