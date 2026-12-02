@@ -27,6 +27,7 @@ def run(read,write):
         page=page.replace(escape(original[sku]),escape(title))
         assert '<h1>'+title+'</h1>' in page and json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',page,re.S)[1])['name']==title
         write(path,old,page.encode())
+        print("Verified",sku,title,flush=True)
     write('data/part4.json',data,(json.dumps(rows,ensure_ascii=False,indent=2)+'\n').encode())
     payload=json.dumps(records,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
     write('index.html',idx,(s[:m.start(1)]+payload+s[m.end(1):]).encode())
