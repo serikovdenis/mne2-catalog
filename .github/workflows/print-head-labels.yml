@@ -1,0 +1,20 @@
+name: Publish printhead counts below catalog titles
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/print-head-labels.yml', 'scripts/print_head_labels.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mne2-hjd-card-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/print_head_labels.py
+        env:
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
