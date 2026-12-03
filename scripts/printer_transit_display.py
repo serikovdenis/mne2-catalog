@@ -45,6 +45,8 @@ def detail(s, count, transit):
         s=OLD_HEAD_STYLE.sub('',OLD_HEAD_LINE.sub('',s))
         if 'mne2PrintHeads' in s:raise ValueError('Unexpected secondary head count')
     if transit:
+        # A returning visitor may still have the pre-transit stylesheet in cache.
+        s=re.sub(r'(/catalog/product/product\.css)(?:\?[^"]*)?"',r'\1?v=transit-payment-1"',s,count=1)
         def payment(m):
             body=m[2]
             if 'В пути в Москву' not in body:raise ValueError('Unknown transit label')
