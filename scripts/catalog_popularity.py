@@ -17,7 +17,20 @@ ROOT='www/mne2.ru/catalog/'
 CACHE='data/mne2-catalog-access-rollups-v1.json'
 PUBLIC=ROOT+'data/popularity.json'
 ARCHIVE=re.compile(r'mne2\.ru_access\.log-(\d{8})\.gz$')
-ENTRY=re.compile(rb'\[(\d\d/\w{3}/\d{4}:\d\d):\d\d:\d\d ([+-]\d{4})\]\s+"GET /catalog/product/([^/\s?#"]+)/(?:index\.html)?(?:\?[^\s"]*)? HTTP/[\d.]+" (200|304)\s+(?:\d+|-)\s+"[^"]*"\s+"([^"]*)"')
+STAMP=re.compile(rb'(\d\d/\w{3}/\d{4}:\d\d):\d\d:\d\d(?: ([+-]\d{4}))?')
+REQUEST=re.compile(rb'"GET /catalog/product/([^/\s?#"]+)(?:/(?:index\.html)?)?(?:\?[^\s"]*)? HTTP/[\d.]+"\s+(200|304)\b')
+SHAPE_SAMPLES=set()
+def note_format(line):
+    if len(SHAPE_SAMPLES)>=5:return
+    def mask(m):
+        v=m[0]
+        if v.startswith(b'"GET '):
+            return b'"GET /catalog/product/SLUG'+(b'/index.html' if b'/index.html' in v else b'')+(b'/' if b'/ HTTP' in v else b'')+(b'?Q' if b'?' in v else b'')+b' HTTP"'
+        if v.startswith(b'['):return b'[TIMESTAMP]' if STAMP.search(v) else b'[FIELD]'
+        if v.startswith(b'"'):return b'"FIELD"'
+        if v in {b'200',b'304',b'301',b'404',b'302'}:return v
+        return b'N' if v.isdigit() else b'X'
+    SHAPE_SAMPLES.add(re.sub(rb'"[^"]*"|\[[^\]]*\]|[^\s]+',mask,line).strip()[:300].decode('ascii','replace'))
 ROBOT=re.compile(rb'bot\b|\bbot|spider|crawl|slurp|yandex|bytespider|headless|playwright|puppeteer|python|curl/|wget/|go-http-client|httpclient|facebookexternalhit|lighthouse|httpx|uptimerobot|preview|whatsapp|monitoring|petalsearch|bingpreview',re.I)
 MOSCOW=ZoneInfo('Europe/Moscow')
 
@@ -32,13 +45,18 @@ def count_log(lines):
     for line in lines:
         if b'GET /catalog/product/' not in line:continue
         product_requests+=1
-        m=ENTRY.search(line)
-        if not m:continue
+        m=REQUEST.search(line);stamp=STAMP.search(line)
+        if not (m and stamp):
+            note_format(line)
+            continue
         recognized+=1
-        agent=m[5]
-        if agent in (b'',b'-') or ROBOT.search(agent):continue
-        slug=unquote(m[3].decode('ascii','replace')).lower()
-        days[local_day(m[1],m[2])][slug]+=1
+        fields=re.findall(rb'"([^"]*)"',line[m.end():])
+        agent=fields[1] if len(fields)>1 else (fields[0] if fields else b'')
+        if not agent or agent==b'-' or ROBOT.search(agent):
+            note_format(line)
+            continue
+        slug=unquote(m[1].decode('ascii','replace')).lower()
+        days[local_day(stamp[1],stamp[2] or b'+0300')][slug]+=1
     return {'days':dict(days),'product_requests':product_requests,'recognized':recognized}
 
 def read(ftp,path):
@@ -88,11 +106,11 @@ def main():
             for date,views in record['days'].items():
                 if first.isoformat()<=date<=today.isoformat():total.update(views)
         if logfiles()!=files:raise RuntimeError('Access logs rotated during refresh. Retry.')
-        if seen and not parsed:raise RuntimeError('Unrecognized access log format')
+        if seen and not parsed:raise RuntimeError('Unrecognized access log format: '+repr(sorted(SHAPE_SAMPLES)))
         views={sku:total[slug] for slug,sku in slugs.items() if total[slug]}
         stats=dict(start=first.isoformat(),through=today.isoformat(),updated_at=datetime.now(timezone.utc).isoformat(timespec='seconds'),views=views)
         print(f'{len(files)} log files, {parsed} parsed successful page requests, {sum(views.values())} qualifying views across {len(views)} current products',flush=True)
-        if not sum(views.values()) and seen:raise RuntimeError('No verified product views. Prior ranking preserved.')
+        if not sum(views.values()) and seen:raise RuntimeError('No verified product views; log structures: '+repr(sorted(SHAPE_SAMPLES)))
         if cache!=cached:
             try:put(ftp,CACHE,json.dumps(cache,separators=(',',':')).encode())
             except ftplib.error_perm:print('Optional archive cache unavailable')
