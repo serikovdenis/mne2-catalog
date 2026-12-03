@@ -5,7 +5,7 @@ on:
     - cron: '19 * * * *'
   push:
     branches: [main]
-    paths: ['scripts/catalog_popularity.py', '.github/workflows/catalog-popularity.yml']
+    paths: ['scripts/catalog_popularity.py', 'scripts/catalog_views_report.py', 'scripts/publish_owner_views.py', 'owner-report/**', '.github/workflows/catalog-popularity.yml']
 permissions:
   contents: read
 concurrency:
@@ -17,6 +17,11 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - run: php -l owner-report/index.php && node --check owner-report/report.js
       - run: python scripts/catalog_popularity.py
+        env:
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      - if: github.event_name != 'schedule'
+        run: python scripts/publish_owner_views.py
         env:
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}

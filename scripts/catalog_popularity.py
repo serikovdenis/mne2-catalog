@@ -12,6 +12,7 @@ import ssl
 import tempfile
 from urllib.parse import unquote
 from zoneinfo import ZoneInfo
+from catalog_views_report import build, REPORT
 
 ROOT='www/mne2.ru/catalog/'
 CACHE='data/mne2-catalog-access-rollups-v1.json'
@@ -42,7 +43,11 @@ def count_log(lines):
     days=defaultdict(Counter)
     product_requests=0
     recognized=0
+    earliest=None
     for line in lines:
+        if earliest is None:
+            timestamp=STAMP.search(line)
+            if timestamp:earliest=local_day(timestamp[1],timestamp[2] or b'+0300')
         if b'GET /catalog/product/' not in line:continue
         product_requests+=1
         m=REQUEST.search(line);stamp=STAMP.search(line)
@@ -57,7 +62,7 @@ def count_log(lines):
             continue
         slug=unquote(m[1].decode('ascii','replace')).lower()
         days[local_day(stamp[1],stamp[2] or b'+0300')][slug]+=1
-    return {'days':dict(days),'product_requests':product_requests,'recognized':recognized}
+    return {'days':dict(days),'product_requests':product_requests,'recognized':recognized,'first_log_day':earliest}
 
 def read(ftp,path):
     b=io.BytesIO()
@@ -79,41 +84,55 @@ def main():
         slugs={p['sku'].lower():p['sku'] for p in rows}
         # Use the same non-ASCII slug mapping as catalogProductPath().
         paths=re.search(r'Object\.hasOwn\((\{[^}]*\}),p\.sku',s)
-        if paths:
-            slugs.update({slug:sku for sku,slug in json.loads(paths[1]).items()})
+        special=json.loads(paths[1]) if paths else {}
+        slugs.update({slug:sku for sku,slug in special.items()})
         try:cached=json.loads(read(ftp,CACHE))
         except ftplib.error_perm:cached={}
         def logfiles():
-            return sorted(n.split('/')[-1] for n in ftp.nlst('logs') if n.split('/')[-1]=='mne2.ru_access.log' or (ARCHIVE.fullmatch(n.split('/')[-1]) and ARCHIVE.fullmatch(n.split('/')[-1])[1]>=first.strftime('%Y%m%d')))
+            return sorted(n.split('/')[-1] for n in ftp.nlst('logs') if n.split('/')[-1]=='mne2.ru_access.log' or ARCHIVE.fullmatch(n.split('/')[-1]))
         files=logfiles()
         if 'mne2.ru_access.log' not in files:raise RuntimeError('Current access log unavailable')
-        cache={};total=Counter();seen=parsed=0
+        # Do not discard completed archives after the hosting provider rotates them out.
+        cache=dict(cached);active_record=None
         for name in files:
             path='logs/'+name
             archive=bool(ARCHIVE.fullmatch(name));key=''
             if archive:
                 ftp.voidcmd('TYPE I');key=name+'-'+str(ftp.size(path))+'-'+ftp.sendcmd('MDTM '+path).split()[-1]
             record=cached.get(key)
-            if record is None:
+            if record is None or 'first_log_day' not in record:
                 with tempfile.TemporaryFile() as temp:
                     ftp.retrbinary('RETR '+path,temp.write,blocksize=262144)
                     temp.seek(0)
                     if archive:
                         with gzip.GzipFile(fileobj=temp) as stream:record=count_log(stream)
                     else:record=count_log(temp)
-            if archive:cache[key]=record
+            if archive:
+                # A replacement archive with the same filename supersedes the older fingerprint.
+                for old in [old for old in cache if old!=key and old.startswith(name+'-')]:
+                    del cache[old]
+                cache[key]=record
+            else:active_record=record
+        if logfiles()!=files or active_record is None:raise RuntimeError('Access logs rotated during refresh. Retry.')
+        total=Counter();lifetime=Counter();seen=parsed=0;starts=[]
+        for record in [*cache.values(),active_record]:
             seen+=record['product_requests'];parsed+=record['recognized']
-            for date,views in record['days'].items():
-                if first.isoformat()<=date<=today.isoformat():total.update(views)
-        if logfiles()!=files:raise RuntimeError('Access logs rotated during refresh. Retry.')
+            if record.get('first_log_day'):starts.append(record['first_log_day'])
+            for day,counts in record['days'].items():
+                starts.append(day);lifetime.update(counts)
+                if first.isoformat()<=day<=today.isoformat():total.update(counts)
         if seen and not parsed:raise RuntimeError('Unrecognized access log format: '+repr(sorted(SHAPE_SAMPLES)))
         views={sku:total[slug] for slug,sku in slugs.items() if total[slug]}
         stats=dict(start=first.isoformat(),through=today.isoformat(),updated_at=datetime.now(timezone.utc).isoformat(timespec='seconds'),views=views)
         print(f'{len(files)} log files, {parsed} parsed successful page requests, {sum(views.values())} qualifying views across {len(views)} current products',flush=True)
-        if not sum(views.values()) and seen:raise RuntimeError('No verified product views; log structures: '+repr(sorted(SHAPE_SAMPLES)))
+        if not starts:raise RuntimeError('No verified retained traffic history.')
+        lifetime_by_sku=Counter()
+        for slug,n in lifetime.items():
+            if slug in slugs:lifetime_by_sku[slugs[slug]]+=n
+        report=build(rows,special,lifetime_by_sku,min(starts),today.isoformat(),stats['updated_at'])
         if cache!=cached:
-            try:put(ftp,CACHE,json.dumps(cache,separators=(',',':')).encode())
-            except ftplib.error_perm:print('Optional archive cache unavailable')
+            put(ftp,CACHE,json.dumps(cache,separators=(',',':')).encode())
+        put(ftp,REPORT,json.dumps(report,ensure_ascii=False,separators=(',',':')).encode())
         put(ftp,PUBLIC,json.dumps(stats,ensure_ascii=False,separators=(',',':')).encode())
 
 if __name__=='__main__':main()
