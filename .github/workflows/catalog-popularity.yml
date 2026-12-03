@@ -1,0 +1,22 @@
+name: Refresh catalog popularity from access logs
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '19 * * * *'
+  push:
+    branches: [main]
+    paths: ['scripts/catalog_popularity.py', '.github/workflows/catalog-popularity.yml']
+permissions:
+  contents: read
+concurrency:
+  group: mne2-catalog-view-counts
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/catalog_popularity.py
+        env:
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
