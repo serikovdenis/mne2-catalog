@@ -1,0 +1,27 @@
+name: Publish availability ranking and transit settlement
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '27 * * * *'
+  push:
+    branches: [main]
+    paths: ['scripts/catalog_rank_display.py', 'scripts/catalog_ranking.js']
+permissions:
+  contents: read
+concurrency:
+  group: mne2-hjd-card-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply catalog rules
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            python scripts/catalog_rank_display.py --refresh
+          else
+            python scripts/catalog_rank_display.py
+          fi
+        env:
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
