@@ -5,6 +5,8 @@ import json
 import os
 import re
 import ssl
+import sys
+from catalog_articles import wire as wire_catalog
 from html import escape
 
 BOOT = re.compile(r'(<script id="catalogBootstrap" type="application/json">)(.*?)(</script>)', re.S)
@@ -43,40 +45,6 @@ def edited(row):
             raise ValueError(f'Unexpected series title for {sku}')
         return dict(row, title=title)
     return row
-
-JS = """let sharedProductTitles=new Set();
-function prepareCatalogRows(records){
- const rows=[], keys=new Set(), titles=new Set();
- sharedProductTitles=new Set();
- for(const product of records){
-  const sku=String(product.sku).trim().toUpperCase();
-  const key=sku && sku!=='НЕ УКАЗАН'?'sku:'+sku:product.avito_id?'avito:'+product.avito_id:'';
-  if(key && keys.has(key))continue;
-  if(key)keys.add(key);
-  rows.push(product);
-  if(titles.has(product.title))sharedProductTitles.add(product.title);
-  titles.add(product.title);
- }
- return rows;
-}
-function catalogCardTitle(p){
- return sharedProductTitles.has(p.title)?p.title+' · '+p.sku:p.title;
-}
-function catalogCardModel(p){
- return sharedProductTitles.has(p.title) && (!p.model || p.model===p.sku)?'':modelLabel(p);
-}
-"""
-
-def wire_catalog(s):
-    if 'function prepareCatalogRows(' in s:
-        return s
-    def replace(src, old, new, n=1):
-        if src.count(old)!=n:
-            raise ValueError(old)
-        return src.replace(old,new)
-    s=replace(s,'function applyCatalogRecords(records,openRequested){',JS+'function applyCatalogRecords(records,openRequested){')
-    s=replace(s,' items=records;', ' items=prepareCatalogRows(records);')
-    return replace(s,"esc(p.title)+'</a></h3>'+printHeadsLabel(p)+modelLabel(p)", "esc(catalogCardTitle(p))+'</a></h3>'+printHeadsLabel(p)+catalogCardModel(p)",2)
 
 def detail(s, old, new):
     # Source titles are plain text across headings, meta tags, alt and Product schema.
@@ -153,4 +121,10 @@ if __name__=='__main__':
                 raise RuntimeError('Concurrent catalog change at '+path)
             ftp.rename(temp,path)
             if read(path)!=b:raise RuntimeError('Write verification failed for '+path)
-        run(read,write)
+        if '--articles-only' in sys.argv:
+            original = read('index.html')
+            updated = wire_catalog(original.decode()).encode()
+            if original != updated:
+                write('index.html', original, updated)
+        else:
+            run(read,write)
