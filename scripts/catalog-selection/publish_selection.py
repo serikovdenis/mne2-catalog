@@ -1,6 +1,40 @@
 from pathlib import Path
 import ftplib,os,io,sys
+def apply_category_reset(page):
+    """Reuse the catalog reset when a visitor switches categories."""
+    handler = """ document.querySelectorAll('[data-category]').forEach(button => {
+   button.onclick = () => {
+     const category = active === button.dataset.category ? '' : button.dataset.category;
+     pickerStep = 0;
+     pickerAnswers = {};
+     document.getElementById('pickerBody').hidden = true;
+     document.getElementById('pickerStart').hidden = false;
+     resetFilters(category);
+     document.getElementById('resultTitle').scrollIntoView({behavior:'smooth',block:'start'});
+   };
+ });"""
+    changes = [
+        ("function resetFilters(){\n wizardApplied=false;active='';",
+         "function resetFilters(category = ''){\n wizardApplied=false;active=category;"),
+        ("document.getElementById('f-reset').onclick=resetFilters;",
+         "document.getElementById('f-reset').onclick=()=>resetFilters();"),
+        (" document.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>{"
+         "wizardApplied=false;active=active===b.dataset.category?'':b.dataset.category;"
+         "pageSize=24;showCategories();showProducts();"
+         "document.getElementById('resultTitle').scrollIntoView({behavior:'smooth',block:'start'})});",
+         handler),
+    ]
+    for old, new in changes:
+        if page.count(new) == 1 and old not in page:
+            continue
+        if page.count(old) != 1 or new in page:
+            raise ValueError("Unexpected category navigation markup: " + old[:80])
+        page = page.replace(old, new, 1)
+    return page
+
+
 def patch(s):
+    s = apply_category_reset(s)
     if 'function restoreSelection()' in s:return s
     def once(a,b):
         nonlocal s

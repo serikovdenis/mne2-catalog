@@ -441,8 +441,8 @@ function collectionMatch(p,id){
  if(id==='ribbons')return p.category==='special'&&/лент|этикет|строп/i.test(p.title);
  return true;
 }
-function resetFilters(){
- wizardApplied=false;active='';curatedId='';term='';brand='';pageSize=24;
+function resetFilters(category = ''){
+ wizardApplied=false;active=category;curatedId='';term='';brand='';pageSize=24;
  document.getElementById('query').value='';
  for(const id of ['f-equipment','f-thermoplates','f-layout','f-construction','f-drive','f-drawer','f-head','f-stations','f-laminate','f-table-size','f-width-min','f-width-max','f-price-min','f-price-max','brand'])document.getElementById(id).value='';
  for(const id of ['f-stock','f-auto','f-wide','f-priced','f-verified'])document.getElementById(id).checked=false;
@@ -454,7 +454,17 @@ function showCollections(){
 }
 showCategories=function(){
  document.getElementById('categories').innerHTML=categories.map(c=>'<button class="category '+(active===c.id?'active':'')+'" data-category="'+c.id+'"><span class="symbol">'+c.symbol+'</span><strong>'+esc(c.name)+'</strong><small>'+items.filter(p=>p.category===c.id).length+' моделей</small></button>').join('');
- document.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>{wizardApplied=false;active=active===b.dataset.category?'':b.dataset.category;pageSize=24;showCategories();showProducts();document.getElementById('resultTitle').scrollIntoView({behavior:'smooth',block:'start'})});
+ document.querySelectorAll('[data-category]').forEach(button => {
+   button.onclick = () => {
+     const category = active === button.dataset.category ? '' : button.dataset.category;
+     pickerStep = 0;
+     pickerAnswers = {};
+     document.getElementById('pickerBody').hidden = true;
+     document.getElementById('pickerStart').hidden = false;
+     resetFilters(category);
+     document.getElementById('resultTitle').scrollIntoView({behavior:'smooth',block:'start'});
+   };
+ });
  showCollections();
 };
 showProducts=function(){
@@ -498,7 +508,7 @@ showProducts=function(){
  '</div></article>').join(''):'<div class="empty"><strong>Модели не найдены</strong><p>Измените параметры поиска или сбросьте фильтры.</p></div>';
  document.getElementById('moreProducts').hidden=found.length<=pageSize;
 };
-document.getElementById('f-reset').onclick=resetFilters;
+document.getElementById('f-reset').onclick=()=>resetFilters();
 document.getElementById('f-mobile').onclick=()=>document.getElementById('catalogFilters').classList.toggle('open');
 document.getElementById('moreProducts').onclick=()=>{pageSize+=24;showProducts()};
 for(const id of ['f-equipment','f-thermoplates','f-layout','f-construction','f-drawer','f-head','f-drive','f-stations','f-laminate','f-table-size','f-width-min','f-width-max','f-price-min','f-price-max','f-stock','f-auto','f-wide','f-priced','f-verified','f-sort'])document.getElementById(id).addEventListener('input',()=>{pageSize=24;showProducts()});
