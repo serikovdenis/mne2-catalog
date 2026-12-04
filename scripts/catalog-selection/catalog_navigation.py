@@ -49,7 +49,9 @@ function showCategories(){""")
 
     bar = ('<div id="catalogResetBar" hidden><button type="button" id="catalogResetAction">'
            'Сбросить фильтры' + cross + '</button></div>')
-    replace('<body><header ', '<body>' + bar + '<header ')
+    # Migrate pages published with the reset strip before the header.
+    page = page.replace('<body>' + bar + '<header ', '<body><header ', 1)
+    replace('</header>', bar + '</header>')
     quick = ('<div class="catalogQuickActions"><a href="#catalogFilters" id="openCatalogFilters">'
              + sliders + 'Фильтры</a><button type="button" class="shareCatalogLink" '
              'aria-describedby="quickShareStatus">' + link + 'Скопировать ссылку на подборку</button>'
