@@ -7,6 +7,8 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
+from catalog_footer import with_footer_edge
+
 from publish_jiangchuan_160x110 import BASE, BOOTSTRAP, mkdir, publish, read, update_index
 from publish_jiangchuan_galleries import CAPTION, STRUCTURED, update_page
 
@@ -106,7 +108,7 @@ def main():
                 page = Path(path).read_text()
             else:
                 page = render_page(read(ftp, path).decode(), row)
-            publish(ftp, path, page.encode())
+            publish(ftp, path, with_footer_edge(page).encode())
             print('PRODUCT_PUBLISHED', sku, flush=True)
         for path, data in parts.items():
             publish(ftp, path, data)

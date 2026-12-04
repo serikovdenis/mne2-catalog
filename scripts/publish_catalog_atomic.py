@@ -2,6 +2,7 @@
 import ftplib,hashlib,io,json,os,re,sys,time
 from urllib.parse import urlsplit
 from pathlib import Path
+from catalog_footer import with_footer_edge
 
 UNPUBLISHED_SKUS=set(json.loads(Path(__file__).with_name('catalog-unpublished-skus.json').read_text(encoding='utf-8')))
 IMAGE_OVERRIDES=json.loads(Path(__file__).with_name('catalog-image-overrides.json').read_text(encoding='utf-8'))
@@ -43,7 +44,7 @@ def prepare(root):
     pattern=r'(<script id="catalogBootstrap" type="application/json">)[\s\S]*?(</script>)'
     html,count=re.subn(pattern,lambda m:m[1]+payload+m[2],html,count=1)
     assert count==1,'Missing embedded catalog snapshot'
-    (root/'index.html').write_text(html,encoding='utf-8')
+    (root/'index.html').write_text(with_footer_edge(html),encoding='utf-8')
     print('COMPLETE_CATALOG_SNAPSHOT',len(records),flush=True)
     return records
 

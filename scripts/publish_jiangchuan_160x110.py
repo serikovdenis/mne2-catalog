@@ -9,6 +9,8 @@ from pathlib import Path
 import re
 from urllib.request import urlopen
 
+from catalog_footer import with_footer_edge
+
 SUFFIXES = ('jc-8a2q-b47-04', 'jc-8a2y-b55-04',
             'jc-8b2q-b48-04', 'jc-8b2y-b56-04')
 ADDITIONAL_SUFFIXES = (
@@ -102,11 +104,9 @@ def main():
             for slug in suffixes:
                 page = f'product/{slug}/index.html'
                 live_page = read(ftp, page).decode()
-                guard = re.search(r'<script id="product-footer-scroll-limit">.*?</script>\n', Path(page).read_text(), re.S)[0]
-                if guard not in live_page:
-                    assert 'product-footer-scroll-limit' not in live_page and live_page.count('</body>') == 1
-                    live_page = live_page.replace('</body>', guard + '</body>')
-                    publish(ftp, page, live_page.encode())
+                updated = with_footer_edge(live_page)
+                if updated != live_page:
+                    publish(ftp, page, updated.encode())
             return
         other_parts = sum((json.loads(read(ftp, f'data/part{i}.json')) for i in range(1, 4)), [])
         live_part = json.loads(read(ftp, PART))
@@ -120,7 +120,7 @@ def main():
             folder = 'product/' + row['sku'].lower()
             page = folder + '/index.html'
             mkdir(ftp, folder)
-            publish(ftp, page, Path(page).read_bytes())
+            publish(ftp, page, with_footer_edge(Path(page).read_text()).encode())
         publish(ftp, PART, part)
         publish(ftp, 'index.html', index)
     with urlopen(BASE + '?verify=' + os.environ['GITHUB_RUN_ID'], timeout=30) as response:
