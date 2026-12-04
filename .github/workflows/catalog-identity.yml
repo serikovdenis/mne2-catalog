@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['scripts/catalog_identity.py', 'scripts/catalog_articles.py', 'scripts/catalog_articles.js']
+    paths: ['scripts/catalog_identity.py', 'scripts/catalog_articles.py', 'scripts/catalog_articles.js', 'scripts/catalog_content.js']
 permissions:
   contents: read
 concurrency:
@@ -14,6 +14,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python scripts/catalog_identity.py --articles-only
+      - run: python scripts/catalog_identity.py --articles-only --confirmed-mat-stock
         env:
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}

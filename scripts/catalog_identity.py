@@ -121,6 +121,28 @@ if __name__=='__main__':
                 raise RuntimeError('Concurrent catalog change at '+path)
             ftp.rename(temp,path)
             if read(path)!=b:raise RuntimeError('Write verification failed for '+path)
+        if '--confirmed-mat-stock' in sys.argv:
+            def correct_mat(records):
+                matches = [r for r in records if r['sku']=='SILICONE-10MM']
+                if len(matches)!=1:
+                    raise ValueError('Missing silicone sheet')
+                mat = matches[0]
+                if mat.get('stock_moscow') is False and 'В наличии в Москве.' in mat['description']:
+                    mat['stock_moscow']=True
+                    return True
+                return False
+            path = 'data/part4.json'
+            before = read(path)
+            records = json.loads(before)
+            if correct_mat(records):
+                write(path,before,(json.dumps(records,ensure_ascii=False,indent=2)+'\n').encode())
+            before = read('index.html')
+            html = before.decode()
+            match = BOOT.search(html)
+            records = json.loads(match[2])
+            if correct_mat(records):
+                payload = json.dumps(records,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
+                write('index.html',before,(html[:match.start(2)]+payload+html[match.end(2):]).encode())
         if '--articles-only' in sys.argv:
             for path, transform in [('index.html', wire_catalog), ('../photo-search/index.html', wire_photo_search)]:
                 original = read(path)

@@ -5,6 +5,9 @@ import re
 JS = Path(__file__).with_name('catalog_articles.js').read_text()
 
 
+CONTENT = Path(__file__).with_name('catalog_content.js').read_text()
+SPEC_CSS = '<style id="catalog-product-specs">.catalogProductSpecs dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin:0}.catalogProductSpecs dt,.catalogProductSpecs dd{padding:8px 4px;margin:0;border-bottom:1px solid #d9dee3;overflow-wrap:anywhere}.catalogProductSpecs dt{font-weight:600}</style>'
+
 def wire(page):
     start = re.search(r'^(?:let sharedProductTitles=|function catalogArticle\(|function applyCatalogRecords\()', page, re.M)
     if start is None:
@@ -24,6 +27,25 @@ def wire(page):
     page = page.replace('[p.title,p.model,p.sku,p.brand]', '[p.title,p.model,p.sku,catalogArticle(p),p.brand]')
     if page.count("+'</a></h3>'+catalogCardArticle(p)") != 2:
         raise ValueError('Both card renderers must show an article number')
+    old = re.search(r'function pickerAttributes\(p\)\{.*?(?=const pickerStepDefinitions=)', page, re.S)
+    if old:
+        start = page.find('// The catalog filters, product picker and specification tables')
+        if start < 0:
+            start = old.start()
+        page = page[:start] + CONTENT + '\n' + page[old.end():]
+    else:
+        raise ValueError('Missing catalog picker')
+    page = page.replace('const label=catalogLabel(p.brand);return label?', 'const label=catalogDisplayBrand(p);return label?')
+    page = re.sub(r"let desc=p\.description\|\|'';let clean=.*?;let cost=", 'let cost=',page)
+    old_description = "(clean?'<div class=\"fullDescription\"><h3>Описание и характеристики</h3><p>'+esc(clean)+'</p></div>':'<p>Описание уточняется</p>')"
+    page = page.replace(old_description, 'catalogContentHtml(p)')
+    if '+catalogContentHtml(p)+' not in page:
+        raise ValueError('Missing product detail renderer')
+    page = page.replace("pickerMatch(p)&&p.width_mm>0","pickerMatch(p)&&pickerAttributes(p).width")
+    page = page.replace("p.width_mm!=null&&p.width_mm", "pickerAttributes(p).width!==''&&Number(pickerAttributes(p).width)")
+    page = page.replace('<option value="6">6 позиций</option></select>', '<option value="6">6 позиций</option><option value="8">8 позиций</option></select>')
+    if 'id="catalog-product-specs"' not in page:
+        page = page.replace('</head>', SPEC_CSS + '</head>',1)
     return page
 
 
@@ -43,4 +65,7 @@ def wire_photo_search(page):
     page = page.replace("encodeURIComponent(row.sku)", "encodeURIComponent(catalogArticle(row.p))")
     if 'a.textContent=catalogCardTitle(row.p)' not in page or "'Артикул: '+catalogArticle(row.p)" not in page:
         raise ValueError('Photo search identity fields missing')
+    insert = "if(catalogDisplayBrand(row.p)){const b=document.createElement('small');b.textContent=catalogDisplayBrand(row.p);card.append(b);}"
+    if insert not in page:
+        page = page.replace("card.append(im);const a=", "card.append(im);"+insert+"const a=")
     return page
