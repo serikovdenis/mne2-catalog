@@ -1,5 +1,6 @@
 function catalogArticle(p) {
-  return catalogLabel(p.sku) || String(p.avito_id || '');
+  const sku = String(p.sku || '').trim();
+  return sku && !/^не\s+указан$/i.test(sku) ? sku : String(p.avito_id || '');
 }
 function catalogCardTitle(p) {
   const code = catalogArticle(p);

@@ -6,7 +6,7 @@ import os
 import re
 import ssl
 import sys
-from catalog_articles import wire as wire_catalog
+from catalog_articles import wire as wire_catalog, wire_photo_search
 from html import escape
 
 BOOT = re.compile(r'(<script id="catalogBootstrap" type="application/json">)(.*?)(</script>)', re.S)
@@ -122,9 +122,10 @@ if __name__=='__main__':
             ftp.rename(temp,path)
             if read(path)!=b:raise RuntimeError('Write verification failed for '+path)
         if '--articles-only' in sys.argv:
-            original = read('index.html')
-            updated = wire_catalog(original.decode()).encode()
-            if original != updated:
-                write('index.html', original, updated)
+            for path, transform in [('index.html', wire_catalog), ('../photo-search/index.html', wire_photo_search)]:
+                original = read(path)
+                updated = transform(original.decode()).encode()
+                if original != updated:
+                    write(path, original, updated)
         else:
             run(read,write)

@@ -25,3 +25,22 @@ def wire(page):
     if page.count("+'</a></h3>'+catalogCardArticle(p)") != 2:
         raise ValueError('Both card renderers must show an article number')
     return page
+
+
+def wire_photo_search(page):
+    start = '// Shared product names and articles'
+    end = '// End shared product names and articles'
+    helpers = start + '\n' + JS.split('function catalogCardArticle(')[0] + end + '\n'
+    if start in page:
+        page = re.sub(re.escape(start) + r'.*?' + re.escape(end) + r'\n', lambda _: helpers, page, count=1, flags=re.S)
+    else:
+        anchor = 'async function fetchCatalog()'
+        if page.count(anchor) != 1:
+            raise ValueError('Photo search catalog loader missing')
+        page = page.replace(anchor, helpers + anchor, 1)
+    page = page.replace('row.p.title||row.sku', 'catalogCardTitle(row.p)')
+    page = page.replace("'Артикул: '+row.sku", "'Артикул: '+catalogArticle(row.p)")
+    page = page.replace("encodeURIComponent(row.sku)", "encodeURIComponent(catalogArticle(row.p))")
+    if 'a.textContent=catalogCardTitle(row.p)' not in page or "'Артикул: '+catalogArticle(row.p)" not in page:
+        raise ValueError('Photo search identity fields missing')
+    return page

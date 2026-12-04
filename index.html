@@ -638,7 +638,8 @@ window.addEventListener('popstate',()=>{const sku=new URLSearchParams(location.s
 document.getElementById('details').addEventListener('click',e=>{if(e.target.id==='details')closeProduct()});document.getElementById('products').addEventListener('click',e=>{const b=e.target.closest('[data-sku]');if(b)openProduct(b.dataset.sku)});document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElementById('photoZoom').classList.contains('open'))closePhotoZoom();else closeProduct()}});
 document.getElementById('form').onsubmit=e=>{e.preventDefault();term=document.getElementById('query').value.trim().toLowerCase();showProducts()};document.getElementById('query').oninput=e=>{term=e.target.value.trim().toLowerCase();showProducts()};document.getElementById('brand').onchange=e=>{brand=e.target.value;pageSize=brand?Math.max(24,items.length):24;showProducts()};
 function catalogArticle(p) {
-  return catalogLabel(p.sku) || String(p.avito_id || '');
+  const sku = String(p.sku || '').trim();
+  return sku && !/^не\s+указан$/i.test(sku) ? sku : String(p.avito_id || '');
 }
 function catalogCardTitle(p) {
   const code = catalogArticle(p);
