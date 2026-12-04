@@ -79,6 +79,13 @@ function catalogProductContent(p) {
     if(key==='Тип привода' && list.length && value.toLowerCase().startsWith(list[0].toLowerCase()+',')){
       add('Принцип работы',value.slice(value.indexOf(',')+1).trim());return;
     }
+    // These T2B editions have verified net/gross weights in their structured fields.
+    // https://www.eqdigital.com.ar/calandras/ and https://www.atrium.com.pl/kalander-artemis-ht-1220p-1720p/
+    const supersededMass={
+      'HT-1220P-T2B':{'Масса нетто':['390 кг','630 кг'],'Масса брутто':['480 кг','730 кг']},
+      'HT-1720P-T2B':{'Масса нетто':['430 кг','820 кг'],'Масса брутто':['520 кг','860 кг']}
+    }[p.sku]?.[key];
+    if(supersededMass && list[0]===supersededMass[0] && value===supersededMass[1]) return;
     if((key==='Масса нетто'||key==='Масса брутто') && list.length && !list.includes(value)){
       const a=list[0], b=value;
       specs.set(key,[a+' (учётные данные каталога), '+b+' (техническое описание производителя) — требуется уточнение']);return;
