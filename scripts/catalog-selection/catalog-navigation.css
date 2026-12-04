@@ -77,6 +77,10 @@
   color: #793a13;
 }
 #catalogFilters, #resultTitle {scroll-margin-top: 6rem}
+/* Reserve the same scrollbar space as the homepage when the browser uses classic scrollbars. */
+@media (min-width: 651px) {
+  html {scrollbar-gutter: stable}
+}
 .mobile-header-actions {
   font: 16px/1.55 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   color: #10243e;
