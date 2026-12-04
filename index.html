@@ -52,18 +52,7 @@
 .catalogHeader .brand small{font-size: 12px; color: var(--ink-soft); margin-top: 3px;}
 @media (max-width: 560px){.catalogHeader .container{width: min(100% - 28px, 1160px);}
 }
-@media (max-width: 650px){.catalogHeader.topbar:not(.mobile-scrolled){min-height: 0px !important;}
-.catalogHeader.topbar:not(.mobile-scrolled) .topbar-inner{height: auto !important; min-height: 0px !important;}
-.catalogHeader.topbar:not(.mobile-scrolled) .brand,.catalogHeader.topbar:not(.mobile-scrolled) .country-route,.catalogHeader.topbar:not(.mobile-scrolled) .top-phone{display: flex !important;}
-.catalogHeader.topbar.mobile-scrolled{position: sticky !important; top: 0px !important; z-index: 1000 !important; min-height: 52px !important;}
-.catalogHeader.topbar.mobile-scrolled .topbar-inner{min-height: 52px !important; height: 52px !important; display: flex !important; align-items: center !important; justify-content: center !important; padding: 0px !important;}
-.catalogHeader.topbar.mobile-scrolled .brand,.catalogHeader.topbar.mobile-scrolled .country-route,.catalogHeader.topbar.mobile-scrolled .nav{display: none !important;}
-.catalogHeader.topbar.mobile-scrolled .top-phone{display: flex !important; width: 90vw !important; max-width: 90vw !important; margin: 0px auto !important; align-items: center !important; justify-content: center !important; gap: 8px !important; white-space: nowrap !important;}
-.catalogHeader.topbar.mobile-scrolled .top-phone > svg,.catalogHeader.topbar.mobile-scrolled .top-phone > .phone-icon{display: none !important;}
-.catalogHeader.topbar.mobile-scrolled .phone-copy{display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: center !important; gap: 8px !important; width: 100% !important; white-space: nowrap !important;}
-.catalogHeader.topbar.mobile-scrolled .phone-copy a{font-size: 18px !important; font-weight: 900 !important; line-height: 1 !important; margin: 0px !important;}
-.catalogHeader.topbar.mobile-scrolled .phone-copy span{font-size: 11px !important; font-weight: 650 !important; line-height: 1 !important; margin: 0px !important; white-space: nowrap !important;}
-}
+
 .catalogHeader.topbar{background: rgb(247, 251, 255);}
 .catalogHeader .top-phone{margin-left: auto; display: flex; align-items: center; gap: 10px;}
 .catalogHeader .phone-copy{display: flex; flex-direction: column;}
@@ -88,13 +77,6 @@
 .catalogHeader .country-route{margin: 0px !important; width: 100% !important; box-sizing: border-box !important; justify-content: center !important;}
 .catalogHeader .top-phone{margin-left: 0px !important; width: 100% !important; justify-content: center !important;}
 .catalogHeader .phone-copy{text-align: center !important;}
-.catalogHeader.topbar.mobile-scrolled{position: sticky !important; top: 0px !important; z-index: 1000 !important;}
-.catalogHeader.topbar.mobile-scrolled .topbar-inner{display: flex !important; width: 90% !important; max-width: 90% !important; min-height: 52px !important; padding: 6px 0px !important; align-items: center !important; justify-content: center !important;}
-.catalogHeader.topbar.mobile-scrolled .brand,.catalogHeader.topbar.mobile-scrolled .country-route{display: none !important;}
-.catalogHeader.topbar.mobile-scrolled .top-phone{display: flex !important; width: 100% !important; margin: 0px !important; padding: 0px !important; justify-content: center !important;}
-.catalogHeader.topbar.mobile-scrolled .phone-copy{width: 100% !important; display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: center !important; gap: 10px !important; white-space: nowrap !important;}
-.catalogHeader.topbar.mobile-scrolled .phone-copy a{font-size: 17px !important; font-weight: 900 !important; line-height: 1 !important;}
-.catalogHeader.topbar.mobile-scrolled .phone-copy span{font-size: 11px !important; font-weight: 700 !important; line-height: 1 !important; margin: 0px !important;}
 }
 @media (max-width: 650px){.topbar-inner{width: 90% !important; max-width: 90% !important; margin: 0px auto !important; padding: 12px 0px !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: 12px !important;}
 .catalogHeader .brand,.catalogHeader .country-route,.catalogHeader .top-phone{width: 100% !important; justify-content: center !important;}
@@ -115,8 +97,6 @@
 .topbar-inner{gap: 14px;}
 @media (max-width: 700px){.catalogHeader .header-avito-catalog{display: none !important;}
 .catalogHeader .mobile-scroll-catalog{display: none; text-decoration: none; font-size: 12px; font-weight: 850; letter-spacing: 0.06em; line-height: 1.2; color: rgb(255, 100, 22) !important;}
-.catalogHeader.topbar.catalog-scrolled .phone-caption{display: none !important;}
-.catalogHeader.topbar.catalog-scrolled .mobile-scroll-catalog{display: block !important;}
 }
 @media (min-width: 701px){.catalogHeader .mobile-scroll-catalog{display: none !important;}
 }
@@ -130,35 +110,12 @@
 @media (min-width: 701px) and (max-width: 900px){.catalogHeader.topbar .header-avito-catalog{width: auto !important; justify-self: center !important; padding: 9px 14px !important;}
 }
 @media (max-width: 700px){.catalogHeader.topbar .header-avito-catalog{display: none !important;}
-.catalogHeader.topbar.mobile-scrolled .phone-caption{display: none !important;}
-.catalogHeader.topbar.mobile-scrolled .mobile-scroll-catalog{display: inline-flex !important; align-items: center !important; color: rgb(255, 100, 22) !important; text-decoration: none !important; font-size: 12px !important; font-weight: 850 !important; margin: 0px !important; white-space: nowrap !important;}
-.catalogHeader.topbar:not(.mobile-scrolled) .mobile-scroll-catalog{display: none !important;}
-}
-@media (max-width: 700px){.catalogHeader.topbar.mobile-scrolled .topbar-inner{width: 100% !important; max-width: 100% !important; padding: 0px !important; margin: 0px !important; height: 48px !important; min-height: 48px !important;}
-.catalogHeader.topbar.mobile-scrolled .top-phone{width: 100% !important; max-width: 100% !important; height: 48px !important; padding: 0px !important; margin: 0px !important;}
-.catalogHeader.topbar.mobile-scrolled .phone-copy{display: grid !important; grid-template-columns: minmax(0px, 1fr) auto !important; gap: 0px !important; align-items: stretch !important; justify-content: stretch !important; width: 100% !important; height: 48px !important; min-width: 0px !important; margin: 0px !important; padding: 0px !important;}
-.catalogHeader.topbar.mobile-scrolled .phone-copy > a[href^="tel:"]{display: flex !important; align-items: center !important; justify-content: center !important; min-width: 0px !important; padding: 0px 10px !important; margin: 0px !important; font-size: clamp(14px, 4vw, 17px) !important; white-space: nowrap !important; line-height: 1 !important;}
-.catalogHeader.topbar.mobile-scrolled .phone-copy > .mobile-scroll-catalog{display: flex !important; align-items: center !important; justify-content: center !important; align-self: stretch !important; height: 48px !important; box-sizing: border-box !important; background: rgb(255, 100, 22) !important; color: rgb(255, 255, 255) !important; border-radius: 0px !important; padding: 0px 15px !important; margin: 0px !important; font-size: clamp(12px, 3.6vw, 15px) !important; font-weight: 850 !important; line-height: 1 !important; text-decoration: none !important; white-space: nowrap !important;}
-.catalogHeader.topbar.mobile-scrolled .phone-copy > .phone-caption{display: none !important;}
-}
-@media (max-width: 650px){.catalogHeader.topbar:not(.mobile-scrolled){display: block !important; visibility: visible !important; opacity: 1 !important; position: static !important; inset: auto !important; transform: none !important; z-index: auto !important; height: auto !important; min-height: 190px !important; max-height: none !important; overflow: visible !important; background: rgb(247, 251, 255) !important;}
-.catalogHeader.topbar:not(.mobile-scrolled) .topbar-inner{width: 90% !important; max-width: 90% !important; margin: 0px auto !important; padding: 12px 0px 14px !important; height: auto !important; min-height: 190px !important; max-height: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; gap: 12px !important; position: relative !important; overflow: visible !important;}
-.catalogHeader.topbar:not(.mobile-scrolled) .brand{display: flex !important; visibility: visible !important; opacity: 1 !important; width: 100% !important; height: auto !important; min-height: 66px !important; justify-content: center !important; align-items: center !important; position: relative !important;}
-.catalogHeader.topbar:not(.mobile-scrolled) .country-route{display: flex !important; visibility: visible !important; opacity: 1 !important; width: 100% !important; height: auto !important; min-height: 35px !important; justify-content: center !important; align-items: center !important; margin: 0px !important; position: relative !important;}
-.catalogHeader.topbar:not(.mobile-scrolled) .top-phone{display: flex !important; visibility: visible !important; opacity: 1 !important; width: 100% !important; max-width: 100% !important; height: auto !important; min-height: 45px !important; margin: 0px !important; padding: 5px 0px 0px !important; justify-content: center !important; align-items: center !important; position: relative !important; transform: none !important;}
-.catalogHeader.topbar:not(.mobile-scrolled) .phone-copy{display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; gap: 0px !important; width: 100% !important;}
-.catalogHeader.topbar:not(.mobile-scrolled) .phone-copy a{font-size: 22px !important; font-weight: 900 !important; line-height: 1 !important; margin: 0px !important; white-space: nowrap !important;}
-.catalogHeader.topbar:not(.mobile-scrolled) .phone-copy span{font-size: 13px !important; font-weight: 400 !important; line-height: 1.2 !important; margin-top: 5px !important; white-space: nowrap !important;}
-.catalogHeader.topbar.mobile-scrolled{display: block !important; visibility: visible !important; opacity: 1 !important; position: fixed !important; inset: 0px 0px auto !important; z-index: 1000 !important; min-height: 48px !important; height: 48px !important; max-height: 48px !important; overflow: hidden !important; background: rgb(247, 251, 255) !important; box-shadow: rgba(7, 29, 68, 0.1) 0px 1px 0px !important; transform: none !important;}
-.catalogHeader.topbar.mobile-scrolled .topbar-inner{width: 100% !important; max-width: 100% !important; height: 48px !important; min-height: 48px !important; padding: 0px 5% !important; margin: 0px !important; box-sizing: border-box !important; display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: center !important; gap: 0px !important;}
-.catalogHeader.topbar.mobile-scrolled .brand,.catalogHeader.topbar.mobile-scrolled .country-route,.catalogHeader.topbar.mobile-scrolled .nav{display: none !important;}
-.catalogHeader.topbar.mobile-scrolled .top-phone{display: flex !important; visibility: visible !important; opacity: 1 !important; width: 100% !important; max-width: 100% !important; height: 48px !important; min-height: 48px !important; margin: 0px !important; padding: 0px !important; align-items: center !important; justify-content: center !important; position: static !important; transform: none !important;}
-.catalogHeader.topbar.mobile-scrolled .phone-copy{display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: center !important; gap: 8px !important; width: 100% !important; white-space: nowrap !important;}
-.catalogHeader.topbar.mobile-scrolled .phone-copy a{font-size: 17px !important; font-weight: 900 !important; line-height: 1 !important; margin: 0px !important; white-space: nowrap !important;}
-.catalogHeader.topbar.mobile-scrolled .phone-copy span{font-size: 10.5px !important; font-weight: 650 !important; line-height: 1 !important; margin: 0px !important; white-space: nowrap !important;}
 }
 
+
+
 </style>
+<link id="catalog-shared-header-css" rel="stylesheet" href="/mobile-header-fix-c8617b23e014.css">
 <style id="product-action-spacing">#shareProduct{margin:12px 12px 12px 0!important}#orderToggle{margin:12px 0}</style><style id="stock-moscow-badge">
 .product{position:relative}
 .stockMoscowBadge{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:#e7f7ec;color:#146b35;border:1px solid #b8e3c7;font-size:12px;font-weight:750;line-height:1.25;letter-spacing:0;white-space:nowrap}
@@ -346,7 +303,19 @@ html.mne2-legal-embedded #mne2-shared-footer { display: none; }
   color: #793a13;
 }
 #catalogFilters, #resultTitle {scroll-margin-top: 6rem}
+.mobile-header-actions {
+  font: 16px/1.55 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  color: #10243e;
+  -webkit-font-smoothing: antialiased;
+}
+@media (min-width: 651px) and (max-width: 700px) {
+  .catalogHeader.catalog-scrolled .phone-caption {display: none}
+}
 #catalogResetBar {display: none}
+@media (max-width: 650px) {
+  .catalogHeader.topbar { position: relative !important; z-index: 1000 !important; }
+  #catalogResetBar { --catalog-sticky-header-height: 48px; }
+}
 @media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   :root {--catalog-reset-height: 44px}
   .category .category-icon {width: 4rem; height: 4rem}
@@ -366,12 +335,13 @@ html.mne2-legal-embedded #mne2-shared-footer { display: none; }
     font: 750 1rem/1.15 system-ui, sans-serif;
     cursor: pointer;
   }
-  .catalogHeader.topbar.mobile-scrolled:has(> #catalogResetBar:not([hidden])) {
-    height: auto !important;
-    max-height: none !important;
+  #catalogResetBar {
+    position: sticky;
+    top: var(--catalog-sticky-header-height, 48px);
+    z-index: 49;
   }
-  .catalogHeader:has(> #catalogResetBar:not([hidden])) ~ main #catalogFilters,
-  .catalogHeader:has(> #catalogResetBar:not([hidden])) ~ main #resultTitle {
+  #catalogResetBar:not([hidden]) ~ main #catalogFilters,
+  #catalogResetBar:not([hidden]) ~ main #resultTitle {
     scroll-margin-top: calc(5rem + var(--catalog-reset-height));
   }
 }
@@ -427,7 +397,7 @@ html.mne2-legal-embedded #mne2-shared-footer { display: none; }
   }
 }
 </style>
-</head><body><header class="topbar catalogHeader"><div class="container topbar-inner"><a class="brand" href="https://mne2.ru/" aria-label="MNE2 — главная страница"><span class="header-logo-image" style="display:block;width:66px;height:66px;flex:0 0 66px"><img src="/mne2-logo.svg" alt="mne2.ru" style="display:block;width:100%;height:100%;object-fit:contain"></span><span><strong>Оборудование из Китая</strong><small>Поставка под заказ по договору</small></span></a><div class="country-route"><span class="flag-cn">★</span><span class="route-mid"><b>КИТАЙ</b><span>→</span><b>РОССИЯ</b></span><span class="flag-ru"><i></i><i></i><i></i></span></div><a class="header-avito-catalog" href="https://mne2.ru/catalog/">КАТАЛОГ</a><a class="header-avito-catalog" href="/photo-search/" style="margin-left:8px" aria-label="Поиск товаров по фотографии">ПОИСК ПО ФОТО</a><div class="top-phone"><span class="phone-copy"><a href="tel:+78003336099">8 (800) 333-60-99</a><span class="phone-caption">Звонок по России БЕСПЛАТНО</span><a class="mobile-scroll-catalog" href="https://mne2.ru/catalog/">КАТАЛОГ</a></span></div></div><div id="catalogResetBar" hidden><button type="button" id="catalogResetAction">Сбросить фильтры<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></header>
+</head><body><header class="topbar catalogHeader"><div class="container topbar-inner"><a class="brand" href="https://mne2.ru/" aria-label="MNE2 — главная страница"><span class="header-logo-image" style="display:block;width:66px;height:66px;flex:0 0 66px"><img src="/mne2-logo.svg" alt="mne2.ru" style="display:block;width:100%;height:100%;object-fit:contain"></span><span><strong>Оборудование из Китая</strong><small>Поставка под заказ по договору</small></span></a><div class="country-route"><span class="flag-cn">★</span><span class="route-mid"><b>КИТАЙ</b><span>→</span><b>РОССИЯ</b></span><span class="flag-ru"><i></i><i></i><i></i></span></div><a class="header-avito-catalog" href="https://mne2.ru/catalog/">КАТАЛОГ</a><a class="header-avito-catalog" href="/photo-search/" style="margin-left:8px" aria-label="Поиск товаров по фотографии">ПОИСК ПО ФОТО</a><div class="top-phone"><span class="phone-copy"><a href="tel:+78003336099">8 (800) 333-60-99</a><span class="phone-caption">Звонок по России БЕСПЛАТНО</span><a class="mobile-scroll-catalog" href="https://mne2.ru/catalog/">КАТАЛОГ</a></span></div></div></header><div id="catalogResetBar" hidden><button type="button" id="catalogResetAction">Сбросить фильтры<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
 <main><a class="moscowStockBanner" id="moscowStockBanner" hidden href="/catalog/?stock=moscow"><span><strong>В наличии в Москве</strong><small>Оборудование на московском складе</small></span><span class="stockBannerCta">Посмотреть товары →</span></a><section class="hero"><div class="eyebrow">Каталог оборудования MNE2</div><h1>Оборудование для термопереноса</h1><p>Подбор термопрессов, каландров и оборудования для сублимации по типу производства и техническим параметрам.</p></section>
 <div class="notice">В каталоге 377 моделей оборудования для термопереноса. Подберите оборудование по назначению, характеристикам и производителю. Цены указаны для моделей с подтверждённой стоимостью.</div>
 <p class="paymentSchemeLink">Для отдельных моделей доступен заказ без предоплаты. <a href="/catalog/bez-predoplaty/">Условия оплаты →</a></p>
@@ -843,6 +813,20 @@ function syncSelection() {
 }
 
 // Catalog filter actions begin
+// Above the compact mobile breakpoint the full header stays pinned.
+const catalogHeader = document.querySelector('header.catalogHeader');
+new ResizeObserver(() => {
+  document.documentElement.style.setProperty('--catalog-sticky-header-height',
+    catalogHeader.getBoundingClientRect().height + 'px');
+}).observe(catalogHeader);
+const tabletHeader = matchMedia('(min-width: 651px) and (max-width: 700px)');
+function syncTabletCaption() {
+  catalogHeader.classList.toggle('catalog-scrolled', tabletHeader.matches && scrollY > 60);
+}
+window.addEventListener('scroll', syncTabletCaption, {passive: true});
+tabletHeader.addEventListener('change', syncTabletCaption);
+syncTabletCaption();
+
 function updateCatalogResetBar() {
   const hasField = Array.from(selectionControls()).some(el =>
     el.id !== 'f-sort' && (el.type === 'checkbox' ? el.checked : el.value !== '')
@@ -1012,39 +996,6 @@ document.getElementById('pickerBody').addEventListener('click',e=>{
  if(action==='results'&&pickerStep>=currentPickerSteps().length){resetFilters();active=pickerAnswers.category||'';wizardApplied=true;pickerStep=currentPickerSteps().length;showCategories();showProducts();renderPicker(false);document.getElementById('resultTitle').scrollIntoView({behavior:'smooth',block:'start'});}
 });
 
-</script><script id="catalog-header-behavior">(function(){
-  var header=document.querySelector('.topbar');
-  if(!header)return;
-  var mq=window.matchMedia('(max-width:650px)');
-  var threshold=24;
-
-  function scrollTop(){
-    var vals=[
-      window.pageYOffset||0,
-      window.scrollY||0,
-      document.documentElement ? document.documentElement.scrollTop||0 : 0,
-      document.body ? document.body.scrollTop||0 : 0
-    ];
-    return Math.max.apply(Math,vals);
-  }
-
-  function update(){
-    if(!mq.matches){header.classList.remove('mobile-scrolled');return;}
-    header.classList.toggle('mobile-scrolled',scrollTop()>threshold);
-  }
-
-  header.classList.remove('mobile-scrolled');
-  requestAnimationFrame(update);
-  setTimeout(update,50);
-
-  window.addEventListener('scroll',update,{passive:true});
-  document.addEventListener('scroll',update,{passive:true,capture:true});
-  if(document.documentElement)document.documentElement.addEventListener('scroll',update,{passive:true});
-  if(document.body)document.body.addEventListener('scroll',update,{passive:true});
-  window.addEventListener('resize',update,{passive:true});
-  window.addEventListener('pageshow',function(){requestAnimationFrame(update);},{passive:true});
-  if(mq.addEventListener)mq.addEventListener('change',update);
-})();
-(function(){var h=document.querySelector(".catalogHeader");function sync(){h.classList.toggle("catalog-scrolled",window.scrollY>60)}window.addEventListener("scroll",sync,{passive:true});sync()})();</script>
+</script><script id="catalog-shared-header-js" defer src="/mobile-header-fix-061ae2c6f1bb.js"></script>
 </body></html>
 

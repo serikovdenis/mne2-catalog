@@ -3,6 +3,7 @@ import ftplib,hashlib,io,json,os,re,sys,time
 from urllib.parse import urlsplit
 from pathlib import Path
 from catalog_footer import with_footer_edge
+from catalog_header import sync_header
 
 UNPUBLISHED_SKUS=set(json.loads(Path(__file__).with_name('catalog-unpublished-skus.json').read_text(encoding='utf-8')))
 IMAGE_OVERRIDES=json.loads(Path(__file__).with_name('catalog-image-overrides.json').read_text(encoding='utf-8'))
@@ -85,7 +86,10 @@ def main(root):
                         except ftplib.error_perm as error:
                             if not str(error).startswith('550'):raise
                 if '/' in relative:ftp.cwd(relative.rsplit('/',1)[0])
-                publish(ftp,relative.rsplit('/',1)[-1],(root/relative).read_bytes(),os.environ.get('GITHUB_RUN_ID','manual'))
+                payload=(root/relative).read_bytes()
+                if relative=='index.html':
+                    payload=sync_header(payload.decode(),read(ftp,'../index.html').decode()).encode()
+                publish(ftp,relative.rsplit('/',1)[-1],payload,os.environ.get('GITHUB_RUN_ID','manual'))
                 break
             except Exception as e:
                 print('CATALOG_RETRY',relative,attempt+1,repr(e),flush=True)

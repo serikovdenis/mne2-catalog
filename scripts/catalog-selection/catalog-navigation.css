@@ -77,7 +77,19 @@
   color: #793a13;
 }
 #catalogFilters, #resultTitle {scroll-margin-top: 6rem}
+.mobile-header-actions {
+  font: 16px/1.55 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  color: #10243e;
+  -webkit-font-smoothing: antialiased;
+}
+@media (min-width: 651px) and (max-width: 700px) {
+  .catalogHeader.catalog-scrolled .phone-caption {display: none}
+}
 #catalogResetBar {display: none}
+@media (max-width: 650px) {
+  .catalogHeader.topbar { position: relative !important; z-index: 1000 !important; }
+  #catalogResetBar { --catalog-sticky-header-height: 48px; }
+}
 @media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   :root {--catalog-reset-height: 44px}
   .category .category-icon {width: 4rem; height: 4rem}
@@ -97,12 +109,13 @@
     font: 750 1rem/1.15 system-ui, sans-serif;
     cursor: pointer;
   }
-  .catalogHeader.topbar.mobile-scrolled:has(> #catalogResetBar:not([hidden])) {
-    height: auto !important;
-    max-height: none !important;
+  #catalogResetBar {
+    position: sticky;
+    top: var(--catalog-sticky-header-height, 48px);
+    z-index: 49;
   }
-  .catalogHeader:has(> #catalogResetBar:not([hidden])) ~ main #catalogFilters,
-  .catalogHeader:has(> #catalogResetBar:not([hidden])) ~ main #resultTitle {
+  #catalogResetBar:not([hidden]) ~ main #catalogFilters,
+  #catalogResetBar:not([hidden]) ~ main #resultTitle {
     scroll-margin-top: calc(5rem + var(--catalog-reset-height));
   }
 }

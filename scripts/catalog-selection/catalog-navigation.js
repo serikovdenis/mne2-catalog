@@ -1,4 +1,18 @@
 // Catalog filter actions begin
+// Above the compact mobile breakpoint the full header stays pinned.
+const catalogHeader = document.querySelector('header.catalogHeader');
+new ResizeObserver(() => {
+  document.documentElement.style.setProperty('--catalog-sticky-header-height',
+    catalogHeader.getBoundingClientRect().height + 'px');
+}).observe(catalogHeader);
+const tabletHeader = matchMedia('(min-width: 651px) and (max-width: 700px)');
+function syncTabletCaption() {
+  catalogHeader.classList.toggle('catalog-scrolled', tabletHeader.matches && scrollY > 60);
+}
+window.addEventListener('scroll', syncTabletCaption, {passive: true});
+tabletHeader.addEventListener('change', syncTabletCaption);
+syncTabletCaption();
+
 function updateCatalogResetBar() {
   const hasField = Array.from(selectionControls()).some(el =>
     el.id !== 'f-sort' && (el.type === 'checkbox' ? el.checked : el.value !== '')

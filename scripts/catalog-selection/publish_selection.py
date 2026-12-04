@@ -1,5 +1,7 @@
 from pathlib import Path
 import ftplib,os,io,sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from catalog_header import sync_header
 from catalog_navigation import apply_navigation
 from catalog_prices import apply_catalog_prices
 def apply_category_reset(page):
@@ -35,7 +37,9 @@ def apply_category_reset(page):
     return page
 
 
-def patch(s):
+def patch(s, homepage=None):
+    if homepage is not None:
+        s = sync_header(s, homepage)
     s = apply_catalog_prices(s)
     s = apply_category_reset(s)
     if 'function restoreSelection()' in s:return apply_navigation(s)
@@ -56,7 +60,7 @@ if __name__=='__main__':
             ftp.login('p1057897_chatgpt',os.environ['FTP_PASSWORD']);ftp.prot_p();ftp.cwd('www/mne2.ru/catalog')
             def read(p):
                 b=io.BytesIO();ftp.retrbinary('RETR '+p,b.write);return b.getvalue()
-            old=read('index.html');new=patch(old.decode()).encode()
+            old=read('index.html');new=patch(old.decode(),read('../index.html').decode()).encode()
             if old!=new:
                 tmp='index.html.selection-next';ftp.storbinary('STOR '+tmp,io.BytesIO(new));assert read(tmp)==new and read('index.html')==old;ftp.rename(tmp,'index.html')
             assert read('index.html')==new
