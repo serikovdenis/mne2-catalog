@@ -4,6 +4,7 @@ from urllib.parse import urlsplit
 from pathlib import Path
 from catalog_footer import with_footer_edge
 from catalog_header import sync_header
+from catalog_articles import wire as with_product_content
 
 UNPUBLISHED_SKUS=set(json.loads(Path(__file__).with_name('catalog-unpublished-skus.json').read_text(encoding='utf-8')))
 IMAGE_OVERRIDES=json.loads(Path(__file__).with_name('catalog-image-overrides.json').read_text(encoding='utf-8'))
@@ -39,7 +40,7 @@ def prepare(root):
         for url in [row.get('image')]+(row.get('images') or []):
             if isinstance(url,str) and url.startswith(('http:','https:','//')):
                 assert urlsplit(url).hostname in {'mne2.ru','www.mne2.ru'}, 'Unmirrored image: '+str(row['sku'])
-    html=(root/'index.html').read_text(encoding='utf-8')
+    html=with_product_content((root/'index.html').read_text(encoding='utf-8'))
     html=re.sub(r'function photoCandidates\(raw\)\{[^\n]*70\.img\.avito[^\n]*',lambda m:'function photoCandidates(raw){const u=String(raw||"").replace(/^http:/,"https:");if(u.includes("/CEHPPRO3838FLB_02.jpg"))return Array.from({length:9},(_,i)=>"https://mne2.ru/catalog/images/CEHPPRO3838FLB_"+String(i+2).padStart(2,"0")+".jpg");return [u]}',html)
     payload=json.dumps(records,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
     pattern=r'(<script id="catalogBootstrap" type="application/json">)[\s\S]*?(</script>)'
