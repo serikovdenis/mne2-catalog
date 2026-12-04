@@ -1022,7 +1022,11 @@ function catalogProductContent(p) {
     if (key==='Упаковка' && /^\d+(?:,\d+)?×/.test(value)) key='Габариты упаковки';
     key=specKeys.get(key.toLowerCase())||key;
     if (/^(Модель|Артикул(?: производителя)?)$/.test(key) && equivalentSpec(value)===equivalentSpec(article)) return;
-    if (/^(Бренд|Производитель)$/.test(key) && String(p.brand||'').toLowerCase().split(/\s*\/\s*/).includes(value.toLowerCase())) return;
+    if (/^(Бренд|Производитель)$/.test(key)) {
+      const brands=String(p.brand||'').toLowerCase().split(/\s*\/\s*/);
+      if (brands.includes(value.toLowerCase()) || (brands.includes('otter') && /^otter(?:pro|ultra)$/i.test(value) && p.title.toLowerCase().includes(value.toLowerCase()))) return;
+    }
+    if(key==='Рабочее поле' && p.category==='mug' && /^\d+(?:,\d+)?\s*oz$/i.test(value)) key='Объём кружки';
     const list=specs.get(key)||[];
     if(key==='Электропитание' && list.length){
       if(list.some(v=>v.startsWith(value+' ')||v.startsWith(value+',')))return;
@@ -1043,6 +1047,7 @@ function catalogProductContent(p) {
       specs.set(key,[a+' (учётные данные каталога), '+b+' (техническое описание производителя) — требуется уточнение']);return;
     }
     if (key==='Рабочее поле' && fieldSize(value) && list.some(v=>fieldSize(v)===fieldSize(value))) return;
+    if(key==='Рабочее поле' && list.length===1 && /^(?:[\d,]+×[\d,]+\s*\/\s*)+[\d,]+×[\d,]+ см$/.test(value) && value.split(/\s*\/\s*/)[0]+' см'===list[0]) list.length=0;
     if (!list.some(v=>equivalentSpec(v)===equivalentSpec(value))) list.push(value);
     specs.set(key,list);
   }
@@ -1087,9 +1092,11 @@ function catalogProductContent(p) {
     if(!seen.has(fingerprint)) { prose.push(trimmed);seen.add(fingerprint); }
   }
   if (specs.has('Исполнение')) {
-    const others=specs.get('Исполнение').filter(v=>!fieldSize(v)||!(specs.get('Рабочее поле')||[]).some(s=>fieldSize(s)===fieldSize(v)));
+    const sizes=[...(specs.get('Рабочее поле')||[]),...(specs.get('Объём кружки')||[])];
+    const others=specs.get('Исполнение').filter(v=>!sizes.some(s=>s===v || (fieldSize(v)&&fieldSize(s)===fieldSize(v))));
     if(others.length) specs.set('Исполнение',others);else specs.delete('Исполнение');
   }
+  if(specs.has('Совместимость') && specs.get('Совместимость').join()===specs.get('Совместимость по данным BestSub')?.join()) specs.delete('Совместимость по данным BestSub');
   if (p.model && !specs.has('Модель')) add('Модель',p.model);
   if (p.print_heads && !(specs.get('Печатающие головки')||[]).some(v=>new RegExp('^'+p.print_heads+'\\s*[×xх]').test(v))) add('Количество печатающих головок',p.print_heads);
   // Width in the range filter denotes the longer side for platens. For other
