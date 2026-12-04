@@ -18,6 +18,8 @@ def apply_navigation(page):
                 + paths + '</svg>')
 
     sliders = icon('<path d="M3 7h7m5 0h6M3 17h12m5 0h1"/><circle cx="12" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>')
+    replace('id="f-mobile" type="button">Фильтры ☷</button>',
+            'id="f-mobile" type="button">Фильтры' + sliders + '</button>')
     link = icon('<path d="m10 14 4-4m-6 2-2 2a3.5 3.5 0 0 0 5 5l3-3m2-4 2-2a3.5 3.5 0 0 0-5-5l-3 3"/>')
     cross = icon('<path d="m6 6 12 12M18 6 6 18"/>')
 
