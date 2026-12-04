@@ -1,5 +1,6 @@
 from pathlib import Path
 import ftplib,os,io,sys
+from catalog_navigation import apply_navigation
 def apply_category_reset(page):
     """Reuse the catalog reset when a visitor switches categories."""
     handler = """ document.querySelectorAll('[data-category]').forEach(button => {
@@ -35,7 +36,7 @@ def apply_category_reset(page):
 
 def patch(s):
     s = apply_category_reset(s)
-    if 'function restoreSelection()' in s:return s
+    if 'function restoreSelection()' in s:return apply_navigation(s)
     def once(a,b):
         nonlocal s
         assert s.count(a)==1,a;s=s.replace(a,b)
@@ -45,7 +46,7 @@ def patch(s):
     once("textContent='Подобрать по шагам →';showCategories();showProducts()", "textContent='Подобрать по шагам →';restoreSelection();showCategories();showProducts()")
     once('showProducts=function(){\n syncStockView();','showProducts=function(){\n syncStockView();syncSelection();')
     once('brand=e.target.value;showProducts()', 'brand=e.target.value;pageSize=brand?Math.max(24,items.length):24;showProducts()')
-    return s
+    return apply_navigation(s)
 if __name__=='__main__':
     if len(sys.argv)>1:Path(sys.argv[2]).write_text(patch(Path(sys.argv[1]).read_text()))
     else:

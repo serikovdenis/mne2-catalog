@@ -32,17 +32,3 @@ function syncSelection() {
   for (const step of pickerStepDefinitions) set('pick-'+step.key,wizardApplied ? pickerAnswers[step.key] : '');
   if (url.href !== location.href) history.replaceState(history.state,'',url);
 }
-document.getElementById('shareSelection').addEventListener('click',async () => {
-  const link = new URL(location.href);
-  link.hash = 'resultTitle';
-  const status = document.getElementById('shareSelectionStatus');
-  try {
-    await navigator.clipboard.writeText(link.href);
-    status.textContent = 'Ссылка скопирована';
-  } catch {
-    const input = document.createElement('input');
-    input.type = 'url'; input.readOnly = true; input.value = link.href;
-    input.setAttribute('aria-label','Ссылка на подборку');
-    status.replaceChildren(input); input.focus(); input.select();
-  }
-});

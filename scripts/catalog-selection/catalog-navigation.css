@@ -1,0 +1,108 @@
+.categories .category {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  text-align: left;
+  font-family: inherit;
+  color: #172c44;
+}
+.category .category-icon {
+  display: block;
+  flex: none;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-bottom: .65rem;
+  fill: none;
+  stroke: #283f5b;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.category strong {
+  width: 100%;
+  margin: 0 0 .55rem;
+  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+.category small {margin-top: auto}
+.catalogQuickActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin: -.45rem 0 1.25rem;
+}
+.catalogQuickActions a, .catalogQuickActions button, #shareSelection, .catalogFilters #f-reset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-height: 44px;
+  border: 1px solid #a7b7c8;
+  border-radius: 10px;
+  padding: .55rem .85rem;
+  background: #fff;
+  color: #213d59;
+  font: 650 .9375rem/1.2 system-ui, sans-serif;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+}
+.catalogQuickActions .shareCatalogLink, #shareSelection {
+  background: #234158;
+  border-color: #234158;
+  color: #fff;
+}
+.catalogQuickActions svg, #shareSelection svg, #f-reset svg, #catalogResetBar svg {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.catalogQuickActions [role=status]:empty {display: none}
+.catalogQuickActions [role=status]:not(:empty) {flex-basis: 100%}
+.catalogQuickActions [role=status] input, #shareSelectionStatus input {width: min(100%,27rem)}
+.catalogFilters #f-reset {
+  width: 100%;
+  border-color: #d78b55;
+  background: #fff2e7;
+  color: #793a13;
+}
+#catalogFilters, #resultTitle {scroll-margin-top: 6rem}
+#catalogResetBar {display: none}
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
+  :root {--catalog-reset-height: calc(44px + env(safe-area-inset-top, 0px))}
+  .category .category-icon {width: 4rem; height: 4rem}
+  #catalogResetBar:not([hidden]) {display: block; height: var(--catalog-reset-height)}
+  #catalogResetBar button {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 98;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    width: 100%;
+    height: var(--catalog-reset-height);
+    padding: env(safe-area-inset-top, 0px) 1rem 0;
+    border: 0;
+    border-bottom: 1px solid #e0a176;
+    background: #ffeddd;
+    color: #713411;
+    font: 750 1rem/1.15 system-ui, sans-serif;
+    cursor: pointer;
+  }
+  #catalogResetBar:not([hidden]) + .catalogHeader.topbar {top: var(--catalog-reset-height) !important}
+  #catalogResetBar:not([hidden]) ~ main #catalogFilters,
+  #catalogResetBar:not([hidden]) ~ main #resultTitle {
+    scroll-margin-top: calc(5rem + var(--catalog-reset-height));
+  }
+}
