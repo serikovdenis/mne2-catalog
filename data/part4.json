@@ -774,12 +774,14 @@
     "brand": "JiangChuan",
     "sku": "JC-57A-B73-02",
     "model": "JC-57A-B73-02",
-    "title": "Машина для выкладки страз",
+    "title": "Машина для выкладки страз, 100×60 см",
     "avito_id": "8425977944",
-    "image": "",
-    "images": [],
-    "description": "Машина для работы со стразами используется при подготовке декоративных элементов для оформления изделий. Подходит мастерским, которые выполняют заказы на декорирование одежды и аксессуаров.\n\nТехническое описание\n\nПроизводитель: Guangzhou Jiangchuan Printing Equipment Co., Ltd\n Модель:\n Исполнение: Rhinestone shaking machine / вариант 2\n Основные характеристики:\n • Размер рабочей зоны: 100×60 / 90x60 / 80x60 см\n• Мощность: 1.5 кВт\n• Вес: 120 кг\n• Размер упаковки: 120x91x85 см",
-    "price_rub": null,
+    "image": "https://mne2.ru/catalog/images/empty45-batch6-20261104/Rhinestone-Shaking_01.png",
+    "images": [
+      "https://mne2.ru/catalog/images/empty45-batch6-20261104/Rhinestone-Shaking_01.png"
+    ],
+    "description": "Машина для работы со стразами используется при подготовке декоративных элементов для оформления изделий. Подходит мастерским, которые выполняют заказы на декорирование одежды и аксессуаров.",
+    "price_rub": 223045,
     "drive": "",
     "automatic": false,
     "stations": "",
@@ -814,7 +816,119 @@
         "source_url": "http://mne2.ru/jiangchuan/Rhinestone-Shaking-Machine/01_main.jpg"
       }
     },
-    "equipment_type": "rhinestone_shaking_machine"
+    "equipment_type": "rhinestone_shaking_machine",
+    "size_group": "JC-57A-B73-02",
+    "specifications": {
+      "Вес": "163 кг",
+      "Мощность": "1,5 кВт",
+      "Габариты упаковки": "120×91×85 см"
+    }
+  },
+  {
+    "category": "special",
+    "brand": "JiangChuan",
+    "sku": "JC-57A-B73-02-90X60",
+    "model": "JC-57A-B73-02",
+    "title": "Машина для выкладки страз, 90×60 см",
+    "image": "https://mne2.ru/catalog/images/empty45-batch6-20261104/Rhinestone-Shaking_01.png",
+    "images": [
+      "https://mne2.ru/catalog/images/empty45-batch6-20261104/Rhinestone-Shaking_01.png"
+    ],
+    "description": "Машина для работы со стразами используется при подготовке декоративных элементов для оформления изделий. Подходит мастерским, которые выполняют заказы на декорирование одежды и аксессуаров.",
+    "price_rub": 215495,
+    "drive": "",
+    "automatic": false,
+    "stations": "",
+    "size_cm": "90×60",
+    "width_mm": 900,
+    "needs_review": false,
+    "price_status": null,
+    "price_source": null,
+    "filter_confirmations": {
+      "category": {
+        "value": "special",
+        "previous_value": "flat",
+        "source": "explicit_manufacturer_image_caption",
+        "verified_at": "2026-10-16",
+        "review_group": "26",
+        "source_url": "http://mne2.ru/jiangchuan/Rhinestone-Shaking-Machine/01_main.jpg"
+      },
+      "equipment_type": {
+        "value": "rhinestone_shaking_machine",
+        "previous_value": null,
+        "source": "explicit_manufacturer_image_caption",
+        "verified_at": "2026-10-16",
+        "review_group": "26",
+        "source_url": "http://mne2.ru/jiangchuan/Rhinestone-Shaking-Machine/01_main.jpg"
+      },
+      "drive": {
+        "value": "",
+        "previous_value": "Ручной",
+        "source": "explicit_manufacturer_image_caption",
+        "verified_at": "2026-10-16",
+        "review_group": "26",
+        "source_url": "http://mne2.ru/jiangchuan/Rhinestone-Shaking-Machine/01_main.jpg"
+      }
+    },
+    "equipment_type": "rhinestone_shaking_machine",
+    "size_group": "JC-57A-B73-02",
+    "specifications": {
+      "Вес": "160 кг",
+      "Мощность": "1,5 кВт"
+    }
+  },
+  {
+    "category": "special",
+    "brand": "JiangChuan",
+    "sku": "JC-57A-B73-02-80X60",
+    "model": "JC-57A-B73-02",
+    "title": "Машина для выкладки страз, 80×60 см",
+    "image": "https://mne2.ru/catalog/images/empty45-batch6-20261104/Rhinestone-Shaking_01.png",
+    "images": [
+      "https://mne2.ru/catalog/images/empty45-batch6-20261104/Rhinestone-Shaking_01.png"
+    ],
+    "description": "Машина для работы со стразами используется при подготовке декоративных элементов для оформления изделий. Подходит мастерским, которые выполняют заказы на декорирование одежды и аксессуаров.",
+    "price_rub": 210145,
+    "drive": "",
+    "automatic": false,
+    "stations": "",
+    "size_cm": "80×60",
+    "width_mm": 800,
+    "needs_review": false,
+    "price_status": null,
+    "price_source": null,
+    "filter_confirmations": {
+      "category": {
+        "value": "special",
+        "previous_value": "flat",
+        "source": "explicit_manufacturer_image_caption",
+        "verified_at": "2026-10-16",
+        "review_group": "26",
+        "source_url": "http://mne2.ru/jiangchuan/Rhinestone-Shaking-Machine/01_main.jpg"
+      },
+      "equipment_type": {
+        "value": "rhinestone_shaking_machine",
+        "previous_value": null,
+        "source": "explicit_manufacturer_image_caption",
+        "verified_at": "2026-10-16",
+        "review_group": "26",
+        "source_url": "http://mne2.ru/jiangchuan/Rhinestone-Shaking-Machine/01_main.jpg"
+      },
+      "drive": {
+        "value": "",
+        "previous_value": "Ручной",
+        "source": "explicit_manufacturer_image_caption",
+        "verified_at": "2026-10-16",
+        "review_group": "26",
+        "source_url": "http://mne2.ru/jiangchuan/Rhinestone-Shaking-Machine/01_main.jpg"
+      }
+    },
+    "equipment_type": "rhinestone_shaking_machine",
+    "size_group": "JC-57A-B73-02",
+    "specifications": {
+      "Вес": "157 кг",
+      "Мощность": "1,5 кВт"
+    }
   },
   {
     "category": "flat",
