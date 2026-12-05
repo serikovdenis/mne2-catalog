@@ -4103,7 +4103,7 @@
     "needs_review": false
   },
   {
-    "category": "special",
+    "category": "rhinestone-machines",
     "brand": "JiangChuan",
     "sku": "JC-57A-B73-02-100X60",
     "model": "",
@@ -4130,7 +4130,7 @@
     "equipment_type": "rhinestone_shaking_machine"
   },
   {
-    "category": "special",
+    "category": "rhinestone-machines",
     "brand": "JiangChuan",
     "sku": "JC-57A-B73-02-90X60",
     "model": "",
@@ -4155,7 +4155,7 @@
     "equipment_type": "rhinestone_shaking_machine"
   },
   {
-    "category": "special",
+    "category": "rhinestone-machines",
     "brand": "JiangChuan",
     "sku": "JC-57A-B73-02-80X60",
     "model": "",
@@ -4843,7 +4843,7 @@
     "needs_review": true
   },
   {
-    "category": "special",
+    "category": "roll-slitters",
     "brand": "Fulei",
     "sku": "ERS-1800R",
     "model": "ERS-1800R",
@@ -4856,7 +4856,7 @@
     "needs_review": false
   },
   {
-    "category": "special",
+    "category": "roll-slitters",
     "brand": "Fulei",
     "sku": "ERS-3200R",
     "model": "ERS-3200R",
@@ -4869,7 +4869,7 @@
     "needs_review": true
   },
   {
-    "category": "special",
+    "category": "roll-slitters",
     "brand": "Fulei",
     "sku": "ERS-3300R",
     "model": "ERS-3300R",

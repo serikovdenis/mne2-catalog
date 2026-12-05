@@ -770,7 +770,7 @@
     "equipment_type": "automatic_film_cutter"
   },
   {
-    "category": "special",
+    "category": "rhinestone-machines",
     "brand": "JiangChuan",
     "sku": "JC-57A-B73-02-100X60",
     "model": "",
@@ -825,7 +825,7 @@
     }
   },
   {
-    "category": "special",
+    "category": "rhinestone-machines",
     "brand": "JiangChuan",
     "sku": "JC-57A-B73-02-90X60",
     "model": "",
@@ -878,7 +878,7 @@
     }
   },
   {
-    "category": "special",
+    "category": "rhinestone-machines",
     "brand": "JiangChuan",
     "sku": "JC-57A-B73-02-80X60",
     "model": "",
@@ -2912,7 +2912,7 @@
     "sku": "ERS-1800R",
     "title": "Станок для резки рулонов Fulei ERS-1800R",
     "brand": "Fulei",
-    "category": "special",
+    "category": "roll-slitters",
     "drive": "",
     "automatic": false,
     "stations": "",
@@ -2942,7 +2942,7 @@
     "sku": "ERS-3200R",
     "title": "Станок для резки рулонов Fulei ERS-3200R",
     "brand": "Fulei",
-    "category": "special",
+    "category": "roll-slitters",
     "drive": "",
     "automatic": false,
     "stations": "",
@@ -2973,7 +2973,7 @@
     "sku": "ERS-3300R",
     "title": "Станок для резки рулонов Fulei ERS-3300R",
     "brand": "Fulei",
-    "category": "special",
+    "category": "roll-slitters",
     "drive": "",
     "automatic": false,
     "stations": "",

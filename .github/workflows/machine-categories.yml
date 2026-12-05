@@ -1,0 +1,19 @@
+name: Publish roll slitter and rhinestone categories
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/machine_categories.py','.github/workflows/machine-categories.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mne2-hjd-card-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/machine_categories.py
+        env:
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
