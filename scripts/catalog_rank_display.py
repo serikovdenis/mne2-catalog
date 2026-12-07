@@ -49,8 +49,14 @@ def catalog(s,stats):
 
 def transit_page(s,row):
     if not TRANSIT.search(s):raise ValueError('No transit marker on '+row['sku'])
-    s=TRANSIT.sub(lambda m:m[1]+m[2]+('' if 'class="transitSettlement"' in m[2] else '<span class="transitSettlement">'+TERM+'</span>')+m[3],s,count=1)
-    s=s.replace('product.css?v=transit-payment-1','product.css?v=transit-settlement-2')
+    # The status row holds links only. Settlement terms belong below the price.
+    status = ('<p data-transit="moscow"><a class="stock-label" href="/catalog/?transit=1">В пути в Москву</a> '
+              '<a class="transitPayment" href="/catalog/bez-predoplaty/">Доступно без предоплаты</a></p>')
+    s=TRANSIT.sub(lambda _:status,s,count=1)
+    s=re.sub(r'(href="/catalog/product/product\.css)(?:\?[^"]*)?"',r'\1?v=transit-status-3"',s,count=1)
+    full_payment='Полная оплата при получении в Москве или перед отправкой в регион.'
+    terms='<p class="transit-terms">'+full_payment+'</p>'
+    s=re.sub(r'(</strong>\s*)<p>'+re.escape(full_payment)+'</p>',lambda m:m[1]+terms,s,count=1)
     if 'data-ordinary-payment' not in s:
         def replace(m):
             base=row.get('price_rub')
@@ -65,6 +71,13 @@ def transit_page(s,row):
         price=row.get('price_rub')
         amount=f'{price:,}'.replace(',',' ')+' ₽' if price else 'Цена по запросу'
         s=re.sub(r'(<div data-conditional-offer><h2>).*?(</h2>)',lambda m:m[1]+escape(amount)+m[2],s,count=1)
+    if terms not in s:
+        if '<template data-ordinary-payment>' in s:
+            s=s.replace('<template data-ordinary-payment>',terms+'<template data-ordinary-payment>',1)
+        else:
+            s,n=re.subn(r'(<p data-transit="moscow">.*?</p>\s*<(strong|h2)>[^<]+</\2>)',
+                        lambda m:m[1]+terms,s,count=1,flags=re.S)
+            if n!=1:raise ValueError('Cannot locate the price on '+row['sku'])
     return s
 
 def run(read,write,refresh_only=False):
