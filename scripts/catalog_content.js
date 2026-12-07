@@ -69,7 +69,7 @@ function catalogProductContent(p) {
     if (!value || /^не указан[аоы]?$/i.test(value)) return;
     if (key==='Упаковка' && /^\d+(?:,\d+)?×/.test(value)) key='Габариты упаковки';
     key=specKeys.get(key.toLowerCase())||key;
-    if (/^(Модель|Артикул(?: производителя)?)$/.test(key) && equivalentSpec(value)===equivalentSpec(article)) return;
+    if (/^(?:Модель|Артикул|Код)(?:\s|$)/i.test(key) && equivalentSpec(value)===equivalentSpec(article)) return;
     if (/^(Бренд|Производитель)$/.test(key)) {
       const brands=String(p.brand||'').toLowerCase().split(/\s*\/\s*/);
       if (brands.includes(value.toLowerCase()) || (brands.includes('otter') && /^otter(?:pro|ultra)$/i.test(value) && p.title.toLowerCase().includes(value.toLowerCase()))) return;
