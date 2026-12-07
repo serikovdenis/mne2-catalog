@@ -5,7 +5,8 @@ function catalogArticle(p) {
 function catalogCardTitle(p) {
   const code = catalogArticle(p);
 
-  const parts = code.split(/[\s_‐‑–—-]+/);
+  // Catalog titles can separate letters and digits, e.g. HT-1732 B2T.
+  const parts = code.match(/\d+|[^\d\s_‐‑–—-]+/g) || [code];
   const escaped = parts.map(part => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
   const pattern = new RegExp('(^|[^\\p{L}\\p{N}_])(' + escaped.join('[\\s_‐‑–—-]*') + ')(?![\\p{L}\\p{N}_])', 'giu');
   const outside = p.title.replace(pattern, '$1').toLowerCase();
@@ -33,10 +34,7 @@ function catalogDisplayBrand(p) {
 }
 function catalogCardArticle(p) {
   const code = catalogArticle(p);
-  const model = catalogLabel(p.model);
-  const separateModel = model && model !== code && !p.title.toLowerCase().includes(model.toLowerCase());
-  return (separateModel ? '<small>'+esc(model)+'</small>' : '') +
-    '<small class="productSku" style="display:block;overflow-wrap:anywhere">Артикул: <bdi>'+esc(code)+'</bdi></small>';
+  return '<small class="productSku" style="display:block;overflow-wrap:anywhere">Артикул: <bdi>'+esc(code)+'</bdi></small>';
 }
 function prepareCatalogRows(records) {
   const keys = new Set();

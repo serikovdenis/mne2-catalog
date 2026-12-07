@@ -25,7 +25,11 @@ def wire(page):
     page = page.replace("'Модель: '+p.title", "'Модель: '+catalogCardTitle(p)")
     page = page.replace('esc(item.title)', 'esc(catalogCardTitle(item))').replace("esc(item.sku)+' · '", "esc(catalogArticle(item))+' · '")
     page = page.replace('[p.title,p.model,p.sku,p.brand]', '[p.title,p.model,p.sku,catalogArticle(p),p.brand]')
-    page = page.replace("'+esc(catalogCardTitle(p))+'<br>Артикул: '+esc(catalogArticle(p))+'<br>'", "'+esc(catalogCardTitle(p))+(p.size_group==='JC-57A-B73-02'?'':'<br>Артикул: '+esc(catalogArticle(p)))+'<br>'")
+    # The detail header already identifies the item when its order form is open.
+    order_title = """orderMeta">'+esc(catalogCardTitle(p))"""
+    for repeat in ("+'<br>Артикул: '+esc(catalogArticle(p))",
+                   "+(p.size_group==='JC-57A-B73-02'?'':'<br>Артикул: '+esc(catalogArticle(p)))"):
+        page = page.replace(order_title + repeat, order_title)
     if page.count("+'</a></h3>'+catalogCardArticle(p)") != 2:
         raise ValueError('Both card renderers must show an article number')
     old = re.search(r'function pickerAttributes\(p\)\{.*?(?=const pickerStepDefinitions=)', page, re.S)
