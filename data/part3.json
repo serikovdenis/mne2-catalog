@@ -1443,16 +1443,18 @@
   },
   {
     "category": "special",
-    "brand": "Другие",
-    "sku": "8381049616",
-    "model": "Не указан",
-    "title": "Термопресс 100×25 см для лент и строп. Ручной",
+    "brand": "Dongguan Shenghua",
+    "sku": "CY-10025",
+    "model": "CY-10025",
+    "title": "Ручной термопресс для лент и строп, 100×25 см",
     "avito_id": "8381049616",
     "price_rub": 148495,
-    "description": "Термопресс для лент предназначен для переноса сублимационных изображений на совместимые текстильные ленты. С его помощью можно изготавливать брендированные ланьярды для бейджей, сувенирные ленты и текстильные аксессуары с логотипами, надписями и узорами.",
-    "image": "https://www.avito.ru/autoload/1/items-to-feed/images?imageSlug=/image/1/1.TY3t1Law4WTbY2Np-61Mx-p042RdfeluWw.Vx-ldIfBcvf2gpi-01VU1Wx1Y0vPYjG0S2sWOCWElpA",
+    "description": "Пресс переносит сублимационные изображения на текстильные ленты, стропы и другие длинные узкие заготовки. Подходит для изготовления лент для бейджей и сувенирных лент с логотипами и надписями. Оператор продвигает ленту вручную маховиком. Электронный регулятор поддерживает заданную температуру, нагревательный элемент встроен в литую плиту.",
+    "image": "https://mne2.ru/catalog/images/ai-watermark/clean-d62e3b46f41ea476.png",
     "images": [
-      "https://www.avito.ru/autoload/1/items-to-feed/images?imageSlug=/image/1/1.TY3t1Law4WTbY2Np-61Mx-p042RdfeluWw.Vx-ldIfBcvf2gpi-01VU1Wx1Y0vPYjG0S2sWOCWElpA"
+      "https://mne2.ru/catalog/images/ai-watermark/clean-d62e3b46f41ea476.png",
+      "https://mne2.ru/catalog/images/factory-dec08/cy-10025-afb87d27ca.webp",
+      "https://mne2.ru/catalog/images/factory-dec08/cy-10025-open.webp"
     ],
     "drive": "Ручной",
     "automatic": false,
@@ -1462,7 +1464,23 @@
     "needs_review": true,
     "price_status": "Цена из каталога Avito 10.10.2026",
     "price_source": "Avito_BF80BEBC8B88BBB5BDBDBEB5_8182B0B2BAB8_B1B5B7_BBB8BCB882BEB2_9CBE81BAB2B.xlsx",
-    "no_prepayment": true
+    "no_prepayment": true,
+    "specifications": {
+      "Рабочее поле": "100×25 см",
+      "Тип привода": "Ручной",
+      "Количество рабочих позиций": "1",
+      "Количество термоплит": "1",
+      "Электропитание": "110 или 220 В, в зависимости от исполнения",
+      "Масса по данным производителя": "175 кг",
+      "Габариты упаковки": "140×82×72 см"
+    },
+    "manufacturer_url": "https://www.sh-heatpress.com/productShow.asp?id=46",
+    "head_movement": "fixed",
+    "thermoplate_count": 1,
+    "catalog_slug": "8381049616",
+    "legacy_skus": [
+      "8381049616"
+    ]
   },
   {
     "category": "flat",
@@ -3572,14 +3590,21 @@
   {
     "category": "parts",
     "brand": "Craft Express",
-    "sku": "CE-TPGY",
-    "model": "CE-TPGY",
-    "title": "Вакуумный лоток A3 для печи Craft Express",
+    "sku": "CE-TPGY-25",
+    "model": "CE-TPGY-25",
+    "title": "Вакуумный лоток A3 для сублимационной печи VacPro 20 л",
     "avito_id": "8283743956",
     "price_rub": 10145,
-    "image": "",
-    "images": [],
-    "description": "Вакуумный лоток предназначен для использования с совместимой сублимационной печью. Это вспомогательная оснастка для подготовки заготовок к переносу изображения, а не отдельное печатное оборудование.\n\nТехническое описание\n\nПроизводитель: Craft Express\n Модель: CE-TPGY\n Основные характеристики:\n • Назначение: вакуумный лоток для 3D-сублимации\n• Совместимость: Craft Express VacPro 20 л CE-KX20VACBL\n• Формат: A3\n• Материал: алюминий и силикон\n• Размер: 33x29,5x6,5 см\n• Цвет: серый",
+    "image": "https://mne2.ru/catalog/images/empty45-batch2-20261103/CE-TPGY_01.png",
+    "images": [
+      "https://mne2.ru/catalog/images/empty45-batch2-20261103/CE-TPGY_01.png",
+      "https://mne2.ru/catalog/images/empty45-batch2-20261103/CE-TPGY_02.png",
+      "https://mne2.ru/catalog/images/empty45-batch2-20261103/CE-TPGY_03.png",
+      "https://mne2.ru/catalog/images/empty45-batch2-20261103/CE-TPGY_04.png",
+      "https://mne2.ru/catalog/images/empty45-batch2-20261103/CE-TPGY_05.png",
+      "https://mne2.ru/catalog/images/empty45-batch2-20261103/CE-TPGY_06.png"
+    ],
+    "description": "Лоток служит оснасткой для 3D-сублимации в печи VacPro. Заготовку с трансферной бумагой укладывают в лоток и накрывают силиконовой мембраной. Под вакуумом мембрана прижимает бумагу к поверхности заготовки.",
     "drive": "",
     "automatic": false,
     "stations": "",
@@ -3587,7 +3612,23 @@
     "width_mm": null,
     "needs_review": false,
     "price_status": "Цена из каталога Avito 10.10.2026",
-    "price_source": "Avito_BF80BEBC8B88BBB5BDBDBEB5_8182B0B2BAB8_B1B5B7_BBB8BCB882BEB2_9CBE81BAB2B.xlsx"
+    "price_source": "Avito_BF80BEBC8B88BBB5BDBDBEB5_8182B0B2BAB8_B1B5B7_BBB8BCB882BEB2_9CBE81BAB2B.xlsx",
+    "specifications": {
+      "Назначение": "Вакуумный лоток для 3D-сублимации",
+      "Совместимость": "Craft Express VacPro 20 л (CE-KX20VACBL)",
+      "Формат": "A3",
+      "Материал": "Алюминий и силикон",
+      "Габариты лотка": "330×295×65 мм",
+      "Масса нетто": "2,6 кг",
+      "Цвет": "Серый",
+      "Упаковка": "1 шт. в коробке из крафт-картона"
+    },
+    "net_weight_kg": 2.6,
+    "manufacturer_url": "https://www.bestsub.com/sublimation-oven-wraps/27010-a3-vacuum-tray-for-3d-sublimation-oven-vacpro-20l.html",
+    "catalog_slug": "ce-tpgy",
+    "legacy_skus": [
+      "CE-TPGY"
+    ]
   },
   {
     "category": "parts",

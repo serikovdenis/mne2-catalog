@@ -3076,15 +3076,19 @@
   {
     "category": "special",
     "brand": "Dongguan Shenghua",
-    "sku": "8381049616",
-    "model": "Не указан",
-    "title": "Термопресс 100 на 25 см для лент и строп. Ручной",
+    "sku": "CY-10025",
+    "model": "CY-10025",
+    "title": "Ручной термопресс для лент и строп, 100×25 см",
     "avito_id": "8381049616",
     "price_rub": 148495,
     "drive": "Ручной",
     "stations": "1",
     "laminate_mode": null,
-    "needs_review": true
+    "needs_review": true,
+    "catalog_slug": "8381049616",
+    "legacy_skus": [
+      "8381049616"
+    ]
   },
   {
     "category": "flat",
@@ -3674,15 +3678,19 @@
   {
     "category": "parts",
     "brand": "Craft Express",
-    "sku": "CE-TPGY",
-    "model": "CE-TPGY",
-    "title": "Вакуумный лоток A3 для печи Craft Express",
+    "sku": "CE-TPGY-25",
+    "model": "CE-TPGY-25",
+    "title": "Вакуумный лоток A3 для сублимационной печи VacPro 20 л",
     "avito_id": "8283743956",
     "price_rub": 10145,
-    "drive": null,
-    "stations": null,
+    "drive": "",
+    "stations": "",
     "laminate_mode": null,
-    "needs_review": false
+    "needs_review": false,
+    "catalog_slug": "ce-tpgy",
+    "legacy_skus": [
+      "CE-TPGY"
+    ]
   },
   {
     "category": "parts",
