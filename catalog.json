@@ -2508,11 +2508,12 @@
     "model": "Не указан",
     "title": "Термопресс 40x60 пневматический 32 стола с лазером",
     "avito_id": "7783055070",
-    "price_rub": 128995,
+    "price_rub": 141595,
     "drive": "Пневматический",
     "stations": "2",
     "laminate_mode": null,
-    "needs_review": true
+    "needs_review": true,
+    "gross_weight_kg": 195
   },
   {
     "category": "flat",
@@ -2521,11 +2522,12 @@
     "model": "Не указан",
     "title": "Термопресс 40 на 40 см на 2 стола. Пневматический",
     "avito_id": "8407158950",
-    "price_rub": 101495,
+    "price_rub": 96345,
     "drive": "Пневматический",
     "stations": "2",
     "laminate_mode": null,
-    "needs_review": true
+    "needs_review": true,
+    "gross_weight_kg": 125
   },
   {
     "category": "flat",
@@ -2534,11 +2536,12 @@
     "model": "Не указан",
     "title": "Термопресс 50 на 40 см на 2 стола. Пневматический",
     "avito_id": "8304909397",
-    "price_rub": 108495,
+    "price_rub": 103745,
     "drive": "Пневматический",
     "stations": "2",
     "laminate_mode": null,
-    "needs_review": true
+    "needs_review": true,
+    "gross_weight_kg": 135
   },
   {
     "category": "flat",
@@ -2547,11 +2550,12 @@
     "model": "Не указан",
     "title": "Термопресс 60 на 40 см на 2 стола. Пневматический",
     "avito_id": "8421164496",
-    "price_rub": 115495,
+    "price_rub": 110795,
     "drive": "Пневматический",
     "stations": "2",
     "laminate_mode": null,
-    "needs_review": true
+    "needs_review": true,
+    "gross_weight_kg": 140
   },
   {
     "category": "flat",
@@ -3080,7 +3084,7 @@
     "model": "CY-10025",
     "title": "Ручной термопресс для лент и строп, 100×25 см",
     "avito_id": "8381049616",
-    "price_rub": 148495,
+    "price_rub": 144495,
     "drive": "Ручной",
     "stations": "1",
     "laminate_mode": null,
@@ -3088,7 +3092,8 @@
     "catalog_slug": "8381049616",
     "legacy_skus": [
       "8381049616"
-    ]
+    ],
+    "gross_weight_kg": 175
   },
   {
     "category": "flat",
@@ -3526,11 +3531,12 @@
     "model": "Не указан",
     "title": "Термопресс 80 на 60 см на 2 стола. Пневматический",
     "avito_id": "8346661201",
-    "price_rub": 229995,
+    "price_rub": 228195,
     "drive": "Пневматический",
     "stations": "2",
     "laminate_mode": null,
-    "needs_review": true
+    "needs_review": true,
+    "gross_weight_kg": 270
   },
   {
     "category": "flat",
@@ -3539,11 +3545,12 @@
     "model": "Не указан",
     "title": "Термопресс 90 на 60 см на 2 стола. Пневматический",
     "avito_id": "8373769433",
-    "price_rub": 263995,
+    "price_rub": 281645,
     "drive": "Пневматический",
     "stations": "2",
     "laminate_mode": null,
-    "needs_review": true
+    "needs_review": true,
+    "gross_weight_kg": 375
   },
   {
     "category": "flat",
@@ -3552,11 +3559,12 @@
     "model": "Не указан",
     "title": "Термопресс 90 на 70 см на 2 стола. Пневматический",
     "avito_id": "8457530676",
-    "price_rub": 288995,
+    "price_rub": 266745,
     "drive": "Пневматический",
     "stations": "2",
     "laminate_mode": null,
-    "needs_review": true
+    "needs_review": true,
+    "gross_weight_kg": 310
   },
   {
     "category": "flat",
@@ -3565,11 +3573,12 @@
     "model": "Не указан",
     "title": "Термопресс 80 на 60 см широкоформатный ручной",
     "avito_id": "8435316493",
-    "price_rub": 116495,
+    "price_rub": 112795,
     "drive": "Ручной",
     "stations": "1",
     "laminate_mode": null,
-    "needs_review": true
+    "needs_review": true,
+    "gross_weight_kg": 128
   },
   {
     "category": "flat",
@@ -3578,11 +3587,12 @@
     "model": "CY-60100",
     "title": "Термопресс 100 на 60 см широкоформатный ручной",
     "avito_id": "8355871501",
-    "price_rub": 129995,
+    "price_rub": 126845,
     "drive": "Ручной",
     "stations": "1",
     "laminate_mode": null,
-    "needs_review": true
+    "needs_review": true,
+    "gross_weight_kg": 138
   },
   {
     "category": "flat",
@@ -3591,11 +3601,12 @@
     "model": "CY-70100",
     "title": "Термопресс 100 на 70 см широкоформатный ручной",
     "avito_id": "8263899992",
-    "price_rub": 156495,
+    "price_rub": 152795,
     "drive": "Ручной",
     "stations": "1",
     "laminate_mode": null,
-    "needs_review": true
+    "needs_review": true,
+    "gross_weight_kg": 188
   },
   {
     "category": "flat",
@@ -3604,11 +3615,12 @@
     "model": "CY-80100",
     "title": "Термопресс 100 на 80 см широкоформатный ручной",
     "avito_id": "8425307176",
-    "price_rub": 175995,
+    "price_rub": 172995,
     "drive": "Ручной",
     "stations": "1",
     "laminate_mode": null,
-    "needs_review": true
+    "needs_review": true,
+    "gross_weight_kg": 200
   },
   {
     "category": "vacuum",

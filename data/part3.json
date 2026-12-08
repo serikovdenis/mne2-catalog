@@ -1448,7 +1448,7 @@
     "model": "CY-10025",
     "title": "Ручной термопресс для лент и строп, 100×25 см",
     "avito_id": "8381049616",
-    "price_rub": 148495,
+    "price_rub": 144495,
     "description": "Пресс переносит сублимационные изображения на текстильные ленты, стропы и другие длинные узкие заготовки. Подходит для изготовления лент для бейджей и сувенирных лент с логотипами и надписями. Оператор продвигает ленту вручную маховиком. Электронный регулятор поддерживает заданную температуру, нагревательный элемент встроен в литую плиту.",
     "image": "https://mne2.ru/catalog/images/ai-watermark/clean-d62e3b46f41ea476.png",
     "images": [
@@ -1462,8 +1462,8 @@
     "size_cm": "100×25",
     "width_mm": 1000,
     "needs_review": true,
-    "price_status": "Цена из каталога Avito 10.10.2026",
-    "price_source": "Avito_BF80BEBC8B88BBB5BDBDBEB5_8182B0B2BAB8_B1B5B7_BBB8BCB882BEB2_9CBE81BAB2B.xlsx",
+    "price_status": "Базовая цена MNE2",
+    "price_source": "Dongguan Shenghua",
     "no_prepayment": true,
     "specifications": {
       "Рабочее поле": "100×25 см",
@@ -1471,8 +1471,8 @@
       "Количество рабочих позиций": "1",
       "Количество термоплит": "1",
       "Электропитание": "110 или 220 В, в зависимости от исполнения",
-      "Масса по данным производителя": "175 кг",
-      "Габариты упаковки": "140×82×72 см"
+      "Габариты упаковки": "140×82×72 см",
+      "Масса брутто": "175 кг"
     },
     "manufacturer_url": "https://www.sh-heatpress.com/productShow.asp?id=46",
     "head_movement": "fixed",
@@ -1480,7 +1480,8 @@
     "catalog_slug": "8381049616",
     "legacy_skus": [
       "8381049616"
-    ]
+    ],
+    "gross_weight_kg": 175
   },
   {
     "category": "flat",
@@ -3286,8 +3287,8 @@
     "model": "Не указан",
     "title": "Термопресс 80×60 см на 2 стола. Пневматический",
     "avito_id": "8346661201",
-    "price_rub": 229995,
-    "description": "Это очень надёжный и очень крепкий пневматический полуавтоматический термопресс. Предназначен для переноса изображений на различные носители: текстиль, керамика, металл, картон, пластик, кожа и др.\n\nТехническое описание\n\nПроизводитель: Dongguan Shenghua\n Модель: CY-E2\n Исполнение: 8060\n Основные характеристики:\n  • Высокая производительность\n • Ручной и автоматический режимы\n • Таймер времени прижима\n • Точная регулировка температуры\n • Регулировка давления воздуха\n • Регулировка скорости движения плиты\n • Кнопка экстренной остановки\n • Подсчет количества переносов\n • Температура нагрева: 0-250 °C\n • Задержка: 0-999 сек\n • Мощность: 4,8 кВт\n • Напряжение: 220 В\n • Габариты в упаковке: 110х93х86 см\n • Вес в упаковке: 270 кг",
+    "price_rub": 228195,
+    "description": "Это очень надёжный и очень крепкий пневматический полуавтоматический термопресс. Предназначен для переноса изображений на различные носители: текстиль, керамика, металл, картон, пластик, кожа и др.\n\nТехническое описание\n\nПроизводитель: Dongguan Shenghua\n Модель: CY-E2\n Исполнение: 8060\n Основные характеристики:\n  • Высокая производительность\n • Ручной и автоматический режимы\n • Таймер времени прижима\n • Точная регулировка температуры\n • Регулировка давления воздуха\n • Регулировка скорости движения плиты\n • Кнопка экстренной остановки\n • Подсчет количества переносов\n • Температура нагрева: 0-250 °C\n • Задержка: 0-999 сек\n • Мощность: 4,8 кВт\n • Напряжение: 220 В\n • Габариты в упаковке: 106×91×96 см\n • Вес в упаковке: 270 кг",
     "image": "https://www.avito.ru/autoload/1/items-to-feed/images?imageSlug=/image/1/1.jIirF7awIGGdoKJsv12t_ay3ImEbvihrHQ.pYfktmxcGXIKZbIzjEVWI8IkQnnArYtdc8AqCTLdhR4",
     "images": [
       "https://www.avito.ru/autoload/1/items-to-feed/images?imageSlug=/image/1/1.jIirF7awIGGdoKJsv12t_ay3ImEbvihrHQ.pYfktmxcGXIKZbIzjEVWI8IkQnnArYtdc8AqCTLdhR4"
@@ -3298,9 +3299,10 @@
     "size_cm": "80×60",
     "width_mm": 800,
     "needs_review": true,
-    "price_status": "Цена из каталога Avito 10.10.2026",
-    "price_source": "Avito_BF80BEBC8B88BBB5BDBDBEB5_8182B0B2BAB8_B1B5B7_BBB8BCB882BEB2_9CBE81BAB2B.xlsx",
-    "no_prepayment": true
+    "price_status": "Базовая цена MNE2",
+    "price_source": "Dongguan Shenghua",
+    "no_prepayment": true,
+    "gross_weight_kg": 270
   },
   {
     "category": "flat",
@@ -3309,8 +3311,8 @@
     "model": "Не указан",
     "title": "Термопресс 90×60 см на 2 стола. Пневматический",
     "avito_id": "8373769433",
-    "price_rub": 263995,
-    "description": "Это очень надёжный и очень крепкий пневматический полуавтоматический термопресс. Предназначен для переноса изображений на различные носители: текстиль, керамика, металл, картон, пластик, кожа и др.\n\nТехническое описание\n\nПроизводитель: Dongguan Shenghua\n Модель: CY-E2\n Исполнение: 9060\n Основные характеристики:\n  • Высокая производительность\n • Ручной и автоматический режимы\n • Таймер времени прижима\n • Точная регулировка температуры\n • Регулировка давления воздуха\n • Регулировка скорости движения плиты\n • Кнопка экстренной остановки\n • Подсчет количества переносов\n • Температура нагрева: 0-250 °C\n • Задержка: 0-999 сек\n • Мощность: 5,4 кВт\n • Напряжение: 220 В\n • Габариты в упаковке: 106х96х91 см\n • Вес в упаковке: 310 кг",
+    "price_rub": 281645,
+    "description": "Это очень надёжный и очень крепкий пневматический полуавтоматический термопресс. Предназначен для переноса изображений на различные носители: текстиль, керамика, металл, картон, пластик, кожа и др.\n\nТехническое описание\n\nПроизводитель: Dongguan Shenghua\n Модель: CY-E2\n Исполнение: 9060\n Основные характеристики:\n  • Высокая производительность\n • Ручной и автоматический режимы\n • Таймер времени прижима\n • Точная регулировка температуры\n • Регулировка давления воздуха\n • Регулировка скорости движения плиты\n • Кнопка экстренной остановки\n • Подсчет количества переносов\n • Температура нагрева: 0-250 °C\n • Задержка: 0-999 сек\n • Мощность: 5,4 кВт\n • Напряжение: 220 В\n • Габариты в упаковке: 110×92,5×86 см\n • Вес в упаковке: 375 кг",
     "image": "https://www.avito.ru/autoload/1/items-to-feed/images?imageSlug=/image/1/1.0juIBbawftK-svzfoHqqT4-lfNI4rHbYPg.BFJkqwwlFwGel-kiSOualXpm1ZfgGDsyNBqTl-ZfxzU",
     "images": [
       "https://www.avito.ru/autoload/1/items-to-feed/images?imageSlug=/image/1/1.0juIBbawftK-svzfoHqqT4-lfNI4rHbYPg.BFJkqwwlFwGel-kiSOualXpm1ZfgGDsyNBqTl-ZfxzU"
@@ -3321,9 +3323,10 @@
     "size_cm": "90×60",
     "width_mm": 900,
     "needs_review": true,
-    "price_status": "Цена из каталога Avito 10.10.2026",
-    "price_source": "Avito_BF80BEBC8B88BBB5BDBDBEB5_8182B0B2BAB8_B1B5B7_BBB8BCB882BEB2_9CBE81BAB2B.xlsx",
-    "no_prepayment": true
+    "price_status": "Базовая цена MNE2",
+    "price_source": "Dongguan Shenghua",
+    "no_prepayment": true,
+    "gross_weight_kg": 375
   },
   {
     "category": "flat",
@@ -3332,8 +3335,8 @@
     "model": "Не указан",
     "title": "Термопресс 90×70 см на 2 стола. Пневматический",
     "avito_id": "8457530676",
-    "price_rub": 288995,
-    "description": "Это очень надёжный и очень крепкий пневматический полуавтоматический термопресс. Предназначен для переноса изображений на различные носители: текстиль, керамика, металл, картон, пластик, кожа и др.\n\nТехническое описание\n\nПроизводитель: Dongguan Shenghua\n Модель: CY-E2\n Исполнение: 9070\n Основные характеристики:\n  • Высокая производительность\n • Ручной и автоматический режимы\n • Таймер времени прижима\n • Точная регулировка температуры\n • Регулировка давления воздуха\n • Регулировка скорости движения плиты\n • Кнопка экстренной остановки\n • Подсчет количества переносов\n • Температура нагрева: 0-250 °C\n • Задержка: 0-999 сек\n • Мощность: 6,3 кВт\n • Напряжение: 220 В\n • Габариты в упаковке: 112х98х98 см\n • Вес в упаковке: 375 кг",
+    "price_rub": 266745,
+    "description": "Это очень надёжный и очень крепкий пневматический полуавтоматический термопресс. Предназначен для переноса изображений на различные носители: текстиль, керамика, металл, картон, пластик, кожа и др.\n\nТехническое описание\n\nПроизводитель: Dongguan Shenghua\n Модель: CY-E2\n Исполнение: 9070\n Основные характеристики:\n  • Высокая производительность\n • Ручной и автоматический режимы\n • Таймер времени прижима\n • Точная регулировка температуры\n • Регулировка давления воздуха\n • Регулировка скорости движения плиты\n • Кнопка экстренной остановки\n • Подсчет количества переносов\n • Температура нагрева: 0-250 °C\n • Задержка: 0-999 сек\n • Мощность: 6,3 кВт\n • Напряжение: 220 В\n • Габариты в упаковке: 112×98×98 см\n • Вес в упаковке: 310 кг",
     "image": "https://www.avito.ru/autoload/1/items-to-feed/images?imageSlug=/image/1/1.cWlhFbaw3YBXol-ND3w7HWa134DRvNWK1w.GHnQgRv1SRzoDlCsDvZlYnOyCn8ubQWbdurSEvI-lIQ",
     "images": [
       "https://www.avito.ru/autoload/1/items-to-feed/images?imageSlug=/image/1/1.cWlhFbaw3YBXol-ND3w7HWa134DRvNWK1w.GHnQgRv1SRzoDlCsDvZlYnOyCn8ubQWbdurSEvI-lIQ"
@@ -3344,9 +3347,10 @@
     "size_cm": "90×70",
     "width_mm": 900,
     "needs_review": true,
-    "price_status": "Цена из каталога Avito 10.10.2026",
-    "price_source": "Avito_BF80BEBC8B88BBB5BDBDBEB5_8182B0B2BAB8_B1B5B7_BBB8BCB882BEB2_9CBE81BAB2B.xlsx",
-    "no_prepayment": true
+    "price_status": "Базовая цена MNE2",
+    "price_source": "Dongguan Shenghua",
+    "no_prepayment": true,
+    "gross_weight_kg": 310
   },
   {
     "category": "flat",
@@ -3355,7 +3359,7 @@
     "model": "Не указан",
     "title": "Термопресс 80×60 см широкоформатный ручной",
     "avito_id": "8435316493",
-    "price_rub": 116495,
+    "price_rub": 112795,
     "description": "Термопресс предназначен для переноса изображений на различные носители: текстиль, керамика, металл, картон, пластик, кожа и др. Ручной термопресс имеет простую и одновременно надежную конструкцию.\n\nПроизводитель: Dongguan Shenghua",
     "image": "https://www.avito.ru/autoload/1/items-to-feed/images?imageSlug=/image/1/1.fL4NEraw0Fc7pVJaeRN59Aqy0le9u9hduw.S0DTNzIWBN3ZGr6Qsdr1TYRH_O03nnfDMFtzYBo8tEg",
     "images": [
@@ -3367,9 +3371,10 @@
     "size_cm": "80×60",
     "width_mm": 800,
     "needs_review": true,
-    "price_status": "Цена из каталога Avito 10.10.2026",
-    "price_source": "Avito_BF80BEBC8B88BBB5BDBDBEB5_8182B0B2BAB8_B1B5B7_BBB8BCB882BEB2_9CBE81BAB2B.xlsx",
-    "no_prepayment": true
+    "price_status": "Базовая цена MNE2",
+    "price_source": "Dongguan Shenghua",
+    "no_prepayment": true,
+    "gross_weight_kg": 128
   },
   {
     "category": "flat",
@@ -3378,7 +3383,7 @@
     "model": "CY-60100",
     "title": "Термопресс 100×60 см широкоформатный ручной",
     "avito_id": "8355871501",
-    "price_rub": 129995,
+    "price_rub": 126845,
     "description": "Термопресс предназначен для переноса изображений на различные носители: текстиль, керамика, металл, картон, пластик, кожа и др. Ручной термопресс имеет простую и одновременно надежную конструкцию.\n\nПроизводитель: Dongguan Shenghua",
     "image": "https://mne2.ru/catalog/images/reviewed-galleries/CY-60100/1.webp",
     "images": [
@@ -3390,9 +3395,10 @@
     "size_cm": "100×60",
     "width_mm": 1000,
     "needs_review": true,
-    "price_status": "Цена из каталога Avito 10.10.2026",
-    "price_source": "Avito_BF80BEBC8B88BBB5BDBDBEB5_8182B0B2BAB8_B1B5B7_BBB8BCB882BEB2_9CBE81BAB2B.xlsx",
-    "no_prepayment": true
+    "price_status": "Базовая цена MNE2",
+    "price_source": "Dongguan Shenghua",
+    "no_prepayment": true,
+    "gross_weight_kg": 138
   },
   {
     "category": "flat",
@@ -3401,7 +3407,7 @@
     "model": "CY-70100",
     "title": "Термопресс 100×70 см широкоформатный ручной",
     "avito_id": "8263899992",
-    "price_rub": 156495,
+    "price_rub": 152795,
     "description": "Термопресс предназначен для переноса изображений на различные носители: текстиль, керамика, металл, картон, пластик, кожа и др. Ручной термопресс имеет простую и одновременно надежную конструкцию.\n\nПроизводитель: Dongguan Shenghua",
     "image": "https://www.avito.ru/autoload/1/items-to-feed/images?imageSlug=/image/1/1.hGYCtbawKI80AqqCBu_OEgUVKo-yHCCFtA.a5ly6SZWHZow7E_pS3upZWnqDO2rx1uQ-8lYcnyvJiY",
     "images": [
@@ -3413,9 +3419,10 @@
     "size_cm": "100×70",
     "width_mm": 1000,
     "needs_review": true,
-    "price_status": "Цена из каталога Avito 10.10.2026",
-    "price_source": "Avito_BF80BEBC8B88BBB5BDBDBEB5_8182B0B2BAB8_B1B5B7_BBB8BCB882BEB2_9CBE81BAB2B.xlsx",
-    "no_prepayment": true
+    "price_status": "Базовая цена MNE2",
+    "price_source": "Dongguan Shenghua",
+    "no_prepayment": true,
+    "gross_weight_kg": 188
   },
   {
     "category": "flat",
@@ -3424,7 +3431,7 @@
     "model": "CY-80100",
     "title": "Термопресс 100×80 см широкоформатный ручной",
     "avito_id": "8425307176",
-    "price_rub": 175995,
+    "price_rub": 172995,
     "description": "Термопресс предназначен для переноса изображений на различные носители: текстиль, керамика, металл, картон, пластик, кожа и др. Ручной термопресс имеет простую и одновременно надежную конструкцию.\n\nПроизводитель: Dongguan Shenghua",
     "image": "https://mne2.ru/catalog/images/reviewed-galleries/CY-80100/1.webp",
     "images": [
@@ -3436,9 +3443,10 @@
     "size_cm": "100×80",
     "width_mm": 1000,
     "needs_review": true,
-    "price_status": "Цена из каталога Avito 10.10.2026",
-    "price_source": "Avito_BF80BEBC8B88BBB5BDBDBEB5_8182B0B2BAB8_B1B5B7_BBB8BCB882BEB2_9CBE81BAB2B.xlsx",
-    "no_prepayment": true
+    "price_status": "Базовая цена MNE2",
+    "price_source": "Dongguan Shenghua",
+    "no_prepayment": true,
+    "gross_weight_kg": 200
   },
   {
     "category": "vacuum",
