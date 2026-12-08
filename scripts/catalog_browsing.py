@@ -1,4 +1,4 @@
-"""Preserve first publication times across catalog edits and rebuilds."""
+"""Preserve catalog browsing controls across edits and rebuilds."""
 import ftplib
 import io
 import json
@@ -69,7 +69,41 @@ def install(page, history):
     new = "found.sort(sort==='newest' ? compareNewestCatalogProducts : (a,b)=>compareCatalogProducts(a,b,sort));"
     if new not in page:
         page = replace_once(page, old, new)
-    return page
+    return order_categories(page)
+
+
+CATEGORY_ORDER = """// Catalog categories follow the number of published models.
+function catalogCategoriesByCount() {
+  const counts = new Map();
+  for (const product of items) {
+    counts.set(product.category, (counts.get(product.category) || 0) + 1);
+  }
+  return categories.map((category, index) => ({
+    category, index, count: counts.get(category.id) || 0
+  })).sort((a, b) => b.count - a.count || a.index - b.index)
+    .map(entry => entry.category);
+}
+// End catalog category count ordering.
+"""
+
+
+def order_categories(page):
+    start = '// Catalog categories follow the number of published models.'
+    end = '// End catalog category count ordering.'
+    if start in page:
+        page, count = re.subn(re.escape(start) + r'.*?' + re.escape(end) + r'\n?',
+                             lambda _: CATEGORY_ORDER, page, count=1, flags=re.S)
+        if count != 1:
+            raise ValueError('Missing category ordering block')
+    else:
+        page = replace_once(page, 'function showCategories(){',
+                            CATEGORY_ORDER + 'function showCategories(){')
+    renderer = "document.getElementById('categories').innerHTML="
+    original = renderer + 'categories.map('
+    ordered = renderer + 'catalogCategoriesByCount().map('
+    if page.count(original) + page.count(ordered) != 2:
+        raise ValueError('Expected both catalog category renderers')
+    return page.replace(original, ordered)
 
 
 def replace_once(text, anchor, replacement):
