@@ -83,8 +83,59 @@ function catalogCategoriesByCount() {
   })).sort((a, b) => b.count - a.count || a.index - b.index)
     .map(entry => entry.category);
 }
+function catalogCategoryGroups(render) {
+  const supplies = new Set(['parts', 'print-inks', 'transfer-media', 'print-chem']);
+  const ordered = catalogCategoriesByCount();
+  const equipment = ordered.filter(category => !supplies.has(category.id));
+  const materials = ordered.filter(category => supplies.has(category.id));
+  return equipment.map(render).join('') + (materials.length
+    ? '<section class="catalog-supply-group" aria-labelledby="catalog-supplies-heading">'
+      + '<h2 id="catalog-supplies-heading">Расходные материалы и запчасти</h2>'
+      + '<div class="catalog-supply-grid">' + materials.map(render).join('') + '</div></section>'
+    : '');
+}
 // End catalog category count ordering.
 """
+
+CATEGORY_GROUP_CSS = """<style id="catalog-category-groups">
+#categories > .catalog-supply-group {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin-top: 8px;
+  padding-top: 22px;
+  border-top: 1px solid #dce5ef;
+}
+#categories .catalog-supply-group > h2 {
+  margin: 0 0 16px;
+  color: #172c44;
+  font-size: 20px;
+  line-height: 1.3;
+}
+#categories .catalog-supply-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+#categories .catalog-supply-grid .category {
+  min-height: 0;
+  padding: 18px;
+}
+#categories .catalog-supply-grid .category-icon {
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 10px;
+}
+#categories .catalog-supply-grid .category strong {
+  font-size: 17px;
+  line-height: 1.3;
+}
+@media (max-width: 900px) {
+  #categories .catalog-supply-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  #categories .catalog-supply-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+}
+</style>"""
 
 
 def order_categories(page):
@@ -101,9 +152,24 @@ def order_categories(page):
     renderer = "document.getElementById('categories').innerHTML="
     original = renderer + 'categories.map('
     ordered = renderer + 'catalogCategoriesByCount().map('
-    if page.count(original) + page.count(ordered) != 2:
+    grouped = renderer + 'catalogCategoryGroups('
+    previous_count = page.count(original) + page.count(ordered)
+    if previous_count + page.count(grouped) != 2:
         raise ValueError('Expected both catalog category renderers')
-    return page.replace(original, ordered)
+    pattern = (re.escape(renderer)
+               + r"(?:categories\.map|catalogCategoriesByCount\(\)\.map)\((.*?)\)\.join\(''\);")
+    page, count = re.subn(pattern, lambda m: grouped + m[1] + ');', page)
+    if count != previous_count:
+        raise ValueError('Could not group all catalog category renderers')
+    style = '<style id="catalog-category-groups">'
+    if style in page:
+        page, count = re.subn(re.escape(style) + r'.*?</style>',
+                             lambda _: CATEGORY_GROUP_CSS, page, count=1, flags=re.S)
+        if count != 1:
+            raise ValueError('Missing category group styles')
+    else:
+        page = replace_once(page, '</head>', CATEGORY_GROUP_CSS + '\n</head>')
+    return page
 
 
 def replace_once(text, anchor, replacement):
