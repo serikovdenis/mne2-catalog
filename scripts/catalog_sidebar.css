@@ -1,0 +1,12 @@
+@media (min-width: 761px) {
+  #catalogFilters {
+    --filter-top: calc(var(--catalog-sticky-header-height, 76px) + 12px);
+    position: sticky;
+    top: var(--filter-top);
+    box-sizing: border-box;
+    max-height: calc(100vh - var(--filter-top) - 12px);
+    max-height: calc(100dvh - var(--filter-top) - 12px);
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+  }
+}

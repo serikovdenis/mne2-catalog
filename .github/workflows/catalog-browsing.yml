@@ -1,0 +1,27 @@
+name: Publish catalog sorting and filter panel
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/catalog_browsing.py'
+      - 'scripts/catalog_newest.js'
+      - 'scripts/catalog_sidebar.css'
+      - 'scripts/catalog_addition_history.json'
+      - '.github/workflows/catalog-browsing.yml'
+  schedule:
+    - cron: '47 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: mne2-hjd-card-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/catalog_browsing.py
+        env:
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
