@@ -133,7 +133,7 @@ CATEGORY_GROUP_CSS = """<style id="catalog-category-groups">
   #categories .catalog-supply-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 480px) {
-  #categories .catalog-supply-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  #categories .catalog-supply-grid { gap: 10px; }
 }
 </style>"""
 
