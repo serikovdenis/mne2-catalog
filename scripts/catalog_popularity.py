@@ -10,7 +10,7 @@ import os
 import re
 import ssl
 import tempfile
-from urllib.parse import unquote
+from urllib.parse import parse_qsl, unquote
 from zoneinfo import ZoneInfo
 from catalog_views_report import build, REPORT
 
@@ -19,7 +19,7 @@ CACHE='data/mne2-catalog-access-rollups-v1.json'
 PUBLIC=ROOT+'data/popularity.json'
 ARCHIVE=re.compile(r'mne2\.ru_access\.log-(\d{8})\.gz$')
 STAMP=re.compile(rb'(\d\d/\w{3}/\d{4}:\d\d):\d\d:\d\d(?: ([+-]\d{4}))?')
-REQUEST=re.compile(rb'"GET /catalog/product/([^/\s?#"]+)(?:/(?:index\.html)?)?(?:\?[^\s"]*)? HTTP/[\d.]+"\s+(200|304)\b')
+REQUEST=re.compile(rb'"GET /catalog/product/([^/\s?#"]+)(?:/(?:index\.html)?)?(?:\?([^\s"]*))? HTTP/[\d.]+"\s+(200|304)\b')
 SHAPE_SAMPLES=set()
 def note_format(line):
     if len(SHAPE_SAMPLES)>=5:return
@@ -33,6 +33,19 @@ def note_format(line):
         return b'N' if v.isdigit() else b'X'
     SHAPE_SAMPLES.add(re.sub(rb'"[^"]*"|\[[^\]]*\]|[^\s]+',mask,line).strip()[:300].decode('ascii','replace'))
 ROBOT=re.compile(rb'bot\b|\bbot|spider|crawl|slurp|yandex|bytespider|headless|playwright|puppeteer|python|curl/|wget/|go-http-client|httpclient|facebookexternalhit|lighthouse|httpx|uptimerobot|preview|whatsapp|monitoring|petalsearch|bingpreview',re.I)
+# Identifiers used by MNE2 maintenance scripts, including older checks.
+FILTER_VERSION = 2
+MAINTENANCE_AGENT = re.compile(rb'\bMNE2(?:-Catalog-QA|-single-product-check|-Gallery-Audit|-Reviewed-Prepare|PhotoAudit|CatalogPhotoMirror|PhotoReview)\b', re.I)
+
+def maintenance_request(agent, query):
+    if MAINTENANCE_AGENT.search(agent):
+        return True
+    if not query:
+        return False
+    return any((key == 'mne2_qa' and value == '1') or
+               (key == 'hjd_check' and re.fullmatch(r'\d{10}(?:\.\d+)?', value))
+               for key, value in parse_qsl(query.decode('ascii', 'replace'), keep_blank_values=True))
+
 MOSCOW=ZoneInfo('Europe/Moscow')
 
 @lru_cache(maxsize=2048)
@@ -43,6 +56,7 @@ def count_log(lines):
     days=defaultdict(Counter)
     product_requests=0
     recognized=0
+    maintenance=0
     earliest=None
     for line in lines:
         if earliest is None:
@@ -57,12 +71,15 @@ def count_log(lines):
         recognized+=1
         fields=re.findall(rb'"([^"]*)"',line[m.end():])
         agent=fields[1] if len(fields)>1 else (fields[0] if fields else b'')
+        if maintenance_request(agent, m[2]):
+            maintenance += 1
+            continue
         if not agent or agent==b'-' or ROBOT.search(agent):
             note_format(line)
             continue
         slug=unquote(m[1].decode('ascii','replace')).lower()
         days[local_day(stamp[1],stamp[2] or b'+0300')][slug]+=1
-    return {'days':dict(days),'product_requests':product_requests,'recognized':recognized,'first_log_day':earliest}
+    return {'filter_version': FILTER_VERSION, 'maintenance': maintenance, 'days':dict(days),'product_requests':product_requests,'recognized':recognized,'first_log_day':earliest}
 
 def read(ftp,path):
     b=io.BytesIO()
@@ -100,7 +117,7 @@ def main():
             if archive:
                 ftp.voidcmd('TYPE I');key=name+'-'+str(ftp.size(path))+'-'+ftp.sendcmd('MDTM '+path).split()[-1]
             record=cached.get(key)
-            if record is None or 'first_log_day' not in record:
+            if record is None or record.get('filter_version') != FILTER_VERSION:
                 with tempfile.TemporaryFile() as temp:
                     ftp.retrbinary('RETR '+path,temp.write,blocksize=262144)
                     temp.seek(0)
@@ -114,12 +131,16 @@ def main():
                 cache[key]=record
             else:active_record=record
         if logfiles()!=files or active_record is None:raise RuntimeError('Access logs rotated during refresh. Retry.')
+        records = [*cache.values(), active_record]
+        excluded = sum(record.get('maintenance', 0) for record in records)
+        legacy = sum(record.get('filter_version') != FILTER_VERSION for record in records)
+        print(f'Marked maintenance requests excluded: {excluded}. Archives retained only as older aggregates: {legacy}.')
         total=Counter();lifetime=Counter();seen=parsed=0;starts=[]
         daily = Counter()
         dates = [(today - timedelta(days=offset)).isoformat() for offset in range(89, -1, -1)]
         current_skus = {row['sku'] for row in rows}
         current_slugs = {slug for slug, sku in slugs.items() if sku in current_skus}
-        for record in [*cache.values(),active_record]:
+        for record in records:
             seen+=record['product_requests'];parsed+=record['recognized']
             if record.get('first_log_day'):starts.append(record['first_log_day'])
             for day,counts in record['days'].items():

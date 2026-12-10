@@ -6,6 +6,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict');
  try{
   for(const width of [1280,390]){
    const page=await browser.newPage({viewport:{width,height:900},isMobile:width===390,hasTouch:width===390});
+   await page.route('https://mne2.ru/**',route=>route.continue({headers:{...route.request.headers(),'user-agent':route.request.headers()['user-agent']+' MNE2-Catalog-QA/1.0'}}));
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
    // If every standalone JSON request fails, the page must still show the complete published catalog.
    await page.route('**/catalog/data/part*.json',route=>route.abort());
