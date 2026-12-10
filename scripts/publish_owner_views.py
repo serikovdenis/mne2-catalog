@@ -9,7 +9,7 @@ with ftplib.FTP_TLS('p1057897.ftp.ihc.ru',context=ssl.create_default_context(),t
     ftp.cwd('statistika')
     def read(name):
         b=io.BytesIO();ftp.retrbinary('RETR '+name,b.write);return b.getvalue()
-    for name in ['report.css','report.js','index.php']:
+    for name in ['chrome.css','report.css','report.js','index.php']:
         data=(assets/name).read_bytes()
         try:old=read(name)
         except ftplib.error_perm:old=None

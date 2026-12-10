@@ -115,11 +115,17 @@ def main():
             else:active_record=record
         if logfiles()!=files or active_record is None:raise RuntimeError('Access logs rotated during refresh. Retry.')
         total=Counter();lifetime=Counter();seen=parsed=0;starts=[]
+        daily = Counter()
+        dates = [(today - timedelta(days=offset)).isoformat() for offset in range(89, -1, -1)]
+        current_skus = {row['sku'] for row in rows}
+        current_slugs = {slug for slug, sku in slugs.items() if sku in current_skus}
         for record in [*cache.values(),active_record]:
             seen+=record['product_requests'];parsed+=record['recognized']
             if record.get('first_log_day'):starts.append(record['first_log_day'])
             for day,counts in record['days'].items():
                 starts.append(day);lifetime.update(counts)
+                if dates[0] <= day <= dates[-1]:
+                    daily[day] += sum(n for slug, n in counts.items() if slug in current_slugs)
                 if first.isoformat()<=day<=today.isoformat():total.update(counts)
         if seen and not parsed:raise RuntimeError('Unrecognized access log format: '+repr(sorted(SHAPE_SAMPLES)))
         views={sku:total[slug] for slug,sku in slugs.items() if total[slug]}
@@ -130,6 +136,7 @@ def main():
         for slug,n in lifetime.items():
             if slug in slugs:lifetime_by_sku[slugs[slug]]+=n
         report=build(rows,special,lifetime_by_sku,min(starts),today.isoformat(),stats['updated_at'])
+        report['daily_views'] = [dict(date=day, views=daily[day] if day >= report['start'] else None) for day in dates]
         if cache!=cached:
             put(ftp,CACHE,json.dumps(cache,separators=(',',':')).encode())
         put(ftp,REPORT,json.dumps(report,ensure_ascii=False,separators=(',',':')).encode())

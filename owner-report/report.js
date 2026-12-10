@@ -26,6 +26,27 @@ function render(){
  }
  byId('products').replaceChildren(fragment);byId('results').textContent='Товаров: '+number.format(matched.length);byId('more').hidden=matched.length<=limit;byId('empty').hidden=matched.length>0;
 }
+function renderDaily(days){
+ const section=byId('daily');
+ section.hidden=!days?.length;
+ if(section.hidden)return;
+ const graph=document.createDocumentFragment(),rows=document.createDocumentFragment();
+ const peak=Math.max(1,...days.map(day=>day.views??0));
+ const step=720/days.length;
+ days.forEach(({date:day,views},i)=>{
+  const missing=views===null;
+  const height=missing?130:Math.max(1,views/peak*125);
+  const bar=document.createElementNS('http://www.w3.org/2000/svg','rect');
+  const label=missing?'Нет данных':number.format(views);
+  for(const [name,value] of Object.entries({x:i*step,y:130-height,width:missing?step:step*0.8,height,fill:missing?'#e6ebf0':'#205e9a'}))bar.setAttribute(name,value);
+  const title=document.createElementNS(bar.namespaceURI,'title');
+  title.textContent=date(day)+' — '+label;bar.append(title);graph.append(bar);
+  const row=make('tr');row.append(make('td','',date(day)),make('td','',label));rows.prepend(row);
+ });
+ byId('daily-chart').replaceChildren(graph);
+ byId('daily-rows').replaceChildren(rows);
+ byId('daily-axis').replaceChildren(make('span','',date(days[0].date)),make('span','',date(days.at(-1).date)));
+}
 async function refresh(){
  if(loading||!key)return;
  loading=true;
@@ -40,7 +61,7 @@ async function refresh(){
   byId('total').textContent=number.format(report.total);byId('active').textContent=number.format(report.active);
   byId('period').textContent='За весь доступный период: '+date(report.start)+' — '+date(report.through);
   byId('stamp').textContent='Обновлено '+stamp.format(new Date(report.updated_at))+' МСК';
-  render();byId('report').hidden=false;byId('state').hidden=true;
+  renderDaily(report.daily_views);render();byId('report').hidden=false;byId('state').hidden=true;
  }catch(error){byId('state').textContent=error.message;byId('state').hidden=false}
  finally{loading=false}
 }
