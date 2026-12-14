@@ -1,7 +1,6 @@
 'use strict';
 const byId=id=>document.getElementById(id);
-window.addEventListener('hashchange',()=>location.reload());
-const key=new URLSearchParams(location.hash.slice(1)).get('key')||'';
+if(location.hash)history.replaceState(null,'',location.pathname);
 const number=new Intl.NumberFormat('ru-RU');
 const stamp=new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Moscow',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
 const date=s=>s.split('-').reverse().join('.');
@@ -87,13 +86,40 @@ byId('daily-chart').onclick=event=>{
  const day=report.daily_views[index];
  if(day?.by_sku)chooseDay(day.date);
 };
-async function refresh(){
- if(loading||!key)return;
+function lockReport(){
+ report=null;
+ matched=[];
+ limit=30;
+ byId('report').hidden=true;
+ byId('login').hidden=false;
+ byId('password').value='';
+ byId('products').replaceChildren();
+ byId('daily-rows').replaceChildren();
+ byId('daily-chart').replaceChildren();
+}
+async function refresh(action='report'){
+ if(loading)return;
  loading=true;
+ byId('logout').disabled=true;
+ const state=byId('state');
+ const body=new URLSearchParams({action});
+ if(action==='login')body.set('password',byId('password').value);
  try{
-  const res=await fetch('./',{method:'POST',body:new URLSearchParams({key}),credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'});
-  if(!res.ok)throw new Error(res.status===403?'Личная ссылка недействительна.':'Не удалось обновить статистику.');
+  const res=await fetch('./',{method:'POST',body,credentials:'same-origin',cache:'no-store',referrerPolicy:'no-referrer'});
+  if(res.status===401||res.status===403){
+   lockReport();
+   state.hidden=action!=='login';
+   state.textContent='Неверный пароль. Попробуйте ещё раз.';
+   return;
+  }
+  if(!res.ok)throw new Error('Не удалось обновить статистику. Попробуйте ещё раз.');
+  if(action==='logout'){
+   location.replace(location.pathname);
+   return;
+  }
   const next=await res.json();
+  byId('password').value='';
+  byId('login').hidden=true;
   if(report&&report.updated_at===next.updated_at){byId('state').hidden=true;return}
   report=next;const brand=byId('brand'),selected=brand.value;
   brand.replaceChildren(new Option('Все производители',''),...Array.from(new Set(report.products.map(r=>r.brand).filter(Boolean))).sort((a,b)=>a.localeCompare(b,'ru')).map(v=>new Option(v,v)));
@@ -103,8 +129,16 @@ async function refresh(){
   byId('stamp').textContent='Обновлено '+stamp.format(new Date(report.updated_at))+' МСК';
   renderDaily(report.daily_views);render();byId('report').hidden=false;byId('state').hidden=true;
  }catch(error){byId('state').textContent=error.message;byId('state').hidden=false}
- finally{loading=false}
+ finally{loading=false;byId('logout').disabled=false}
 }
 for(const [id,event] of [['search','input'],['brand','change'],['day','change']])byId(id).addEventListener(event,()=>{limit=30;render()});
 byId('more').onclick=()=>{limit+=30;render()};
-if(key){byId('state').textContent='Загружаем статистику…';refresh();setInterval(()=>{if(!document.hidden)refresh()},300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})}
+byId('login').onsubmit=event=>{
+ event.preventDefault();
+ refresh('login');
+};
+byId('logout').onclick=()=>refresh('logout');
+refresh();
+setInterval(()=>{if(report&&!document.hidden)refresh()},300000);
+document.addEventListener('visibilitychange',()=>{if(report&&!document.hidden)refresh()});
+window.addEventListener('pageshow',event=>{if(event.persisted)location.reload()});

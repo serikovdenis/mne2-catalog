@@ -20,3 +20,19 @@ with ftplib.FTP_TLS('p1057897.ftp.ihc.ru',context=ssl.create_default_context(),t
         if read(temp)!=data:raise RuntimeError('Incomplete upload')
         ftp.rename(temp,name)
         if read(name)!=data:raise RuntimeError('Publication check failed')
+
+    ftp.cwd('../..')
+    try:
+        ftp.mkd('stat')
+    except ftplib.error_perm:
+        ftp.cwd('stat')
+        ftp.cwd('..')
+    ftp.cwd('stat')
+    redirect = b"<?php header('Location: /catalog/statistika/', true, 302); exit;"
+    if 'index.php' in ftp.nlst():
+        if read('index.php') != redirect:
+            raise RuntimeError('Short URL already in use')
+    else:
+        ftp.storbinary('STOR index.php', io.BytesIO(redirect))
+    if read('index.php') != redirect:
+        raise RuntimeError('Short URL publication check failed')

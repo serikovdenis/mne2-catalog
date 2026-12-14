@@ -6,16 +6,64 @@ header('Referrer-Policy: no-referrer');
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
 header("Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://mne2.ru https://www.mne2.ru; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'");
+const PASSWORD_HASH = '$2y$11$5248be09bd941b850f297OcT4AHFWUUkLnDWSnlyt91m3GKvfxnUu';
+const COOKIE_NAME = '__Secure-MNE2Report';
+const COOKIE_PATH = '/catalog/statistika/';
+const MONTH = 2592000;
+
+function failRequest(int $status): void {
+    http_response_code($status);
+    echo '{"error":"request_failed"}';
+    exit;
+}
+
+function sessionCookie(string $value, int $seconds): void {
+    header('Set-Cookie: ' . COOKIE_NAME . '=' . $value . '; Path=' . COOKIE_PATH
+        . '; Max-Age=' . $seconds . '; Secure; HttpOnly; SameSite=Strict');
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     header('Content-Type: application/json; charset=utf-8');
-    $candidate = $_POST['key'] ?? '';
-    if (!is_string($candidate) || strlen($candidate) !== 43 ||
-        !hash_equals('1645233ebdf4954d34c3be6efb8ef27bad6c813642621821347582f2b688cefc', hash('sha256', $candidate))) {
-        http_response_code(403);
-        echo '{"error":"access_denied"}';
-        exit;
+    if (isset($_SERVER['HTTP_ORIGIN']) && $_SERVER['HTTP_ORIGIN'] !== 'https://mne2.ru') {
+        failRequest(403);
     }
     $home = dirname(__DIR__, 4);
+    $action = $_POST['action'] ?? 'report';
+    $token = $_COOKIE[COOKIE_NAME] ?? '';
+    $login = $action === 'login';
+    if ($login) {
+        $password = $_POST['password'] ?? '';
+        if (!is_string($password) || strlen($password) > 72 || !password_verify($password, PASSWORD_HASH)) {
+            failRequest(403);
+        }
+    } elseif (!is_string($token) || !preg_match('/^[a-f0-9]{64}$/D', $token)) {
+        failRequest(401);
+    }
+
+    $dir = $home . '/data/mne2-owner-sessions';
+    if (!is_dir($dir) && !@mkdir($dir, 0700) && !is_dir($dir)) {
+        failRequest(503);
+    }
+    if ($login) {
+        $token = bin2hex(random_bytes(32));
+    }
+    $file = $dir . '/' . hash('sha256', PASSWORD_HASH . $token);
+    if ($action === 'logout') {
+        if (is_file($file) && !unlink($file)) failRequest(503);
+        sessionCookie('', 0);
+        echo '{}';
+        exit;
+    }
+    if ($login) {
+        foreach (glob($dir . '/*') as $old) {
+            if (is_file($old) && filemtime($old) < time() - MONTH) @unlink($old);
+        }
+        if (file_put_contents($file, (string)(time() + MONTH), LOCK_EX) === false) failRequest(503);
+        sessionCookie($token, MONTH);
+    } elseif (!is_file($file) || (int)file_get_contents($file) <= time()) {
+        sessionCookie('', 0);
+        failRequest(401);
+    }
     $filename = $home . '/data/mne2-catalog-views-report-v1.json';
     if (!is_readable($filename)) {
         http_response_code(503);
@@ -33,10 +81,18 @@ header('Content-Type: text/html; charset=utf-8');
 <!doctype html><html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive"><title>Статистика каталога · МНЕ2</title>
-<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/main-overrides.css?v=110"><link rel="stylesheet" href="./chrome.css?v=1"><link rel="stylesheet" href="/mobile-header-fix-b22f6d2f018f.css"><script defer src="/mobile-header-fix-c267f799294b.js"></script><link rel="stylesheet" href="./report.css?v=3"><script src="./report.js?v=3" defer></script></head>
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/main-overrides.css?v=110"><link rel="stylesheet" href="./chrome.css?v=1"><link rel="stylesheet" href="/mobile-header-fix-b22f6d2f018f.css"><script defer src="/mobile-header-fix-c267f799294b.js"></script><link rel="stylesheet" href="./report.css?v=4"><script src="./report.js?v=4" defer></script></head>
 <body><header class="topbar"><div class="container topbar-inner"><a class="brand" href="/"><span class="header-logo-image"><img src="/mne2-logo.svg" alt="mne2.ru"></span><span><strong>Оборудование из Китая</strong><small>Поставка под заказ по договору</small></span></a><div class="country-route"><span class="flag-cn">★</span><span class="route-mid"><b>КИТАЙ</b><span>→</span><b>РОССИЯ</b></span><span class="flag-ru"><i></i><i></i><i></i></span></div><a class="header-avito-catalog" href="https://mne2.ru/catalog/">КАТАЛОГ</a><a class="header-avito-catalog" href="/photo-search/" aria-label="Поиск товаров по фотографии">ПОИСК ПО ФОТО</a><div class="top-phone"><span class="phone-copy"><a href="tel:+78003336099">8 (800) 333-60-99</a><span class="phone-caption">Звонок по России БЕСПЛАТНО</span><a class="mobile-scroll-catalog" href="https://mne2.ru/catalog/">КАТАЛОГ</a></span></div></div></header>
-<main><div id="state" role="status">Для просмотра откройте личную ссылку.</div>
-<section id="report" hidden><div class="intro"><div><h1>Просмотры товаров</h1><p id="period"></p></div><div class="stamp" id="stamp"></div></div>
+<main><div id="state" role="status">Загружаем статистику…</div>
+<form id="login" method="post" hidden>
+<h1>Статистика каталога</h1>
+<input type="text" name="username" autocomplete="username" value="MNE2" hidden>
+<label for="password">Пароль</label>
+<input id="password" name="password" type="password" autocomplete="current-password" required maxlength="72">
+<button type="submit">Войти</button>
+<p>На этом устройстве вход сохранится на 30 дней.</p>
+</form>
+<section id="report" hidden><button id="logout" type="button">Выйти</button><div class="intro"><div><h1>Просмотры товаров</h1><p id="period"></p></div><div class="stamp" id="stamp"></div></div>
 <div class="numbers"><div><span>Всего просмотров</span><strong id="total"></strong></div><div><span>Товаров с просмотрами</span><strong id="active"></strong></div></div>
 <section id="daily" hidden aria-labelledby="daily-title">
 <h2 id="daily-title">Просмотры по дням</h2><p>Все товары за последние 90 дней. Сегодняшний день показан на момент обновления, по Москве.</p>

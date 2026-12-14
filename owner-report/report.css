@@ -28,3 +28,12 @@ main{width:100%;flex:1}
 #daily-chart,#daily .available{cursor:pointer}
 #daily .available:hover{background:#f4f7fa}
 #daily button{margin:0;padding:8px 0;border:0;background:transparent;text-decoration:underline}
+
+#login{max-width:420px;margin:6vh auto;padding:24px;background:white;border:1px solid var(--line);border-radius:12px}
+#login h1{font-size:26px;margin-bottom:24px}
+#password,#login button{display:block;width:100%;border-radius:6px;min-height:48px;font-size:17px}
+#password{margin-top:5px;padding:10px;border:1px solid #aebfce}
+#login button{background:#10459b;color:white}
+#login p{color:var(--muted);font-size:14px;margin:16px 0 0}
+#logout{margin:0 0 12px auto;font-size:14px;padding:7px 16px}
+#state{text-align:center}
