@@ -136,7 +136,7 @@ def main():
         legacy = sum(record.get('filter_version') != FILTER_VERSION for record in records)
         print(f'Marked maintenance requests excluded: {excluded}. Archives retained only as older aggregates: {legacy}.')
         total=Counter();lifetime=Counter();seen=parsed=0;starts=[]
-        daily = Counter()
+        daily = defaultdict(Counter)
         dates = [(today - timedelta(days=offset)).isoformat() for offset in range(89, -1, -1)]
         current_skus = {row['sku'] for row in rows}
         current_slugs = {slug for slug, sku in slugs.items() if sku in current_skus}
@@ -146,7 +146,9 @@ def main():
             for day,counts in record['days'].items():
                 starts.append(day);lifetime.update(counts)
                 if dates[0] <= day <= dates[-1]:
-                    daily[day] += sum(n for slug, n in counts.items() if slug in current_slugs)
+                    for slug, n in counts.items():
+                        if slug in current_slugs:
+                            daily[day][slugs[slug]] += n
                 if first.isoformat()<=day<=today.isoformat():total.update(counts)
         if seen and not parsed:raise RuntimeError('Unrecognized access log format: '+repr(sorted(SHAPE_SAMPLES)))
         views={sku:total[slug] for slug,sku in slugs.items() if total[slug]}
@@ -157,7 +159,11 @@ def main():
         for slug,n in lifetime.items():
             if slug in slugs:lifetime_by_sku[slugs[slug]]+=n
         report=build(rows,special,lifetime_by_sku,min(starts),today.isoformat(),stats['updated_at'])
-        report['daily_views'] = [dict(date=day, views=daily[day] if day >= report['start'] else None) for day in dates]
+        report['daily_views'] = [
+            dict(date=day, views=sum(daily[day].values()), by_sku=daily[day])
+            if day >= report['start'] else dict(date=day, views=None)
+            for day in dates
+        ]
         if cache!=cached:
             put(ftp,CACHE,json.dumps(cache,separators=(',',':')).encode())
         put(ftp,REPORT,json.dumps(report,ensure_ascii=False,separators=(',',':')).encode())

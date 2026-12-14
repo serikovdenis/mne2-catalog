@@ -19,3 +19,12 @@ main{width:100%;flex:1}
 #daily table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:8px}
 #daily th,#daily td{text-align:left;padding:5px 0;border-bottom:1px solid var(--line)}
 #daily th:last-child,#daily td:last-child{text-align:right}
+
+#ranking-period{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin-bottom:16px;scroll-margin-top:95px}
+#ranking-period label{font-size:20px;font-weight:700}
+#day{padding:9px 12px;font:inherit;color:var(--blue);background:white;border:1px solid #aebfce;border-radius:6px;min-height:44px}
+#day-total{font-weight:600;font-variant-numeric:tabular-nums}
+#daily-chart .selected{fill:#f76918}
+#daily-chart,#daily .available{cursor:pointer}
+#daily .available:hover{background:#f4f7fa}
+#daily button{margin:0;padding:8px 0;border:0;background:transparent;text-decoration:underline}

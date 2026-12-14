@@ -33,7 +33,7 @@ header('Content-Type: text/html; charset=utf-8');
 <!doctype html><html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive"><title>Статистика каталога · МНЕ2</title>
-<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/main-overrides.css?v=110"><link rel="stylesheet" href="./chrome.css?v=1"><link rel="stylesheet" href="/mobile-header-fix-b22f6d2f018f.css"><script defer src="/mobile-header-fix-c267f799294b.js"></script><link rel="stylesheet" href="./report.css?v=2"><script src="./report.js?v=2" defer></script></head>
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/main-overrides.css?v=110"><link rel="stylesheet" href="./chrome.css?v=1"><link rel="stylesheet" href="/mobile-header-fix-b22f6d2f018f.css"><script defer src="/mobile-header-fix-c267f799294b.js"></script><link rel="stylesheet" href="./report.css?v=3"><script src="./report.js?v=3" defer></script></head>
 <body><header class="topbar"><div class="container topbar-inner"><a class="brand" href="/"><span class="header-logo-image"><img src="/mne2-logo.svg" alt="mne2.ru"></span><span><strong>Оборудование из Китая</strong><small>Поставка под заказ по договору</small></span></a><div class="country-route"><span class="flag-cn">★</span><span class="route-mid"><b>КИТАЙ</b><span>→</span><b>РОССИЯ</b></span><span class="flag-ru"><i></i><i></i><i></i></span></div><a class="header-avito-catalog" href="https://mne2.ru/catalog/">КАТАЛОГ</a><a class="header-avito-catalog" href="/photo-search/" aria-label="Поиск товаров по фотографии">ПОИСК ПО ФОТО</a><div class="top-phone"><span class="phone-copy"><a href="tel:+78003336099">8 (800) 333-60-99</a><span class="phone-caption">Звонок по России БЕСПЛАТНО</span><a class="mobile-scroll-catalog" href="https://mne2.ru/catalog/">КАТАЛОГ</a></span></div></div></header>
 <main><div id="state" role="status">Для просмотра откройте личную ссылку.</div>
 <section id="report" hidden><div class="intro"><div><h1>Просмотры товаров</h1><p id="period"></p></div><div class="stamp" id="stamp"></div></div>
@@ -43,11 +43,16 @@ header('Content-Type: text/html; charset=utf-8');
 <svg id="daily-chart" viewBox="0 0 720 130" preserveAspectRatio="none" aria-hidden="true"></svg>
 <div id="daily-axis"></div><details><summary>Посмотреть значения по дням</summary>
 <table><thead><tr><th scope="col">Дата</th><th scope="col">Просмотры</th></tr></thead><tbody id="daily-rows"></tbody></table></details></section>
+<div id="ranking-period">
+<label for="day">Просмотры товаров</label>
+<select id="day"><option value="">За всё время</option></select>
+<span id="day-total" role="status"></span>
+</div>
 <div class="filters"><label>Поиск по названию или артикулу<input id="search" type="search" placeholder="Например, HJD-S05"></label>
 <label>Производитель<select id="brand"><option value="">Все производители</option></select></label></div>
 <div class="tablehead"><span id="results"></span><span>Просмотры ↓</span></div>
 <ol id="products"></ol><button id="more" type="button" hidden>Показать ещё</button><p id="empty" hidden>Товары не найдены.</p>
-<p class="method">Учитываются открытия карточек на mne2.ru. Известные роботы исключены. Обновление каждый час.</p>
+<p class="method">Учитываются открытия карточек на mne2.ru. Известные роботы исключены. Время последнего обновления указано вверху страницы.</p>
 </section></main><footer id="mne2-shared-footer" class="site-footer"><div class="container"><div class="footer-payment-row"><div class="payment-methods"><strong>Способы оплаты</strong><div class="payment-icons" aria-label="Способы оплаты">
 <span class="pay-icon" title="МИР"><svg viewBox="0 0 70 24" role="img" aria-label="МИР"><text x="35" y="17" text-anchor="middle" font-size="16" font-weight="800">МИР</text></svg></span>
 <span class="pay-icon" title="Visa"><svg viewBox="0 0 70 24" role="img" aria-label="Visa"><text x="35" y="17" text-anchor="middle" font-size="16" font-weight="800">VISA</text></svg></span>
