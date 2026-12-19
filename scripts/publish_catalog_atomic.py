@@ -67,8 +67,34 @@ def publish(ftp,name,body,run):
     assert read(ftp,name)==body
     print('ATOMIC_CATALOG_PUBLISHED',name,flush=True)
 
+def live_snapshot_skus():
+    """Reject replacing a larger live catalog with an old repository recovery snapshot."""
+    with ftplib.FTP('p1057897.ftp.ihc.ru',timeout=40) as ftp:
+        ftp.login('p1057897_chatgpt',os.environ['FTP_PASSWORD'])
+        ftp.cwd('www/mne2.ru/catalog')
+        observed=set()
+        found=False
+        try:
+            html=read(ftp,'index.html').decode()
+            m=re.search(r'<script[^>]*id="catalogBootstrap"[^>]*>(.*?)</script>',html,re.S)
+            if m:
+                observed.update(r['sku'] for r in json.loads(m[1]));found=True
+        except ftplib.error_perm as e:
+            if not str(e).startswith('550'):raise
+        for n in range(1,5):
+            try:
+                observed.update(r['sku'] for r in json.loads(read(ftp,f'data/part{n}.json')));found=True
+            except ftplib.error_perm as e:
+                if not str(e).startswith('550'):raise
+        return observed,found
+
 def main(root):
-    prepare(root)
+    records=prepare(root)
+    proposed={r['sku'] for r in records}
+    observed,found=live_snapshot_skus()
+    if found and observed-proposed:
+        print('STALE_SNAPSHOT_PROTECTED',len(observed),'live SKUs;',len(proposed),'repository SKUs;',len(observed-proposed),'live-only SKUs. No FTP writes.',flush=True)
+        return
     gallery_dir = 'images/fulei-bu-1600e-cold'
     gallery = sorted(str(path.relative_to(root)) for path in (root/gallery_dir).glob('*.webp'))
     gallery += sorted(str(path.relative_to(root)) for path in (root/'images/reviewed-galleries').glob('*/*.webp'))
