@@ -1,6 +1,6 @@
 'use strict';
 const byId=id=>document.getElementById(id);
-if(location.hash)history.replaceState(null,'',location.pathname);
+if(location.hash)history.replaceState(null,'',location.pathname+location.search);
 const number=new Intl.NumberFormat('ru-RU');
 const stamp=new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Moscow',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
 const date=s=>s.split('-').reverse().join('.');
@@ -86,7 +86,43 @@ byId('daily-chart').onclick=event=>{
  const day=report.daily_views[index];
  if(day?.by_sku)chooseDay(day.date);
 };
+const factories=new URLSearchParams(location.search).has('factories');
+if(factories){
+ document.title='Контакты фабрик · МНЕ2';
+ document.querySelector('#login h1').textContent='Контакты фабрик';
+ byId('state').textContent='Загружаем контакты…';
+ byId('switchView').href='./';
+ byId('switchView').textContent='Статистика';
+}
+function showContacts(){
+ const q=byId('lookup').value.trim().toLowerCase().replace(/[ ()-]/g,'');
+ const cards=byId('cards');
+ cards.replaceChildren();
+ for(const [name,email,phone,wa,url] of report){
+  if(![name,email,phone,url].join(' ').toLowerCase().replace(/[ ()-]/g,'').includes(q))continue;
+  const card=document.createElement('article');
+  const title=document.createElement('h2');
+  title.textContent=name;
+  card.append(title);
+  function link(label,href){
+   const a=document.createElement('a');
+   a.textContent=label;a.href=href;
+   if(href.startsWith('https:')){a.target='_blank';a.rel='noopener noreferrer'}
+   card.append(a);
+  }
+  if(email)link(email,'mailto:'+email);
+  if(phone)link(phone,'tel:'+phone);
+  if(wa)link('WhatsApp','https://wa.me/'+phone.slice(1));
+  link(email?'Сайт компании ↗':'Представители и дилеры ↗',url);
+  cards.append(card);
+ }
+ byId('found').textContent=cards.childElementCount?'Найдено карточек — '+cards.childElementCount+' из '+report.length:'Совпадений нет. Попробуйте другое название.';
+}
+byId('lookup').oninput=showContacts;
 function lockReport(){
+ byId('ownerNav').hidden=true;
+ byId('directory').hidden=true;
+ byId('cards').replaceChildren();
  report=null;
  matched=[];
  limit=30;
@@ -102,7 +138,7 @@ async function refresh(action='report'){
  loading=true;
  byId('logout').disabled=true;
  const state=byId('state');
- const body=new URLSearchParams({action});
+ const body=new URLSearchParams({action,view:factories?'factories':'report'});
  if(action==='login')body.set('password',byId('password').value);
  try{
   const res=await fetch('./',{method:'POST',body,credentials:'same-origin',cache:'no-store',referrerPolicy:'no-referrer'});
@@ -112,14 +148,19 @@ async function refresh(action='report'){
    state.textContent='Неверный пароль. Попробуйте ещё раз.';
    return;
   }
-  if(!res.ok)throw new Error('Не удалось обновить статистику. Попробуйте ещё раз.');
+  if(!res.ok)throw new Error('Не удалось загрузить данные. Попробуйте ещё раз.');
   if(action==='logout'){
-   location.replace(location.pathname);
+   lockReport();location.replace(location.pathname+location.search);
    return;
   }
   const next=await res.json();
   byId('password').value='';
   byId('login').hidden=true;
+  byId('ownerNav').hidden=false;
+  if(factories){
+   report=next.sort((a,b)=>a[0].localeCompare(b[0],'en'));
+   showContacts();byId('directory').hidden=false;state.hidden=true;return;
+  }
   if(report&&report.updated_at===next.updated_at){byId('state').hidden=true;return}
   report=next;const brand=byId('brand'),selected=brand.value;
   brand.replaceChildren(new Option('Все производители',''),...Array.from(new Set(report.products.map(r=>r.brand).filter(Boolean))).sort((a,b)=>a.localeCompare(b,'ru')).map(v=>new Option(v,v)));
