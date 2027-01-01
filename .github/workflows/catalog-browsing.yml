@@ -9,6 +9,7 @@ on:
       - 'scripts/catalog_sidebar.css'
       - 'scripts/catalog_addition_history.json'
       - '.github/workflows/catalog-browsing.yml'
+      - 'scripts/test_catalog_maintenance.py'
   schedule:
     - cron: '47 * * * *'
 permissions:
@@ -18,10 +19,18 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: python scripts/catalog_browsing.py
+      - name: Test maintenance transformations (offline)
+        run: python scripts/test_catalog_maintenance.py
+      - name: Validate or refresh catalog browsing
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            python scripts/catalog_browsing.py --check
+          else
+            python scripts/catalog_browsing.py
+          fi
         env:
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}

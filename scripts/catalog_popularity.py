@@ -10,6 +10,7 @@ import os
 import re
 import ssl
 import tempfile
+import time
 from urllib.parse import parse_qsl, unquote
 from zoneinfo import ZoneInfo
 from catalog_views_report import build, REPORT
@@ -91,6 +92,7 @@ def put(ftp,path,payload):
     ftp.storbinary('STOR '+temp,io.BytesIO(payload))
     if read(ftp,temp)!=payload:raise RuntimeError('Incomplete aggregate upload')
     ftp.rename(temp,path)
+    if read(ftp,path)!=payload:raise RuntimeError('Aggregate readback mismatch')
 
 def main():
     today=datetime.now(MOSCOW).date();first=today-timedelta(days=29)
@@ -104,7 +106,9 @@ def main():
         special=json.loads(paths[1]) if paths else {}
         slugs.update({slug:sku for sku,slug in special.items()})
         try:cached=json.loads(read(ftp,CACHE))
-        except ftplib.error_perm:cached={}
+        except ftplib.error_perm as error:
+            if not str(error).startswith('550'): raise
+            cached={}
         def logfiles():
             return sorted(n.split('/')[-1] for n in ftp.nlst('logs') if n.split('/')[-1]=='mne2.ru_access.log' or ARCHIVE.fullmatch(n.split('/')[-1]))
         files=logfiles()
@@ -130,7 +134,7 @@ def main():
                     del cache[old]
                 cache[key]=record
             else:active_record=record
-        if logfiles()!=files or active_record is None:raise RuntimeError('Access logs rotated during refresh. Retry.')
+        if logfiles()!=files or active_record is None:raise LogsRotated('Access logs rotated during refresh. Retry.')
         records = [*cache.values(), active_record]
         excluded = sum(record.get('maintenance', 0) for record in records)
         legacy = sum(record.get('filter_version') != FILTER_VERSION for record in records)
@@ -169,4 +173,21 @@ def main():
         put(ftp,REPORT,json.dumps(report,ensure_ascii=False,separators=(',',':')).encode())
         put(ftp,PUBLIC,json.dumps(stats,ensure_ascii=False,separators=(',',':')).encode())
 
-if __name__=='__main__':main()
+class LogsRotated(RuntimeError):
+    pass
+
+
+def refresh_with_retry(refresh=main, sleep=time.sleep, attempts=2):
+    # Every retry starts a fresh FTPS connection and fresh source snapshot.
+    # Never retry permission, integrity or format failures.
+    for attempt in range(attempts):
+        try:
+            return refresh()
+        except (OSError, EOFError, ftplib.error_temp, LogsRotated) as error:
+            if attempt + 1 == attempts:
+                raise
+            print('Transient aggregate refresh failure:', type(error).__name__, '; reconnecting once', flush=True)
+            sleep(5 * (attempt + 1))
+
+
+if __name__=='__main__':refresh_with_retry()

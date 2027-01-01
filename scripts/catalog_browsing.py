@@ -1,4 +1,5 @@
 """Preserve catalog browsing controls across edits and rebuilds."""
+import argparse
 import ftplib
 import io
 import json
@@ -139,6 +140,14 @@ CATEGORY_GROUP_CSS = """<style id="catalog-category-groups">
 
 
 def order_categories(page):
+    # The newer storefront owns its parent/child menu. Do not rewrite it with
+    # the retired flat renderer or alter its ordering/styles.
+    hierarchical = 'function siteCategoryMenu(){'
+    hierarchy_render = "document.getElementById('categories').innerHTML=siteCategoryMenu();"
+    if hierarchical in page or hierarchy_render in page:
+        if page.count(hierarchical) != 1 or page.count(hierarchy_render) != 1:
+            raise ValueError('Incomplete hierarchical catalog category renderer')
+        return page
     start = '// Catalog categories follow the number of published models.'
     end = '// End catalog category count ordering.'
     if start in page:
@@ -207,7 +216,7 @@ def publish(ftp, path, previous, content):
         raise RuntimeError('Could not verify '+path)
 
 
-def main():
+def main(check_only=False):
     with ftplib.FTP_TLS('p1057897.ftp.ihc.ru', context=ssl.create_default_context(), timeout=60) as ftp:
         ftp.login('p1057897_chatgpt', os.environ['FTP_PASSWORD'])
         ftp.prot_p()
@@ -222,10 +231,16 @@ def main():
         if install(rendered, dates) != rendered:
             raise RuntimeError('Catalog transformation is not repeatable')
         payload = (json.dumps(dates, ensure_ascii=False, sort_keys=True, separators=(',', ':'))+'\n').encode()
-        publish(ftp, FILE, previous, payload)
-        publish(ftp, 'index.html', before, rendered.encode())
+        if not check_only:
+            publish(ftp, FILE, previous, payload)
+            publish(ftp, 'index.html', before, rendered.encode())
+        else:
+            print('Read-only preflight; FTP untouched. Index changes:', rendered.encode() != before,
+                  'history changes:', payload != previous)
         print('Verified catalog browsing for', len(rows), 'products.')
 
 
 if __name__ == '__main__':
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--check', action='store_true')
+    main(parser.parse_args().check)
