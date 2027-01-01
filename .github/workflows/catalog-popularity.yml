@@ -5,7 +5,7 @@ on:
     - cron: '19 * * * *'
   push:
     branches: [main]
-    paths: ['scripts/catalog_popularity.py', 'scripts/catalog_views_report.py', 'scripts/publish_owner_views.py', 'owner-report/**', '.github/workflows/catalog-popularity.yml']
+    paths: ['scripts/publish_owner_views.py', 'owner-report/**']
 permissions:
   contents: read
 concurrency:
@@ -13,11 +13,13 @@ concurrency:
   cancel-in-progress: false
 jobs:
   refresh:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - run: php -l owner-report/index.php && node --check owner-report/report.js
+      - name: Test maintenance transformations (offline)
+        run: python scripts/test_catalog_maintenance.py
       - run: python scripts/catalog_popularity.py
         env:
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
